@@ -7,6 +7,11 @@
 - 🍎 **iPhone:** open the website in Safari → Share → Add to Home Screen
 
 ## Features
+- English / नेपाली switch for the whole page, and Devanagari fonts (Noto Sans, Mukta, Hind, Tiro) with Nepali templates (Dashain, Tihar, birthday, new year)
+- Passport and ID photos: exact sizes (35×45 mm, 2×2 in, 33×48 mm), white / blue / red / gray backgrounds, and a 4×6 in or A4 print sheet with many copies
+- Blurred-photo (portrait) background, pattern backgrounds, emoji, speech bubbles, stars, hearts, bursts and arrows
+- Size limit for exports (under 100 KB, 200 KB, 500 KB or 1 MB), Share button, and several photos saved as one ZIP
+- Best quality mode (larger AI model) and auto-save: continue where you left off
 - Touch-up brushes (erase/restore), before/after slider, paste support, batch processing
 - Photo backgrounds with move/zoom, gradients, shadow and sticker outline
 - Text layers (fonts, colors, shadow, behind-subject) for poster making
