@@ -18,7 +18,7 @@ jobs:
       - run: mkdir -p www && cp index.html privacy.html icon-192.png icon-512.png apple-touch-icon.png manifest.webmanifest example-photo.jpg example-cutout.png www/
       - name: Bundle AI model and library into the app (offline)
         continue-on-error: true
-        run: bash bundle-offline.sh
+        run: bash bundle-offline.sh app
       - run: npx cap add android
       - run: pip install pillow
       - run: python make_icons.py

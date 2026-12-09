@@ -27,7 +27,7 @@ jobs:
           cp *.png www/
       - name: Bundle the AI model and library (offline use)
         continue-on-error: true
-        run: bash bundle-offline.sh
+        run: bash bundle-offline.sh web
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
