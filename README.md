@@ -3,7 +3,7 @@
 **Kutout** removes image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.
 
 - 🌐 **Use online:** https://kartproduction.github.io/kutout/
-- 📱 **Android app:** [Download the latest APK](https://github.com/kartproduction/Kutout/releases/latest/download/Kutout.apk)
+- 📱 **Android app:** [Download the latest APK](https://github.com/kartproduction/Kutout/releases/latest/download/kutout.apk)
 - 🍎 **iPhone:** open the website in Safari → Share → Add to Home Screen
 
 ## Features
