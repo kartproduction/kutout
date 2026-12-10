@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <script>if (/[?&]preview/.test(location.search)) document.documentElement.classList.add('preview');</script>
   <meta name="theme-color" content="#4F46E5" />
   <meta name="description" content="Remove image backgrounds in seconds. Free, no sign-up, bilingual English & Nepali poster/cutout studio where photos stay on your device." />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -134,6 +135,18 @@
     .toast-anim {
       animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* ---- Phone and Windows previews (in the Get the app card) ---- */
+    .demo-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 28px; }
+    .demo-phone { width: 236px; max-width: 100%; border: 8px solid #242725; border-radius: 34px; overflow: hidden; background: #242725; }
+    .demo-figure-window { flex: 1 1 420px; max-width: 700px; min-width: 0; }
+    .demo-window { border: 1px solid #3a3f3c; border-radius: 10px; overflow: hidden; }
+    .demo-bar { display: flex; justify-content: space-between; padding: 6px 12px; background: #242725; color: #ECEBE6; font-size: 11px; }
+    .demo-screen { position: relative; overflow: hidden; width: 100%; background: #F7F6F2; }
+    .demo-screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    .demo-phone .demo-screen { aspect-ratio: 390 / 780; border-radius: 26px; }
+    .demo-window .demo-screen { aspect-ratio: 1100 / 760; }
+    html.preview #get-app, html.preview #web-links { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen w-full pb-14">
@@ -756,6 +769,19 @@
         </button>
       </div>
       <p class="text-[11px] text-muted" data-i18n="apkVersionMeta">Always downloads the latest version</p>
+      <div id="app-demo" class="pt-4 space-y-3">
+        <span class="block text-xs font-semibold text-muted" data-i18n="demoTitle">See Kutout in the apps</span>
+        <div class="demo-row">
+          <figure class="space-y-2 text-center">
+            <div class="demo-phone"><div class="demo-screen"><iframe data-w="390" data-h="780" title="Kutout on Android (preview)" tabindex="0"></iframe></div></div>
+            <figcaption class="text-[12px] text-muted" data-i18n="demoAndroid">Android app</figcaption>
+          </figure>
+          <figure class="demo-figure-window space-y-2 text-center">
+            <div class="demo-window"><div class="demo-bar"><span>Kutout</span><span aria-hidden="true">&#8211; &#9633; &#10005;</span></div><div class="demo-screen"><iframe data-w="1100" data-h="760" title="Kutout on Windows (preview)" tabindex="0"></iframe></div></div>
+            <figcaption class="text-[12px] text-muted" data-i18n="demoWindows">Windows app</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <footer class="text-center text-[11px] text-muted pt-1 pb-4 space-x-3">
@@ -889,7 +915,10 @@
         cardWebDesc: 'Use it in any browser or install the app.',
         getAppTitle: 'Get the app across platforms',
         getAppDesc: 'Install the Android APK, download a self-contained Web app bundle, or download the Windows app. On iPhone, open this page in Safari → Share → Add to Home Screen.',
-        apkVersionMeta: 'Always downloads the latest version'
+        apkVersionMeta: 'Always downloads the latest version',
+        demoTitle: 'See Kutout in the apps',
+        demoAndroid: 'Android app',
+        demoWindows: 'Windows app'
       },
       np: {
         onDeviceBadge: 'अफलाइन',
@@ -976,7 +1005,10 @@
         cardWebDesc: 'कुनै पनि ब्राउजरमा चलाउनुहोस् वा एप इन्स्टल गर्नुहोस्।',
         getAppTitle: 'सबै डिभाइसको लागि एप पाउनुहोस्',
         getAppDesc: 'एन्ड्रोइड APK इन्स्टल गर्नुहोस्, वेब एप बन्डल डाउनलोड गर्नुहोस्, वा विन्डोज एप डाउनलोड गर्नुहोस्। iPhone मा Safari → Share → Add to Home Screen गर्नुहोस्।',
-        apkVersionMeta: 'सधैं नयाँ संस्करण डाउनलोड हुन्छ'
+        apkVersionMeta: 'सधैं नयाँ संस्करण डाउनलोड हुन्छ',
+        demoTitle: 'एपमा Kutout कस्तो देखिन्छ',
+        demoAndroid: 'एन्ड्रोइड एप',
+        demoWindows: 'विन्डोज एप'
       }
     };
 
@@ -1043,7 +1075,7 @@
     let initLayerX = 0, initLayerY = 0;
 
     window.addEventListener('DOMContentLoaded', () => {
-      if ('serviceWorker' in navigator && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+      if ('serviceWorker' in navigator && !document.documentElement.classList.contains('preview') && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
       renderEmojiTray();
@@ -2538,7 +2570,9 @@
     function triggerPlatformDownload() {
       const stamp = Date.now();
       if (selectedPlatform === 'web') {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('#app-demo iframe').forEach(f => { f.removeAttribute('src'); f.removeAttribute('style'); });
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), `kutout-web-app-v38-${stamp}.html`);
         showToast(state.lang === 'np' ? 'वेब एप फाइल डाउनलोड भयो' : 'Web app HTML bundle downloaded');
@@ -2568,6 +2602,27 @@
         el.classList.remove('flex');
       }, ms || 2200);
     }
+    // Phone and window previews
+    (() => {
+      if (document.documentElement.classList.contains('preview')) return;
+      const demo = document.getElementById('app-demo');
+      if (!demo) return;
+      const frames = [...demo.querySelectorAll('iframe')];
+      if ('ResizeObserver' in window) {
+        const fit = new ResizeObserver(list => list.forEach(({ target }) => {
+          const f = target.querySelector('iframe');
+          f.style.width = f.dataset.w + 'px';
+          f.style.height = f.dataset.h + 'px';
+          f.style.transform = 'scale(' + target.clientWidth / f.dataset.w + ')';
+        }));
+        frames.forEach(f => fit.observe(f.parentElement));
+      }
+      const load = () => frames.forEach(f => { if (!f.src) f.src = 'index.html?preview'; });
+      if (!('IntersectionObserver' in window)) return load();
+      new IntersectionObserver((entries, o) => {
+        if (entries.some(e => e.isIntersecting)) { load(); o.disconnect(); }
+      }, { rootMargin: '300px' }).observe(demo);
+    })();
   </script>
 </body>
 </html>
