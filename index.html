@@ -744,7 +744,7 @@
       <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
         <button onclick="openPlatformModal('android')" class="px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold shadow-sm active:scale-95 transition flex items-center gap-1.5">
           <span>🤖</span>
-          <span data-i18n="downloadApkBtn">Download Android app (v38)</span>
+          <span data-i18n="downloadApkBtn">Download Android app</span>
         </button>
         <button onclick="openPlatformModal('web')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-ink text-[12.5px] font-semibold shadow-pill active:scale-95 transition flex items-center gap-1.5">
           <span>🌐</span>
@@ -755,11 +755,11 @@
           <span data-i18n="downloadWindowsBtn">Download Windows app</span>
         </button>
       </div>
-      <p class="text-[11px] text-muted" data-i18n="apkVersionMeta">Latest version v38 · released 12/8/2026</p>
+      <p class="text-[11px] text-muted" data-i18n="apkVersionMeta">Always downloads the latest version</p>
     </section>
 
     <footer class="text-center text-[11px] text-muted pt-1 pb-4 space-x-3">
-      <class="yr">2026</span> Kart Production. All rights reserved.</span>
+      <span>© <span class="yr">2026</span> Kart Production. All rights reserved.</span>
       <span>Powered by @imgly/background-removal (AGPL-3.0)</span>
       <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
       <a href="./privacy.html" class="underline hover:text-ink">Privacy</a>
@@ -778,20 +778,20 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span id="platform-modal-icon" class="text-xl">✂️</span>
-          <h3 id="platform-modal-title" class="font-display font-extrabold text-[16px] text-ink">Kutout Android (v38)</h3>
+          <h3 id="platform-modal-title" class="font-display font-extrabold text-[16px] text-ink">Kutout Android</h3>
         </div>
         <button onclick="closeApkModal()" class="w-7 h-7 rounded-full bg-stoneBg flex items-center justify-center text-ink font-bold">✕</button>
       </div>
       <p id="platform-modal-desc" class="text-[12px] text-muted leading-relaxed">
-        Offline-capable Android package (Capacitor build v38) with full Nepali &amp; English templates, Passport Print Sheet export, and local cutout tools.
+        Offline-capable Android package (Capacitor build) with full Nepali &amp; English templates, Passport Print Sheet export, and local cutout tools.
       </p>
       <div id="platform-modal-meta" class="p-3 rounded-2xl bg-stoneBg border border-hairline font-mono text-[11px] text-ink space-y-1">
         <div>Package: com.kartproduction.kutout</div>
-        <div>Version: 38 (Released 12/8/2026)</div>
+        <div>Version: Latest release</div>
         <div>Privacy: 0 Network Uploads</div>
       </div>
       <button id="platform-modal-action" onclick="triggerPlatformDownload()" class="w-full py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[13px] font-bold">
-        Download APK (v38)
+        Download APK
       </button>
     </div>
   </div>
@@ -802,7 +802,7 @@
         onDeviceBadge: 'On-Device',
         navTagline: 'Free • No sign-up • 100% private',
         useOnlineBtn: 'Use online',
-        downloadApkBtn: 'Download Android app (v38)',
+        downloadApkBtn: 'Download Android app',
         downloadWebBtn: 'Download Web app',
         downloadWindowsBtn: 'Download Windows app',
         heroSubtitle: 'Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.',
@@ -883,13 +883,13 @@
         cardWebDesc: 'Use it in any browser or install the app.',
         getAppTitle: 'Get the app across platforms',
         getAppDesc: 'Install the Android APK, download a self-contained Web app bundle, or download a Windows desktop launcher/HTA app. On iPhone, open this page in Safari → Share → Add to Home Screen.',
-        apkVersionMeta: 'Latest version v38 · released 12/8/2026'
+        apkVersionMeta: 'Always downloads the latest version'
       },
       np: {
         onDeviceBadge: 'अफलाइन',
         navTagline: 'निःशुल्क • साइन-अप बिना • १००% निजी',
         useOnlineBtn: 'अनलाइन प्रयोग',
-        downloadApkBtn: 'एन्ड्रोइड एप डाउनलोड (v38)',
+        downloadApkBtn: 'एन्ड्रोइड एप डाउनलोड',
         downloadWebBtn: 'वेब एप डाउनलोड',
         downloadWindowsBtn: 'विन्डोज एप डाउनलोड',
         heroSubtitle: 'केही सेकेन्डमै फोटोको ब्याकग्राउन्ड हटाउनुहोस्। निःशुल्क, साइन-अप बिना, र तपाईंको फोटो डिभाइसमै सुरक्षित रहन्छ।',
@@ -970,7 +970,7 @@
         cardWebDesc: 'कुनै पनि ब्राउजरमा चलाउनुहोस् वा एप इन्स्टल गर्नुहोस्।',
         getAppTitle: 'सबै डिभाइसको लागि एप पाउनुहोस्',
         getAppDesc: 'एन्ड्रोइड APK इन्स्टल गर्नुहोस्, वेब एप बन्डल डाउनलोड गर्नुहोस्, वा विन्डोज एप डाउनलोड गर्नुहोस्। iPhone मा Safari → Share → Add to Home Screen गर्नुहोस्।',
-        apkVersionMeta: 'नयाँ संस्करण v38 · १२/८/२०२६'
+        apkVersionMeta: 'सधैं नयाँ संस्करण डाउनलोड हुन्छ'
       }
     };
 
@@ -2496,7 +2496,7 @@
           : 'Downloads a standalone HTML Web app bundle directly from this page so you can open or host Kutout locally.';
         metaEl.innerHTML = `
           <div>Format: Standalone Web App (.html)</div>
-          <div>Version: 38 (Released 12/8/2026)</div>
+          <div>Version: Latest release</div>
           <div>Privacy: 100% Local Execution</div>
         `;
         actionEl.textContent = state.lang === 'np' ? 'वेब एप डाउनलोड गर्नुहोस्' : 'Download Web app';
@@ -2514,16 +2514,16 @@
         actionEl.textContent = state.lang === 'np' ? 'विन्डोज एप डाउनलोड गर्नुहोस्' : 'Download Windows app';
       } else {
         iconEl.textContent = '✂️';
-        titleEl.textContent = state.lang === 'np' ? 'Kutout एन्ड्रोइड (v38)' : 'Kutout Android (v38)';
+        titleEl.textContent = state.lang === 'np' ? 'Kutout एन्ड्रोइड' : 'Kutout Android';
         descEl.textContent = state.lang === 'np'
           ? 'नेपाली र अंग्रेजी टेम्प्लेट, पासपोर्ट प्रिन्ट सिट र लोकल कटआउट सुविधा भएको एन्ड्रोइड प्याकेज जानकारी।'
-          : 'Offline-capable Android package (Capacitor build v38) with full Nepali & English templates, Passport Print Sheet export, and local cutout tools.';
+          : 'Offline-capable Android package (Capacitor build) with full Nepali & English templates, Passport Print Sheet export, and local cutout tools.';
         metaEl.innerHTML = `
           <div>Package: com.kartproduction.kutout</div>
-          <div>Version: 38 (Released 12/8/2026)</div>
+          <div>Version: Latest release</div>
           <div>Privacy: 0 Network Uploads</div>
         `;
-        actionEl.textContent = state.lang === 'np' ? 'एन्ड्रोइड एप जानकारी डाउनलोड' : 'Download APK info (v38)';
+        actionEl.textContent = state.lang === 'np' ? 'एन्ड्रोइड एप डाउनलोड गर्नुहोस्' : 'Download APK';
       }
 
       document.getElementById('apk-modal').classList.remove('hidden');
@@ -2553,15 +2553,8 @@
         triggerDownload(URL.createObjectURL(blob), `Kutout-Studio-v38.hta`);
         showToast(state.lang === 'np' ? 'विन्डोज एप (.hta) डाउनलोड भयो' : 'Windows app launcher (.hta) downloaded');
       } else {
-        const infoTxt = [
-          'KUTOUT ANDROID APP (v38) - KART PRODUCTION',
-          'Package ID: com.kartproduction.kutout',
-          'Version: v38 (Released 12/8/2026)',
-          'Web App URL: https://kartproduction.github.io/kutout'
-        ].join('\n');
-        const blob = new Blob([infoTxt], { type: 'text/plain;charset=utf-8' });
-        triggerDownload(URL.createObjectURL(blob), `Kutout-Android-v38-info.txt`);
-        showToast(state.lang === 'np' ? 'एन्ड्रोइड v38 जानकारी डाउनलोड भयो' : 'Android v38 release info downloaded');
+        window.location.href = 'https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk';
+        showToast(state.lang === 'np' ? 'एन्ड्रोइड एप डाउनलोड हुँदैछ' : 'Downloading Android app (APK)');
       }
       closeApkModal();
     }
