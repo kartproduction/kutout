@@ -749,6 +749,13 @@
       </div>
     </section>
 
+    <!-- Update link: shown only inside the Android and Windows apps -->
+    <section id="app-update" style="display:none" class="studio-card !p-5 text-center space-y-3">
+      <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="updTitle">Updates</h2>
+      <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="updDesc">Opens the Kutout website. If something is new, download it from “Get the app across platforms” at the bottom of the page.</p>
+      <a href="https://kartproduction.github.io/kutout/#get-app" target="_blank" rel="noopener" data-i18n="updBtn" class="inline-block px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold shadow-sm active:scale-95 transition">Check for updates</a>
+    </section>
+
     <section id="get-app" class="studio-card !p-5 text-center space-y-3">
       <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="getAppTitle">Get the app across platforms</h2>
       <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="getAppDesc">
@@ -794,6 +801,7 @@
       </span>
       <script>if (location.hostname === 'localhost' || location.protocol === 'app:') {
         document.getElementById('web-links').hidden = document.getElementById('get-app').hidden = document.getElementById('card-web').hidden = true; // Android app, Windows app
+        document.getElementById('app-update').style.display = '';
         document.getElementById('feature-cards').classList.replace('sm:grid-cols-3', 'sm:grid-cols-2');}</script>
     </footer>
   </main>
@@ -918,7 +926,10 @@
         apkVersionMeta: 'Always downloads the latest version',
         demoTitle: 'See Kutout in the apps',
         demoAndroid: 'Android app',
-        demoWindows: 'Windows app'
+        demoWindows: 'Windows app',
+        updTitle: 'Updates',
+        updDesc: 'Opens the Kutout website. If something is new, download it from “Get the app across platforms” at the bottom of the page.',
+        updBtn: 'Check for updates'
       },
       np: {
         onDeviceBadge: 'अफलाइन',
@@ -1008,7 +1019,10 @@
         apkVersionMeta: 'सधैं नयाँ संस्करण डाउनलोड हुन्छ',
         demoTitle: 'एपमा Kutout कस्तो देखिन्छ',
         demoAndroid: 'एन्ड्रोइड एप',
-        demoWindows: 'विन्डोज एप'
+        demoWindows: 'विन्डोज एप',
+        updTitle: 'अपडेट',
+        updDesc: 'Kutout को वेबसाइट खुल्छ। केही नयाँ भए पेजको तलको “सबै डिभाइसको लागि एप पाउनुहोस्” बाट डाउनलोड गर्नुहोस्।',
+        updBtn: 'अपडेट जाँच गर्नुहोस्'
       }
     };
 
@@ -1075,6 +1089,7 @@
     let initLayerX = 0, initLayerY = 0;
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (location.hash === '#get-app') setTimeout(() => { const g = document.getElementById('get-app'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
       if ('serviceWorker' in navigator && !document.documentElement.classList.contains('preview') && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
