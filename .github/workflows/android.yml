@@ -52,3 +52,32 @@ jobs:
             Kutout.apk
             Kutout-v${{ github.run_number }}.apk
             Kutout.aab
+
+  windows:
+    # runs after the APK job, because that job creates the release this file is added to
+    needs: apk
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Collect the app files
+        shell: bash
+        run: mkdir -p www && cp index.html privacy.html icon-192.png icon-512.png apple-touch-icon.png manifest.webmanifest example-photo.jpg example-cutout.png www/
+      - name: Bundle AI model and library into the app (offline)
+        continue-on-error: true
+        shell: bash
+        run: bash bundle-offline.sh app
+      - name: Build the Windows app
+        shell: bash
+        run: |
+          cp -r www desktop/www
+          cp icon-512.png desktop/icon.png
+          cd desktop
+          npm install
+          npx electron-builder --win portable --publish never
+      - name: Add the Windows app to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v${{ github.run_number }} desktop/dist/Kutout-Windows.exe --clobber
