@@ -736,7 +736,7 @@
       </div>
     </section>
 
-    <section class="studio-card !p-5 text-center space-y-3">
+    <section id="get-app" class="studio-card !p-5 text-center space-y-3">
       <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="getAppTitle">Get the app across platforms</h2>
       <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="getAppDesc">
         Install the Android APK, download a self-contained Web app bundle, or download the Windows app. On iPhone, open this page in Safari → Share → Add to Home Screen.
@@ -766,7 +766,7 @@
         <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
         <a href="https://kartproduction.github.io/kutout/privacy.html" class="underline hover:text-ink">Privacy</a>
       </span>
-      <script>if (location.hostname === 'localhost' || location.protocol === 'app:') document.getElementById('web-links').hidden = true; // Android app, Windows app</script>
+      <script>if (location.hostname === 'localhost' || location.protocol === 'app:') document.getElementById('web-links').hidden = document.getElementById('get-app').hidden = true; // Android app, Windows app</script>
     </footer>
   </main>
 
