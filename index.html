@@ -1,519 +1,2587 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#5b5bf0">
-<meta name="description" content="Kutout removes image backgrounds free, privately on your device. Touch-up brushes, gradients, photo backgrounds, shadows and export presets. Web and Android.">
-<meta property="og:type" content="website"><meta property="og:title" content="Kutout – Free Background Remover">
-<meta property="og:description" content="Remove image backgrounds in seconds. Free, private, on-device. Web and Android.">
-<meta property="og:image" content="https://kartproduction.github.io/kutout/og-image.png"><meta property="og:url" content="https://kartproduction.github.io/kutout/">
-<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kutout – free background remover"><meta name="twitter:title" content="Kutout – Free Background Remover"><meta name="twitter:description" content="Remove image backgrounds in seconds. Free, private, on-device. Web and Android."><meta name="twitter:image" content="https://kartproduction.github.io/kutout/og-image.png"><link rel="canonical" href="https://kartproduction.github.io/kutout/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Lobster&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Hind:wght@400;700&family=Mukta:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap">
-<title>Kutout – Free Background Remover (Web &amp; Android)</title>
-<style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#161a23;--mute:#6b7280;--accent:#5b5bf0;--line:#e3e6ee}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--text:#eef0f6;--mute:#9aa1b2;--line:#2a2e3a}}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Devanagari','Mukta',sans-serif;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-main{max-width:720px;margin:0 auto;padding:24px 0}
-h1{font-size:1.6rem;margin:0 0 4px}
-p.sub{color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-#drop{border:2px dashed var(--line);border-radius:14px;padding:40px 16px;text-align:center;cursor:pointer}
-#drop.over{border-color:var(--accent)}
-button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;cursor:pointer}
-button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
-button:disabled{opacity:.5}
-#stage{display:none}
-.view{border-radius:12px;overflow:hidden;background:#fff;text-align:center;
-background-image:linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%);
-background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-#frame{display:inline-block;max-width:100%;line-height:0}
-.view img{max-width:100%;max-height:60vh;display:block;margin:0 auto}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
-.sw.on{border-color:var(--accent)}
-#bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden;display:none}
-#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-#msg{color:var(--mute);margin-top:10px;font-size:.9rem;min-height:1.2em}
-header.hero{text-align:center;padding:28px 0 8px}
-.hero h1{font-size:2.2rem}
-.hero .sub{max-width:480px;margin:8px auto 18px}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-a.btn{text-decoration:none;display:inline-block}
-a.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
-.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.92rem;color:var(--mute)}
-.feat b{display:block;color:var(--text);margin-bottom:4px}
-#get{margin-top:24px;text-align:center}
-#get p{color:var(--mute);font-size:.9rem;margin:8px 0 0}
-footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:20px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="description" content="Remove image backgrounds in seconds. Free, no sign-up, bilingual English & Nepali poster/cutout studio where photos stay on your device." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="canonical" href="https://kartproduction.github.io/kutout/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kutout – Free Background Remover" />
+  <meta property="og:description" content="Remove image backgrounds in seconds. Free, private, on-device. Web and Android." />
+  <meta property="og:url" content="https://kartproduction.github.io/kutout/" />
+  <meta property="og:image" content="https://kartproduction.github.io/kutout/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kutout – Free Background Remover" />
+  <meta name="twitter:description" content="Remove image backgrounds in seconds. Free, private, on-device. Web and Android." />
+  <meta name="twitter:image" content="https://kartproduction.github.io/kutout/og-image.png" />
+  <title>Kutout — Bilingual On-Device Cutout & Poster Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Latin + Full Nepali Devanagari Suite -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Hind:wght@400;600;700&family=Impact&family=JetBrains+Mono:wght@400;600;700&family=Lobster&family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Oswald:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Tiro+Devanagari+Nepali:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-#cv{max-width:100%;max-height:60vh;display:block;margin:0 auto}
-button.on{outline:2px solid var(--accent)}
-button.sm{padding:8px 12px;font-size:.9rem}
-select,input[type=range]{font-size:.9rem;max-width:150px}
-select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-label.c{font-size:.9rem;color:var(--mute);display:flex;gap:4px;align-items:center}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<main>
-  <div style="text-align:right"><button class="alt sm" id="lang">नेपाली</button></div>
-  <header class="hero">
-    <h1>✂️ Kutout</h1>
-    <p class="sub">Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.</p>
-    <div class="cta"><a class="btn" href="#tool">Use online</a><a class="btn alt" id="apk" href="#get">Download Android app</a></div>
-  </header>
-  <div id="tool" style="height:16px"></div>
-  <div class="card" id="pick">
-    <div id="drop"><div style="font-size:2rem">🖼️</div><strong>Tap to choose images</strong>
-      <div style="color:var(--mute)">drag &amp; drop, or paste (Ctrl+V) · select several to batch</div></div>
-    <input id="file" type="file" accept="image/*" multiple hidden>
-    <div style="text-align:center;margin-top:10px"><label class="c" style="justify-content:center"><input type="checkbox" id="qual">Best quality (slower)</label> <button class="alt sm" id="resume" hidden>↩ Continue where you left off</button></div>
-    <div style="text-align:center;margin-top:10px"><button class="alt sm" id="demo">✨ Try an example</button> <button class="alt sm" id="openp">📂 Open saved project</button><div style="color:var(--mute);font-size:.85rem;margin-top:10px">🔒 Your photos never leave your device</div><input id="pfile" type="file" accept=".json,application/json" hidden></div>
-  </div>
-  <div class="card" id="stage">
-    <div class="view" id="view"><canvas id="cv"></canvas></div>
-    <div id="bar"><i></i></div><div id="msg"></div>
-    <div class="row" id="errrow" style="display:none"><button id="retry">Try again</button><a class="btn alt" id="report" href="https://github.com/kartproduction/kutout/issues" target="_blank" rel="noopener">Report a problem</a></div>
-    <div id="opts" style="display:none">
-      <div class="row"><span style="color:var(--mute)">Template:</span><select id="tpl"><option value="">Choose a poster template…</option><optgroup label="Portrait"><option value="sale">Sale</option><option value="night">Night event</option><option value="min">Minimal</option><option value="bday">Birthday</option><option value="fashion">Fashion</option><option value="sport">Game day</option><option value="quote">Quote</option></optgroup><optgroup label="Landscape"><option value="yt">YouTube thumbnail</option><option value="slide">Presentation slide</option><option value="banner">Cover banner</option><option value="salew">Sale (wide)</option><option value="eventw">Live event (wide)</option></optgroup><optgroup label="नेपाली"><option value="dashain">दशैं</option><option value="tihar">तिहार</option><option value="bdayne">जन्मदिन</option><option value="nyne">नयाँ वर्ष</option></optgroup></select></div>
-      <div class="row"><label class="c">Before ⟷ After <input type="range" id="cmp" min="0" max="100" value="0"></label></div>
-      <div class="row"><span style="color:var(--mute)">Touch-up:</span>
-        <button class="alt sm" data-t="erase">Erase</button><button class="alt sm" data-t="restore">Restore</button><button class="alt sm" data-t="move">Move photo</button><button class="alt sm" data-t="text">Move text/logo</button><button class="alt sm" data-t="crop">Crop</button><button class="sm" id="cropgo">Apply crop</button><button class="alt sm" id="cropx">✕</button>
-        <label class="c">Brush <input type="range" id="bs" min="5" max="100" value="30"></label>
-        <button class="alt sm" id="undo">Undo</button><button class="alt sm" id="redo">Redo</button><label class="c"><input type="checkbox" id="soft">Soft brush</label></div>
-      <div class="row"><span style="color:var(--mute)">Background:</span>
-        <button class="sw on" data-c="" title="Transparent" style="background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/12px 12px"></button>
-        <button class="sw" data-c="#ffffff" style="background:#fff"></button><button class="sw" data-c="#000000" style="background:#000"></button><button class="sw" data-c="#5b5bf0" style="background:#5b5bf0"></button>
-        <input type="color" id="custom" value="#ffcc00" title="Custom color">
-        <button class="sw g" data-a="#ff7e5f" data-b="#feb47b" title="Sunset" style="background:linear-gradient(#ff7e5f,#feb47b)"></button>
-        <button class="sw g" data-a="#43cea2" data-b="#185a9d" title="Ocean" style="background:linear-gradient(#43cea2,#185a9d)"></button>
-        <button class="sw g" data-a="#a18cd1" data-b="#fbc2eb" title="Lavender" style="background:linear-gradient(#a18cd1,#fbc2eb)"></button>
-        <button class="sw g" data-a="#0f2027" data-b="#2c5364" title="Night" style="background:linear-gradient(#0f2027,#2c5364)"></button>
-        <button class="sw g" data-a="#fceabb" data-b="#f8b500" title="Gold" style="background:linear-gradient(#fceabb,#f8b500)"></button>
-        <button class="alt sm" id="bgimg" type="button">🖼️ Photo</button><button class="alt sm" id="bgblur" type="button">Blurred photo</button><button class="sw pt" data-p="dots" data-a="#FFE0B2" data-b="#FFB347" title="Dots" style="background:radial-gradient(#FFE0B2 30%,#FFB347 32%) 0 0/10px 10px"></button><button class="sw pt" data-p="stripes" data-a="#BFE6F7" data-b="#3DA5D9" title="Stripes" style="background:repeating-linear-gradient(90deg,#BFE6F7 0 5px,#3DA5D9 5px 10px)"></button><button class="sw pt" data-p="checks" data-a="#D6F5E4" data-b="#47B881" title="Checks" style="background:repeating-conic-gradient(#D6F5E4 0 25%,#47B881 0 50%) 0 0/12px 12px"></button><button class="sw pt" data-p="diag" data-a="#E6D8F7" data-b="#9B6BD6" title="Diagonal" style="background:repeating-linear-gradient(45deg,#E6D8F7 0 4px,#9B6BD6 4px 9px)"></button><input type="file" id="bgfile" accept="image/*" hidden>
-        <label class="c">Zoom <input type="range" id="zm" min="100" max="300" value="100"></label></div>
-      <div class="row"><span style="color:var(--mute)">Text:</span><button class="sm" id="addt">+ Add text</button><button class="alt sm" id="delt">Delete</button>
-        <textarea id="tt" rows="2" placeholder="Your text" style="flex:1;min-width:140px;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)"></textarea></div>
-      <div class="row"><select id="tf"><option value="Impact, Haettenschweiler, sans-serif">Impact</option><option value="Arial Black, Arial, sans-serif">Arial Black</option><option value="Georgia, serif">Georgia</option><option value="Brush Script MT, cursive">Script</option><option value="Courier New, monospace">Typewriter</option><option value="system-ui, sans-serif">Clean</option>
-          <option value="'Anton', Impact, sans-serif">Anton</option><option value="'Bebas Neue', Impact, sans-serif">Bebas Neue</option><option value="'Oswald', 'Arial Black', sans-serif">Oswald</option><option value="'Playfair Display', Georgia, serif">Playfair</option><option value="'Pacifico', 'Brush Script MT', cursive">Pacifico</option><option value="'Lobster', 'Brush Script MT', cursive">Lobster</option><option value="'Permanent Marker', 'Brush Script MT', cursive">Marker</option>
-          <option value="'Noto Sans Devanagari', 'Mukta', sans-serif">नेपाली · Noto Sans</option><option value="'Mukta', sans-serif">नेपाली · Mukta</option><option value="'Hind', 'Mukta', sans-serif">नेपाली · Hind</option><option value="'Tiro Devanagari Hindi', serif">नेपाली · Tiro</option></select>
-        <input type="color" id="tc" value="#ffffff" title="Text color"><label class="c">Size <input type="range" id="ts" min="3" max="40" value="12"></label>
-        <label class="c"><input type="checkbox" id="tb" checked>Bold</label><label class="c"><input type="checkbox" id="tsh" checked>Shadow</label><label class="c"><input type="checkbox" id="tz">Behind subject</label><label class="c"><input type="checkbox" id="tk">Outline</label><label class="c">Rotate selected <input type="range" id="tr" min="-45" max="45" value="0"></label></div>
-      <div class="row"><span style="color:var(--mute)">Logo:</span><button class="sm" id="adds">+ Logo / sticker</button><button class="alt sm" id="dels">Delete</button>
-        <label class="c">Size <input type="range" id="ss" min="5" max="90" value="22"></label><input type="file" id="sfile" accept="image/*" hidden></div>
-      <div class="row"><span style="color:var(--mute)">Shapes:</span><button class="sm" data-h="rect">▭ Box</button><button class="sm" data-h="circle">● Circle</button><button class="sm" data-h="bar">▬ Banner</button><button class="sm" data-h="star">★ Star</button><button class="sm" data-h="heart">♥ Heart</button><button class="sm" data-h="burst">✸ Burst</button><button class="sm" data-h="arrow">➜ Arrow</button><button class="sm" data-h="bubble">💬 Bubble</button><input type="color" id="shc" value="#ffd000" title="Shape color"><label class="c">Opacity <input type="range" id="sho" min="10" max="100" value="100"></label><button class="alt sm" id="ctr">Center selected</button></div>
-      <div class="row"><span style="color:var(--mute)">Arrange:</span><button class="alt sm" id="zf">▲ Front</button><button class="alt sm" id="zb">▼ Back</button><button class="alt sm" id="dup">Duplicate</button>
-        <label class="c"><input type="checkbox" id="grid">Grid</label><label class="c"><input type="checkbox" id="snap" checked>Snap</label></div>
-      <div class="row"><span style="color:var(--mute)">Filter:</span><select id="flt"><option value="">None</option><option value="bw">Black &amp; white</option><option value="sepia">Sepia</option><option value="vivid">Vivid</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="fade">Fade</option></select>
-        <label class="c">Bright <input type="range" id="fb" min="50" max="150" value="100"></label><label class="c">Contrast <input type="range" id="fc" min="50" max="150" value="100"></label><label class="c">Blur photo bg <input type="range" id="fbl" min="0" max="20" value="0"></label><label class="c">Smooth edges <input type="range" id="sm" min="0" max="10" value="0"></label></div>
-      <div class="row"><span style="color:var(--mute)">Emoji:</span><span id="emo" style="display:flex;gap:4px;flex-wrap:wrap"></span></div>
-      <div class="row"><span style="color:var(--mute)">Passport photo:</span><button class="alt sm" data-pp="pp35">35×45 mm</button><button class="alt sm" data-pp="pp2">2×2 in</button><button class="alt sm" data-pp="pp33">33×48 mm</button>
-        <button class="sw pc" data-pc="#FFFFFF" title="White" style="background:#fff"></button><button class="sw pc" data-pc="#2D6CDF" title="Blue" style="background:#2D6CDF"></button><button class="sw pc" data-pc="#C8102E" title="Red" style="background:#C8102E"></button><button class="sw pc" data-pc="#E5E5E5" title="Light gray" style="background:#E5E5E5"></button>
-        <select id="sheet"><option value="one">Single photo</option><option value="4x6">Print sheet 4×6 in</option><option value="a4">Print sheet A4</option></select></div>
-      <div class="row"><span style="color:var(--mute)">Brand:</span><button class="alt sm" id="bsave">Save brand</button><button class="alt sm" id="buse">Use brand</button><span id="bcols" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
-      <div class="row"><span style="color:var(--mute)">Effects:</span>
-        <label class="c"><input type="checkbox" id="shadow">Shadow</label><label class="c"><input type="checkbox" id="outline">Sticker outline</label><label class="c">Subject ⟷ <input type="range" id="sx" min="-50" max="50" value="0"></label><label class="c">Subject ↕ <input type="range" id="sy" min="-50" max="50" value="0"></label><label class="c">Subject size <input type="range" id="sz" min="40" max="160" value="100"></label></div>
-      <div class="row"><span style="color:var(--mute)">Export:</span>
-        <select id="fmt"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="pdf">PDF</option><option value="docx">Word (.docx)</option><option value="svg">SVG</option><option value="txt">Text (.txt)</option></select>
-        <select id="size"><option value="orig">Original size</option><option value="sq">Square 1080</option><option value="story">Story 1080×1920</option><option value="pass">Passport 413×531</option><option value="a4">Poster A4 (1240×1754)</option><option value="p45">Poster 4:5 (1080×1350)</option><option value="yt">Thumbnail 1280×720</option><option value="land">Landscape 1920×1080</option><option value="fb">Cover banner 1640×624</option><option value="a4l">Poster A4 landscape</option><option value="pp35">Passport 35×45 mm</option><option value="pp2">Photo 2×2 in</option><option value="pp33">ID 33×48 mm</option></select>
-        <label class="c"><input type="checkbox" id="trim">Crop to subject</label><select id="cap"><option value="0">No size limit</option><option value="100">Under 100 KB</option><option value="200">Under 200 KB</option><option value="500">Under 500 KB</option><option value="1024">Under 1 MB</option></select></div>
-    </div>
-    <div class="row"><button id="dl" disabled>Download</button><button class="alt" id="share">Share</button><button class="alt" id="savep">💾 Save project</button><button class="alt" id="again">New image</button></div>
-  </div>
-  <div class="feat">
-    <div><b>🔒 Private</b>Everything runs on your device. Nothing is uploaded.</div>
-    <div><b>🖌️ Touch-up &amp; effects</b>Fix edges, add backgrounds, shadows and sticker outlines.</div>
-    <div><b>📱 Web &amp; Android</b>Use it in any browser or install the app.</div>
-  </div>
-  <div class="card" id="get"><strong>Get the Android app</strong>
-    <p>Download the APK, open it, and allow “install from unknown sources” if asked. On iPhone, open this page in Safari → Share → Add to Home Screen.</p>
-    <div class="cta" style="margin-top:12px"><a class="btn" id="apk2" href="#">Download APK</a></div><p id="apkinfo"></p></div>
-  <footer>© <span class="yr">2026</span> Kart Production. All rights reserved.<br>Powered by @imgly/background-removal (AGPL-3.0) · <a id="src" href="https://github.com/kartproduction/kutout" style="color:inherit">Source</a> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
-</main>
-<script type="module">
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let APK_URL='https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk';
-$('#apk2').href=APK_URL;$('#apk').href=APK_URL;
-fetch('https://api.github.com/repos/kartproduction/kutout/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
-  const a=j&&(j.assets||[]).find(x=>/^Kutout-v.*\.apk$/.test(x.name));if(!a)return;
-  $('#apk2').href=$('#apk').href=a.browser_download_url;
-  $('#apk').textContent='Download Android app ('+j.tag_name+')';$('#apk2').textContent='Download APK ('+j.tag_name+')';
-  $('#apkinfo').textContent='Latest version '+j.tag_name+' · released '+new Date(j.published_at).toLocaleDateString();
-}).catch(()=>{});
-document.querySelectorAll('.yr').forEach(e=>{const y=new Date().getFullYear();e.textContent=y>2026?'2026–'+y:'2026'});
-const NATIVE=!!window.Capacitor?.isNativePlatform?.();
-if('serviceWorker' in navigator&&!NATIVE&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(NATIVE){$('.cta').style.display='none';$('#get').style.display='none'}
-const LIB='https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm';
-const cv=$('#cv'),msg=$('#msg'),bar=$('#bar'),fill=$('#bar i');
-let orig,cut,bg=null,zoom=1,ox=0,oy=0,tool='',cmp=0,name='image',undo=[],busy=false,last=null,drag=null,raf=0;
-let redoL=[],lastKey='',lastSnap=null,commitT=0,UID=1,soy=0,ssc=1,cropR=null,cropping=false,editN=0,lastFiles=null,smKey='',smCan=null;
-
-// ---------- compositing ----------
-let bb=null,place={};
-function bbox(){if(bb)return bb;const d=cut.getContext('2d').getImageData(0,0,cut.width,cut.height).data;let x0=1e9,y0=1e9,x1=-1,y1=-1;
-  for(let y=0;y<cut.height;y++)for(let i=0;i<cut.width;i++)if(d[(y*cut.width+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
-  return bb=(x1<0?[0,0,cut.width,cut.height]:[x0,y0,x1-x0+1,y1-y0+1])}
-function sil(){const c=document.createElement('canvas');c.width=cut.width;c.height=cut.height;const x=c.getContext('2d');x.drawImage(cut,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return c}
-let texts=[],sel=-1;
-let shp=[],hsel=-1,sox=0,guide={},rawx=0,rawy=0;
-function shapePath(x,k,dw,dh){x.beginPath();
-  if(k==='circle')x.ellipse(0,0,dw/2,dh/2,0,0,7);
-  else if(k==='star'||k==='burst'){const n=k==='star'?5:16,R=dw/2,r=k==='star'?R*.45:R*.8;for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r:R;x[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr*(dh/dw))}x.closePath()}
-  else if(k==='heart'){const s=dw/2,y=dh/dw;x.moveTo(0,s*.9*y);x.bezierCurveTo(-s*1.3,s*.1*y,-s*.9,-s*.9*y,0,-s*.35*y);x.bezierCurveTo(s*.9,-s*.9*y,s*1.3,s*.1*y,0,s*.9*y);x.closePath()}
-  else if(k==='arrow'){const w=dw/2,h=dh/2;x.moveTo(-w,-h*.35);x.lineTo(w*.2,-h*.35);x.lineTo(w*.2,-h);x.lineTo(w,0);x.lineTo(w*.2,h);x.lineTo(w*.2,h*.35);x.lineTo(-w,h*.35);x.closePath()}
-  else if(k==='bubble'){const w=dw/2,h=dh/2,r=Math.min(h,w)*.5;x.moveTo(-w+r,-h);x.lineTo(w-r,-h);x.quadraticCurveTo(w,-h,w,-h+r);x.lineTo(w,h-r);x.quadraticCurveTo(w,h,w-r,h);x.lineTo(-w*.1,h);x.lineTo(-w*.45,h+h*.6);x.lineTo(-w*.4,h);x.lineTo(-w+r,h);x.quadraticCurveTo(-w,h,-w,h-r);x.lineTo(-w,-h+r);x.quadraticCurveTo(-w,-h,-w+r,-h);x.closePath()}
-  else x.rect(-dw/2,-dh/2,dw,dh)}
-function drawH(x,w,h,front){for(const t of shp){if(!!t.front!==front)continue;x.save();x.globalAlpha=t.op;x.fillStyle=t.color;const dw=t.w*w,dh=dw*t.ar;x.translate(t.x*w,t.y*h);if(t.rot)x.rotate(t.rot*Math.PI/180);shapePath(x,t.k,dw,dh);x.fill();x.restore()}}
-// pattern backgrounds
-function drawPat(x,w,h,b){const u=w/18;x.fillStyle=b.b;x.fillRect(0,0,w,h);x.fillStyle=b.a;x.strokeStyle=b.a;
-  if(b.p==='dots'){for(let j=0;j*u*2<h+u;j++)for(let i=0;i*u*2<w+u;i++){x.beginPath();x.arc(i*u*2+(j%2?u:0),j*u*2,u*.42,0,7);x.fill()}}
-  else if(b.p==='stripes'){for(let i=0;i*u*2<w;i++)x.fillRect(i*u*2,0,u,h)}
-  else if(b.p==='checks'){for(let j=0;j*u<h;j++)for(let i=0;i*u<w;i++)if((i+j)%2)x.fillRect(i*u,j*u,u,u)}
-  else{x.lineWidth=u*.5;for(let i=-h;i<w;i+=u*1.6){x.beginPath();x.moveTo(i,0);x.lineTo(i+h,h);x.stroke()}}}
-const FL={bw:'grayscale(1)',sepia:'sepia(.85)',vivid:'saturate(1.7) contrast(1.1)',warm:'sepia(.3) saturate(1.3) hue-rotate(-12deg)',cool:'saturate(1.1) hue-rotate(15deg) brightness(1.03)',fade:'contrast(.85) saturate(.8) brightness(1.1)'};
-const filt=()=>`${FL[$('#flt').value]||''} brightness(${$('#fb').value}%) contrast(${$('#fc').value}%)`;
-function guides(x,w,h){if(cropR){x.save();x.strokeStyle='#fff';x.lineWidth=2;x.setLineDash([8,6]);x.strokeRect(Math.min(cropR.x0,cropR.x1),Math.min(cropR.y0,cropR.y1),Math.abs(cropR.x1-cropR.x0),Math.abs(cropR.y1-cropR.y0));x.restore()}if($('#grid').checked){x.strokeStyle='rgba(120,120,255,.8)';x.lineWidth=1.5;x.beginPath();for(const v of[1/3,.5,2/3]){x.moveTo(v*w,0);x.lineTo(v*w,h);x.moveTo(0,v*h);x.lineTo(w,v*h)}x.stroke()}
-  if(guide.x!=null||guide.y!=null){x.strokeStyle='#ff2d95';x.lineWidth=2;x.beginPath();if(guide.x!=null){x.moveTo(guide.x*w,0);x.lineTo(guide.x*w,h)}if(guide.y!=null){x.moveTo(0,guide.y*h);x.lineTo(w,guide.y*h)}x.stroke()}}
-function drawT(x,w,h,behind){for(const t of texts){if(!!t.behind!==behind||!t.t)continue;x.save();const fs=t.size*w;x.translate(t.x*w,t.y*h);if(t.rot)x.rotate(t.rot*Math.PI/180);
-  x.font=`${t.bold?'bold ':''}${fs}px ${t.font}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=t.color;
-  if(t.shadow){x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=fs*.12;x.shadowOffsetY=fs*.04}
-  if(t.stroke){x.lineWidth=fs*.09;x.lineJoin='round';const c=t.color.replace('#',''),l=parseInt(c.slice(0,2),16)*.3+parseInt(c.slice(2,4),16)*.6+parseInt(c.slice(4,6),16)*.1;x.strokeStyle=l>140?'#000':'#fff'}
-  const L=t.t.split('\n');L.forEach((l,i)=>{const yy=(i-(L.length-1)/2)*fs*1.15;if(t.stroke)x.strokeText(l,0,yy);x.fillText(l,0,yy)});x.restore()}}
-let stk=[],ssel=-1;
-function drawS(x,w,h,back){for(const t of stk){if(!!t.back!==back)continue;const dw=t.w*w,dh=dw*t.bmp.height/t.bmp.width;x.save();x.translate(t.x*w,t.y*h);if(t.rot)x.rotate(t.rot*Math.PI/180);x.drawImage(t.bmp,-dw/2,-dh/2,dw,dh);x.restore()}}
-const loadFont=f=>{try{document.fonts.load(`40px ${f}`).then(render).catch(()=>{})}catch(_){}};
-// Smooth edges: softens the cut-out's edge a little (cached until you edit the picture)
-function subj(){const v=+$('#sm').value;if(!v||!('filter' in cut.getContext('2d')))return cut;const key=v+'|'+editN+'|'+cut.width;if(smKey===key&&smCan)return smCan;
-  const c=mk(cut.width,cut.height),x=c.getContext('2d');x.drawImage(cut,0,0);x.globalCompositeOperation='destination-in';x.filter=`blur(${v*cut.width/1500}px)`;x.drawImage(cut,0,0);smCan=c;smKey=key;return c}
-function compose(w,h,trim,fit,pv){
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
-  if(bg?.kind==='color'){x.fillStyle=bg.v;x.fillRect(0,0,w,h)}
-  else if(bg?.kind==='grad'){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,bg.a);g.addColorStop(1,bg.b);x.fillStyle=g;x.fillRect(0,0,w,h)}
-  else if(bg?.kind==='img'){const k=Math.max(w/bg.bmp.width,h/bg.bmp.height)*zoom,dw=bg.bmp.width*k,dh=bg.bmp.height*k;x.filter=filt()+` blur(${$('#fbl').value*w/1000}px)`;x.drawImage(bg.bmp,(w-dw)/2+ox*w,(h-dh)/2+oy*h,dw,dh);x.filter='none'}
-  else if(bg?.kind==='blur'){const k=Math.max(w/orig.width,h/orig.height)*zoom*1.1,dw=orig.width*k,dh=orig.height*k,f=Math.max(8,(+$('#fbl').value||8)*1.5),t=mk(Math.max(8,Math.round(dw/f)),Math.max(8,Math.round(dh/f)));   // small copy stretched back up = soft blur on every browser
-    t.getContext('2d').drawImage(orig,0,0,t.width,t.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(t,(w-dw)/2+ox*w,(h-dh)/2+oy*h,dw,dh)}
-  else if(bg?.kind==='pat')drawPat(x,w,h,bg)
-  const pp=fit===2,[sx,sy,sw,sh]=(trim||pp)?bbox():[0,0,cut.width,cut.height],k=(pp?w*.9/sw:fit?Math.min(w/sw,h/sh)*.92:Math.max(w/sw,h/sh))*ssc,dw=sw*k,dh=sh*k,dx=(w-dw)/2+sox*w,dy=(pp?h*.05:fit?h-dh-h*.03:(h-dh)/2)+soy*h;   // passport sizes: head and shoulders fill the width, top near the edge
-  if(pv)place={dx,dy,k,sx,sy,sw,sh,dw,dh};drawH(x,w,h,false);drawS(x,w,h,true);drawT(x,w,h,true);
-  if($('#outline').checked){const r=Math.max(2,dw*.012),s=sil();for(let a=0;a<16;a++)x.drawImage(s,sx,sy,sw,sh,dx+Math.cos(a*Math.PI/8)*r,dy+Math.sin(a*Math.PI/8)*r,dw,dh)}
-  if($('#shadow').checked){x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=dw*.04;x.shadowOffsetY=dw*.015}
-  x.filter=filt();x.drawImage(subj(),sx,sy,sw,sh,dx,dy,dw,dh);x.filter='none';x.shadowColor="transparent";drawH(x,w,h,true);drawS(x,w,h,false);drawT(x,w,h,false);return c}
-function dims(){const z=SIZES[$('#size').value],t=$('#trim').checked;let w=cut.width,h=cut.height;if(z){w=z[0];h=z[1]}else if(t){const q=bbox();w=q[2];h=q[3]}return{w,h,t,fit:(z&&z[2])||0}}
-function render(){queueCommit();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!cut)return;
-  const d=dims(),s=Math.min(1,1000/Math.max(d.w,d.h)),w=Math.round(d.w*s),h=Math.round(d.h*s),c=compose(w,h,d.t,d.fit,true);
-  cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(c,0,0);
-  if(cmp>0){const cw=w*cmp/100,p=place;x.save();x.beginPath();x.rect(0,0,cw,h);x.clip();x.drawImage(orig,p.sx,p.sy,p.sw,p.sh,p.dx,p.dy,p.dw,p.dh);x.restore();x.fillStyle='#fff';x.fillRect(cw-1,0,2,h)}guides(x,w,h)})}
-
-// ---------- brushes / move ----------
-const rad=()=>$('#bs').value/2000*Math.max(cut.width,cut.height);
-const pt=e=>{const r=cv.getBoundingClientRect(),p=place;return[p.sx+((e.clientX-r.left)/r.width*cv.width-p.dx)/p.k,p.sy+((e.clientY-r.top)/r.height*cv.height-p.dy)/p.k]};
-function stamp(p){bb=null;editN++;const x=cut.getContext('2d'),r=rad(),soft=$('#soft').checked;x.save();
-  if(soft){
-    if(tool==='erase'){const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.globalCompositeOperation='destination-out';x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill()}
-    else{const s=Math.max(2,Math.ceil(r*2)),t=mk(s,s),tx=t.getContext('2d');tx.drawImage(orig,p[0]-r,p[1]-r,s,s,0,0,s,s);tx.globalCompositeOperation='destination-in';const g=tx.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');tx.fillStyle=g;tx.fillRect(0,0,s,s);x.drawImage(t,p[0]-r,p[1]-r)}
-  }else{x.beginPath();x.arc(p[0],p[1],r,0,7);if(tool==='erase'){x.globalCompositeOperation='destination-out';x.fill()}else{x.clip();x.drawImage(orig,0,0,cut.width,cut.height)}}
-  x.restore();render()}
-cv.onpointerdown=e=>{if(!cut||!tool)return;cv.setPointerCapture(e.pointerId);
-  if(tool==='move')drag=[e.clientX,e.clientY];
-  else if(tool==='text'){const r=cv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;let m=null,md=1e9;
-    [...texts.map((t,i)=>['t',i,t]),...stk.map((t,i)=>['s',i,t]),...shp.map((t,i)=>['h',i,t])].forEach(([k,i,t])=>{const q=Math.hypot(t.x-fx,t.y-fy);if(q<md){md=q;m=[k,i]}});
-    if(m){pick(m[0],m[1]);drag=[e.clientX,e.clientY];const o=curObj();rawx=o.x;rawy=o.y}}
-  else if(tool==='crop'){const c=cvXY(e);cropR={x0:c[0],y0:c[1],x1:c[0],y1:c[1]};cropping=true}
-  else{push();last=pt(e);stamp(last)}};
-cv.onpointermove=e=>{if(cropping&&cropR){const c=cvXY(e);cropR.x1=c[0];cropR.y1=c[1];render();return}if(drag){const r=cv.getBoundingClientRect(),dx=(e.clientX-drag[0])/r.width,dy=(e.clientY-drag[1])/r.height;
-    if(tool==='text'){const o=curObj();if(o){rawx+=dx;rawy+=dy;o.x=rawx;o.y=rawy;guide={};if($('#snap').checked)for(const v of[.5,1/3,2/3]){if(Math.abs(rawx-v)<.012){o.x=v;guide.x=v}if(Math.abs(rawy-v)<.012){o.y=v;guide.y=v}}}}else{ox+=dx;oy+=dy}drag=[e.clientX,e.clientY];render()}
-  else if(last){const p=pt(e),n=Math.ceil(Math.hypot(p[0]-last[0],p[1]-last[1])/(rad()/3))||1;for(let i=1;i<=n;i++)stamp([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p}};
-cv.onpointerup=cv.onpointercancel=()=>{drag=last=null;cropping=false;guide={};render();schedAuto()};
-$$('[data-t]').forEach(b=>b.onclick=()=>{tool=tool===b.dataset.t?'':b.dataset.t;$$('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tool));cv.style.touchAction=tool?'none':'auto';cv.style.cursor=tool?'crosshair':''});
-$('#undo').onclick=()=>step(undo,redoL);
-$('#cmp').oninput=e=>{cmp=+e.target.value;render()};
-$('#zm').oninput=e=>{zoom=e.target.value/100;render()};
-['shadow','outline'].forEach(i=>$('#'+i).onchange=render);
-
-// ---------- text ----------
-function selT(i){sel=i;const t=texts[i];if(!t)return;$('#tt').value=t.t;$('#tf').value=t.font;$('#tc').value=t.color;$('#ts').value=t.size*100;$('#tb').checked=t.bold;$('#tz').checked=t.behind;$('#tsh').checked=t.shadow;$('#tk').checked=!!t.stroke;$('#tr').value=t.rot||0}
-function upT(){const t=texts[sel];if(!t)return;t.t=$('#tt').value;t.font=$('#tf').value;t.color=$('#tc').value;t.size=$('#ts').value/100;t.bold=$('#tb').checked;t.behind=$('#tz').checked;t.shadow=$('#tsh').checked;t.stroke=$('#tk').checked;t.rot=+$('#tr').value;loadFont(t.font);render()}
-['tt','tf','tc','ts','tb','tz','tsh','tk'].forEach(i=>$('#'+i).oninput=upT);
-$('#addt').onclick=()=>{texts.push({t:'YOUR TEXT',x:.5,y:.15+.12*texts.length%.7,size:.12,color:'#ffffff',font:$('#tf').options[0].value,bold:true,behind:false,shadow:true});ssel=hsel=-1;selT(texts.length-1);if(tool!=='text')$('[data-t=text]').click();$('#tt').focus();render()};
-$('#delt').onclick=()=>{if(sel>=0){texts.splice(sel,1);sel=-1;$('#tt').value='';render()}};
-['size','trim','fmt'].forEach(i=>$('#'+i).onchange=render);
-
-// ---------- templates ----------
-const F={anton:"'Anton', Impact, sans-serif",bebas:"'Bebas Neue', Impact, sans-serif",play:"'Playfair Display', Georgia, serif",pac:"'Pacifico', 'Brush Script MT', cursive",osw:"'Oswald', 'Arial Black', sans-serif",nd:"'Noto Sans Devanagari', 'Mukta', sans-serif",td:"'Tiro Devanagari Hindi', serif"};
-const T=(t,x,y,size,color,font,o={})=>({t,x,y,size,color,font,bold:false,behind:false,shadow:false,...o});
-const S=(k,x,y,w,ar,color,op=1)=>({k,x,y,w,ar,color,op});
-const TPL={
- sale:{size:'p45',bg:{kind:'grad',a:'#ff512f',b:'#dd2476'},texts:[T('MEGA\nSALE',.5,.2,.2,'#ffffff',F.anton,{behind:true}),T('UP TO 50% OFF',.5,.9,.07,'#ffe600',F.bebas,{shadow:true})]},
- night:{size:'p45',bg:{kind:'grad',a:'#0f2027',b:'#2c5364'},texts:[T('LIVE\nTONIGHT',.5,.25,.17,'#ffffff',F.bebas,{behind:true}),T('SATURDAY · 8 PM',.5,.92,.06,'#43cea2',F.osw)]},
- min:{size:'p45',bg:{kind:'color',v:'#f4efe9'},texts:[T('Simply You',.5,.12,.09,'#2b2b2b',F.play),T('new collection 2026',.5,.95,.04,'#7a7a7a',F.osw)]},
- bday:{size:'p45',bg:{kind:'grad',a:'#a18cd1',b:'#fbc2eb'},texts:[T('Happy\nBirthday!',.5,.16,.13,'#ffffff',F.pac,{shadow:true})]},
- fashion:{size:'p45',bg:{kind:'color',v:'#e8dcd0'},shp:[S('circle',.5,.55,.85,1,'#d4a373',.55)],texts:[T('NEW\nSEASON',.5,.2,.19,'#2b2118',F.anton,{behind:true}),T('SHOP NOW  →',.5,.94,.045,'#2b2118',F.osw)]},
- sport:{size:'p45',bg:{kind:'grad',a:'#141e30',b:'#243b55'},shp:[S('bar',.5,.93,1,.16,'#ffd000')],texts:[T('GAME\nDAY',.5,.24,.2,'#ffffff',F.anton,{behind:true}),T('SATURDAY · 7 PM',.5,.93,.06,'#111111',F.osw)]},
- quote:{size:'p45',bg:{kind:'color',v:'#1f1f1f'},texts:[T('“Dream big,\nwork hard.”',.5,.14,.08,'#ffffff',F.play),T('— YOUR NAME',.5,.95,.035,'#c9a227',F.osw)]},
- yt:{size:'yt',sox:.2,bg:{kind:'grad',a:'#fceabb',b:'#f8b500'},texts:[T('YOU WON’T\nBELIEVE THIS',.3,.5,.1,'#111111',F.anton)]},
- slide:{size:'land',sox:.27,bg:{kind:'grad',a:'#667eea',b:'#764ba2'},texts:[T('Presentation\nTitle',.3,.38,.075,'#ffffff',F.anton),T('Your subtitle goes here',.3,.7,.028,'#e9e4ff',F.osw)]},
- banner:{size:'fb',sox:.28,bg:{kind:'grad',a:'#11998e',b:'#38ef7d'},texts:[T('GRAND OPENING',.3,.4,.06,'#ffffff',F.anton,{shadow:true}),T('This Saturday · Everyone welcome',.3,.72,.022,'#073b2c',F.osw)]},
- salew:{size:'land',sox:.27,bg:{kind:'grad',a:'#ff512f',b:'#f09819'},shp:[S('bar',.3,.7,.5,.2,'#ffffff',.95)],texts:[T('BIG SALE',.3,.36,.13,'#ffffff',F.anton,{shadow:true}),T('50% OFF',.3,.7,.1,'#dd2476',F.bebas)]},
- eventw:{size:'land',sox:.27,bg:{kind:'grad',a:'#0f2027',b:'#2c5364'},texts:[T('LIVE\nMUSIC',.3,.38,.12,'#ffffff',F.bebas),T('FRIDAY · 8 PM · FREE ENTRY',.3,.78,.03,'#43cea2',F.osw)]},
- dashain:{size:'p45',bg:{kind:'grad',a:'#8e0000',b:'#e53935'},texts:[T('विजया दशमीको\nहार्दिक शुभकामना',.5,.17,.08,'#ffffff',F.nd,{bold:true,shadow:true,behind:true}),T('शुभ दशैं',.5,.93,.07,'#ffd54f',F.td,{shadow:true})]},
- tihar:{size:'p45',bg:{kind:'grad',a:'#1a0b2e',b:'#4a148c'},texts:[T('सुखद तिहार',.5,.16,.12,'#ffd54f',F.td,{shadow:true,behind:true}),T('दीपावली र भाइटीकाको शुभकामना',.5,.93,.045,'#ffffff',F.nd)]},
- bdayne:{size:'p45',bg:{kind:'grad',a:'#ff9a9e',b:'#fecfef'},texts:[T('जन्मदिनको\nहार्दिक शुभकामना',.5,.16,.09,'#ffffff',F.nd,{bold:true,shadow:true})]},
- nyne:{size:'p45',bg:{kind:'grad',a:'#0f2027',b:'#2c5364'},texts:[T('नयाँ वर्षको\nहार्दिक मंगलमय शुभकामना',.5,.16,.075,'#ffffff',F.nd,{bold:true,shadow:true})]}};
-$('#tpl').onchange=e=>{const t=TPL[e.target.value];if(!t||!cut)return;bg={...t.bg};ox=oy=0;texts=t.texts.map(o=>({...o}));shp=(t.shp||[]).map(o=>({...o}));hsel=ssel=-1;sox=t.sox||0;$('#sx').value=sox*100;soy=0;ssc=1;$('#sy').value=0;$('#sz').value=100;$('#size').value=t.size;selT(0);texts.forEach(o=>loadFont(o.font));mark(null);render()};
-
-// ---------- logos / stickers ----------
-const rd=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
-const bmpOf=u=>fetch(u).then(r=>r.blob()).then(b=>createImageBitmap(b));
-$('#adds').onclick=()=>$('#sfile').click();
-$('#sfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await rd(f);stk.push({url,bmp:await bmpOf(url),x:.85,y:.07,w:.22,uid:++UID});ssel=stk.length-1;sel=-1;hsel=-1;$('#ss').value=22;$('#tr').value=0;if(tool!=='text')$('[data-t=text]').click();e.target.value='';render()};
-$('#ss').oninput=e=>{const o=ssel>=0?stk[ssel]:hsel>=0?shp[hsel]:null;if(o){o.w=e.target.value/100;render()}};
-$('#dels').onclick=()=>{if(ssel>=0){stk.splice(ssel,1);ssel=-1}else if(hsel>=0){shp.splice(hsel,1);hsel=-1}render()};
-
-// ---------- shapes / align ----------
-const curObj=()=>ssel>=0?stk[ssel]:hsel>=0?shp[hsel]:texts[sel];
-function pick(k,i){sel=ssel=hsel=-1;if(k==='t')selT(i);else if(k==='s'){ssel=i;$('#ss').value=stk[i].w*100;$('#tr').value=stk[i].rot||0}else{hsel=i;const h=shp[i];$('#ss').value=h.w*100;$('#tr').value=h.rot||0;$('#shc').value=h.color;$('#sho').value=h.op*100}}
-$$('[data-h]').forEach(b=>b.onclick=()=>{if(!cut)return;const k=b.dataset.h,D={rect:[.5,.6],circle:[.6,1],bar:[1,.14],star:[.3,1],heart:[.3,1],burst:[.35,1],arrow:[.35,.5],bubble:[.45,.6]}[k]||[.5,.6];shp.push({k,x:.5,y:k==='bar'?.88:.5,w:D[0],ar:D[1],color:k==='bubble'?'#ffffff':$('#shc').value,op:$('#sho').value/100});if(k==='bubble')texts.push({t:'Hello!',x:.5,y:.5,size:.06,color:'#201A33',font:$('#tf').options[0].value,bold:true,behind:false,shadow:false});pick('h',shp.length-1);if(tool!=='text')$('[data-t=text]').click();render()});
-$('#shc').oninput=$('#sho').oninput=()=>{const h=shp[hsel];if(h){h.color=$('#shc').value;h.op=$('#sho').value/100;render()}};
-$('#ctr').onclick=()=>{const o=curObj();if(o){o.x=.5;render()}};
-$('#sx').oninput=e=>{sox=e.target.value/100;render()};
-$('#sy').oninput=e=>{soy=e.target.value/100;render()};$('#sz').oninput=e=>{ssc=e.target.value/100;render()};
-$('#tr').oninput=()=>{const o=curObj();if(o){o.rot=+$('#tr').value;render()}};
-['grid','flt','fb','fc','fbl','sm'].forEach(i=>$('#'+i).oninput=render);
-const kind=()=>ssel>=0?'s':hsel>=0?'h':'t';
-function arrange(front){const k=kind(),L=k==='s'?stk:k==='h'?shp:texts,i=k==='s'?ssel:k==='h'?hsel:sel,o=L[i];if(!o)return;
-  if(k==='t')o.behind=!front;else if(k==='h')o.front=front;else o.back=!front;
-  L.splice(i,1);front?L.push(o):L.unshift(o);const j=front?L.length-1:0;if(k==='s')ssel=j;else if(k==='h')hsel=j;else{sel=j;selT(j)}render()}
-$('#zf').onclick=()=>arrange(true);$('#zb').onclick=()=>arrange(false);
-$('#dup').onclick=()=>{const o=curObj();if(!o)return;const k=kind(),c={...o,x:o.x+.03,y:o.y+.03};
-  if(k==='s'){stk.push(c);ssel=stk.length-1}else if(k==='h'){shp.push(c);hsel=shp.length-1}else{texts.push(c);selT(texts.length-1)}render()};
-
-// ---------- save / open project ----------
-async function projectData(){const o=mk(orig.width,orig.height);o.getContext('2d').drawImage(orig,0,0);
-  return{v:1,name,orig:o.toDataURL('image/webp',.95),cut:cut.toDataURL('image/png'),bg:bg&&(bg.kind==='img'?{kind:'img',url:bg.url}:bg),zoom,ox,oy,texts,shp,sox,soy,ssc,fl:[$('#flt').value,$('#fb').value,$('#fc').value,$('#fbl').value],stk:stk.map(({url,x,y,w,rot,back})=>({url,x,y,w,rot,back})),
-    size:$('#size').value,fmt:$('#fmt').value,trim:$('#trim').checked,shadow:$('#shadow').checked,outline:$('#outline').checked}}
-async function openProject(P){orig=await bmpOf(P.orig);cut=document.createElement('canvas');cut.width=orig.width;cut.height=orig.height;cut.getContext('2d').drawImage(await bmpOf(P.cut),0,0);
-  bb=null;editN++;undo=[];redoL=[];name=P.name||'poster';bg=P.bg?(P.bg.kind==='img'?{kind:'img',url:P.bg.url,bmp:await bmpOf(P.bg.url)}:P.bg):null;zoom=P.zoom||1;ox=P.ox||0;oy=P.oy||0;
-  texts=P.texts||[];shp=P.shp||[];sox=P.sox||0;$("#sx").value=sox*100;soy=P.soy||0;ssc=P.ssc||1;$('#sy').value=soy*100;$('#sz').value=ssc*100;hsel=-1;stk=await Promise.all((P.stk||[]).map(async q=>({...q,bmp:await bmpOf(q.url)})));ssel=-1;sel=-1;if(texts.length)selT(0);
-  $('#size').value=P.size||'orig';$('#fmt').value=P.fmt||'png';$('#trim').checked=!!P.trim;$('#shadow').checked=!!P.shadow;$('#outline').checked=!!P.outline;$('#zm').value=zoom*100;[$('#flt').value,$('#fb').value,$('#fc').value,$('#fbl').value]=P.fl||['',100,100,0];
-  texts.forEach(o=>loadFont(o.font));mark(null);$('#pick').style.display='none';$('#stage').style.display='block';bar.style.display='none';
-  msg.textContent='Project opened.';$('#errrow').style.display='none';$('#opts').style.display='block';$('#dl').disabled=false;render();baseline()}
-$('#savep').onclick=async()=>{if(!cut)return;await save(new Blob([JSON.stringify(await projectData())],{type:'application/json'}),name+'-project.json')};
-$('#openp').onclick=()=>$('#pfile').click();
-$('#pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await openProject(JSON.parse(await f.text()))}catch(err){console.error(err);alert('Could not open that project file.')}e.target.value=''};
-
-// ---------- auto-save: your last work is kept in this browser only (never uploaded) ----------
-const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('kutout',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-const kvSet=async(k,v)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})};
-const kvGet=async k=>{const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
-let autoT=0;function schedAuto(){clearTimeout(autoT);autoT=setTimeout(async()=>{if(!cut)return;try{await kvSet('auto',JSON.stringify(await projectData()))}catch(_){}},3000)}
-try{kvGet('auto').then(v=>{if(v)$('#resume').hidden=false}).catch(()=>{})}catch(_){}
-$('#resume').onclick=async()=>{try{await openProject(JSON.parse(await kvGet('auto')))}catch(e){alert('Could not reopen your last work.')}};
-
-// ---------- backgrounds ----------
-const mark=el=>$$('.sw').forEach(x=>x.classList.toggle('on',x===el));
-$$('.sw:not(.g):not(.pt):not(.pc)').forEach(el=>el.onclick=()=>{bg=el.dataset.c?{kind:'color',v:el.dataset.c}:null;mark(el);render()});
-$$('.sw.g').forEach(el=>el.onclick=()=>{bg={kind:'grad',a:el.dataset.a,b:el.dataset.b};mark(el);render()});
-$('#custom').oninput=e=>{bg={kind:'color',v:e.target.value};mark(null);render()};
-$('#bgimg').onclick=()=>$('#bgfile').click();
-$('#bgfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  try{const url=await rd(f);bg={kind:'img',url,uid:++UID,bmp:await createImageBitmap(f)};ox=oy=0;zoom=1;$('#zm').value=100;mark(null);render()}catch(_){alert('Could not open that image.')}e.target.value=''};
-
-// ---------- input ----------
-// patterns, blurred photo, passport colours and sizes
-$$('.sw.pt').forEach(el=>el.onclick=()=>{bg={kind:'pat',p:el.dataset.p,a:el.dataset.a,b:el.dataset.b};mark(el);render()});
-$('#bgblur').onclick=()=>{if(!cut)return;bg={kind:'blur'};mark(null);render()};
-$$('.sw.pc').forEach(el=>el.onclick=()=>{bg={kind:'color',v:el.dataset.pc};mark(el);render()});
-$$('[data-pp]').forEach(b=>b.onclick=()=>{if(!cut)return;$('#size').value=b.dataset.pp;sox=soy=0;ssc=1;$('#sx').value=$('#sy').value=0;$('#sz').value=100;if(!bg||bg.kind!=='color'){bg={kind:'color',v:'#FFFFFF'}}render()});
-// emoji
-['🎉','🎂','❤️','⭐','🔥','👍','😀','😂','🌸','🪔','🎊','✨','🙏','🎁','🛍️','📣','💯','🌈','🍀','☕','🇳🇵','🏔️','🪷','🕉️'].forEach(e=>{const b=document.createElement('button');b.className='alt sm';b.textContent=e;b.style.padding='4px 8px';
-  b.onclick=()=>{if(!cut)return;texts.push({t:e,x:.5,y:.5,size:.18,color:'#ffffff',font:'system-ui, sans-serif',bold:false,behind:false,shadow:false});ssel=hsel=-1;selT(texts.length-1);if(tool!=='text')$('[data-t=text]').click();render()};$('#emo').appendChild(b)});
-// best quality
-try{$('#qual').checked=localStorage.getItem('kutout.q')==='1'}catch(_){}
-$('#qual').onchange=()=>{try{localStorage.setItem('kutout.q',$('#qual').checked?'1':'0')}catch(_){}};
-const drop=$('#drop'),file=$('#file');
-drop.onclick=()=>file.click();
-drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
-drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');run(e.dataTransfer.files)};
-file.onchange=()=>run(file.files);
-document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(f.length)run(f)});
-$('#again').onclick=()=>{$('#stage').style.display='none';$('#pick').style.display='block';file.value='';cut=null};
-async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,2048/Math.max(b.width,b.height)),c=document.createElement('canvas');
-  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/png'))}
-async function hasModels(){try{return (await fetch(new URL('models/resources.json',location.href),{method:'HEAD'})).ok}catch(_){return false}}
-
-// Offline first: the library and AI model are bundled with the site and app when the build step worked; otherwise use the internet.
-async function loadLib(){try{const m=await import(new URL('vendor/rb.js',location.href).href);return{removeBackground:m.removeBackground,local:true}}catch(_){return await import(LIB)}}
-async function run(files){
-  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length||busy)return;busy=true;
-  $('#pick').style.display='none';$('#stage').style.display='block';$('#opts').style.display='none';$('#dl').disabled=true;
-  cut=null;undo=[];redoL=[];lastFiles=files;$('#errrow').style.display='none';cv.width=cv.height=1;bar.style.display='block';fill.style.width='3%';
-  const slowT=setTimeout(()=>{if(busy)msg.textContent+=' Still working… this can take a minute on older phones.'},9000);
-  try{
-    let lib=await loadLib();
-    const cfg={progress:(k,c,t)=>{if(t)fill.style.width=Math.max(3,Math.round(c/t*100))+'%'}};
-    if(await hasModels())cfg.publicPath=new URL('models/',location.href).href;
-    cfg.model=$('#qual').checked?'isnet':'isnet_fp16';   // best quality = the larger model (slower; downloads once if it is not bundled)
-    const pack=[];
-    for(let i=0;i<files.length;i++){
-      const f=files[i];name=f.name.replace(/\.[^.]+$/,'')||'image';
-      msg.textContent=files.length>1?`Image ${i+1} of ${files.length}…`:'Removing background (first time downloads the AI model, ~40 MB)…';
-      const b=await shrink(f);let res;
-      try{res=await lib.removeBackground(b,cfg)}catch(e){if(!lib.local)throw e;lib=await import(LIB);delete cfg.publicPath;res=await lib.removeBackground(b,cfg)}
-      bb=null;editN++;orig=await createImageBitmap(b);cut=document.createElement('canvas');cut.width=orig.width;cut.height=orig.height;
-      cut.getContext('2d').drawImage(await createImageBitmap(res),0,0,cut.width,cut.height);
-      if(files.length>1){const [pb,pe]=await exportBlob();pack.push([String(i+1).padStart(2,'0')+'-'+name+'-kutout.'+pe,new Uint8Array(await pb.arrayBuffer())])}
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Noto Sans Devanagari"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F7F6F2',
+            cardWhite: '#FFFFFF',
+            ink: '#18181B',
+            indigoAccent: '#4F46E5',
+            indigoSoft: '#EEF2FF',
+            hairline: '#E4E4E7',
+            muted: '#71717A',
+          },
+          boxShadow: {
+            'studio': '0 18px 44px -14px rgba(24, 24, 27, 0.12), 0 0 0 1px rgba(24, 24, 27, 0.06)',
+            'pill': '0 2px 8px rgba(24, 24, 27, 0.05)',
+          }
+        }
+      }
     }
-    if(pack.length>1)await save(zip(pack,'application/zip'),'kutout-photos.zip');
-    fill.style.width='100%';setTimeout(()=>bar.style.display='none',400);
-    msg.textContent=files.length>1?`Done – ${files.length} images saved in one ZIP file. The last one is shown for editing.`:'Done! Use the tools below to fine-tune.';
-    $('#opts').style.display='block';$('#dl').disabled=false;render();baseline();
-  }catch(err){console.error(err);bar.style.display='none';const detail=String(err&&err.message||err);
-    msg.textContent=(['file:','content:'].includes(location.protocol)?'Open this app from its hosted link (https://…), not from a file on your phone. ':'Something went wrong. It may be a very large photo, a slow connection or low memory. Please try again, or try a smaller photo. ')+'('+detail+')';
-    $('#errrow').style.display='flex';$('#report').href='https://github.com/kartproduction/kutout/issues/new?title='+encodeURIComponent('Problem: '+detail.slice(0,80))+'&body='+encodeURIComponent('What happened:\n\nError: '+detail+'\nBrowser: '+navigator.userAgent)}
-  clearTimeout(slowT);busy=false;
-}
+  </script>
 
-// ---------- history: undo / redo for everything ----------
-const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const cloneC=c=>{const n=mk(c.width,c.height);n.getContext('2d').drawImage(c,0,0);return n};
-const cutData=()=>cut.getContext('2d').getImageData(0,0,cut.width,cut.height);
-const ctlIds=['flt','fb','fc','fbl','sm','size','trim','shadow','outline'];
-const ctlGet=()=>ctlIds.map(i=>{const e=$('#'+i);return e.type==='checkbox'?e.checked:e.value});
-const ctlSet=v=>ctlIds.forEach((i,k)=>{const e=$('#'+i);if(e.type==='checkbox')e.checked=v[k];else e.value=v[k]});
-function snap(){return{texts:texts.map(o=>({...o})),shp:shp.map(o=>({...o})),stk:stk.map(o=>({...o})),bg:bg?{...bg}:null,zoom,ox,oy,sox,soy,ssc,ctl:ctlGet()}}
-const keyOf=s=>JSON.stringify([s.texts,s.shp,s.stk.map(o=>[o.x,o.y,o.w,o.rot,o.back,o.uid]),s.bg&&[s.bg.kind,s.bg.p,s.bg.v,s.bg.a,s.bg.b,s.bg.uid],s.zoom,s.ox,s.oy,s.sox,s.soy,s.ssc,s.ctl]);
-function applySnap(s){texts=s.texts.map(o=>({...o}));shp=s.shp.map(o=>({...o}));stk=s.stk.map(o=>({...o}));bg=s.bg?{...s.bg}:null;zoom=s.zoom;ox=s.ox;oy=s.oy;sox=s.sox;soy=s.soy;ssc=s.ssc;ctlSet(s.ctl);
-  $('#zm').value=zoom*100;$('#sx').value=sox*100;$('#sy').value=soy*100;$('#sz').value=ssc*100;sel=texts.length?0:-1;ssel=hsel=-1;if(sel>=0)selT(0);mark(null)}
-function baseline(){lastSnap=snap();lastKey=keyOf(lastSnap);schedAuto()}
-function commit(){clearTimeout(commitT);if(!cut||!lastSnap)return;const s=snap(),k=keyOf(s);if(k!==lastKey){undo.push({st:lastSnap});if(undo.length>40)undo.shift();redoL=[];lastSnap=s;lastKey=k;schedAuto()}}
-function queueCommit(){clearTimeout(commitT);commitT=setTimeout(commit,350)}
-function push(){commit();undo.push({st:snap(),cut:cutData()});redoL=[];let n=0;for(let i=undo.length-1;i>=0;i--)if(undo[i].cut||undo[i].crop){if(++n>6){delete undo[i].cut;delete undo[i].crop}}if(undo.length>40)undo.shift()}
-function step(from,to){commit();const e=from.pop();if(!e)return;const cur={st:snap()};if(e.cut)cur.cut=cutData();if(e.crop)cur.crop={cut:cloneC(cut),orig};to.push(cur);
-  applySnap(e.st);if(e.crop){cut=cloneC(e.crop.cut);orig=e.crop.orig}if(e.cut)cut.getContext('2d').putImageData(e.cut,0,0);bb=null;editN++;baseline();render()}
-$('#redo').onclick=()=>step(redoL,undo);
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-// ---------- crop ----------
-const cvXY=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
-const ptC=(cx,cy)=>[place.sx+(cx-place.dx)/place.k,place.sy+(cy-place.dy)/place.k];
-$('#cropx').onclick=()=>{cropR=null;render()};
-$('#cropgo').onclick=()=>{if(!cut||!cropR){msg.textContent='Choose Crop, then drag a box on the picture.';return}
-  const a=ptC(cropR.x0,cropR.y0),b=ptC(cropR.x1,cropR.y1),x0=Math.max(0,Math.min(a[0],b[0])),y0=Math.max(0,Math.min(a[1],b[1])),x1=Math.min(cut.width,Math.max(a[0],b[0])),y1=Math.min(cut.height,Math.max(a[1],b[1])),w=Math.round(x1-x0),h=Math.round(y1-y0);
-  if(w<20||h<20){msg.textContent='Drag a bigger box on the picture first.';return}
-  commit();undo.push({st:snap(),crop:{cut:cloneC(cut),orig}});redoL=[];
-  const nc=mk(w,h),no=mk(w,h);nc.getContext('2d').drawImage(cut,x0,y0,w,h,0,0,w,h);no.getContext('2d').drawImage(orig,x0,y0,w,h,0,0,w,h);
-  cut=nc;orig=no;cropR=null;bb=null;editN++;msg.textContent='Cropped. Undo brings it back.';render()};
+    body {
+      background-color: #F4F3EE;
+      color: #18181B;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
 
-// ---------- brand kit (saved on this device only) ----------
-const BK='kutout.brand.v1';
-const brand=()=>{try{return JSON.parse(localStorage.getItem(BK))||{}}catch(_){return{}}};
-function drawBrand(){const el=$('#bcols');el.innerHTML='';(brand().colors||[]).forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.title=c;b.onclick=()=>{bg={kind:'color',v:c};mark(null);render()};el.appendChild(b)})}
-$('#bsave').onclick=()=>{const b=brand();b.colors=b.colors||[];const add=c=>{if(c&&!b.colors.includes(c))b.colors.unshift(c)};add($('#tc').value);if(bg&&bg.kind==='color')add(bg.v);b.colors=b.colors.slice(0,6);b.font=$('#tf').value;
-  const lg=stk[ssel>=0?ssel:0];if(lg)b.logo=lg.url;
-  try{localStorage.setItem(BK,JSON.stringify(b));msg.textContent='Brand saved on this device: colors, font'+(b.logo?' and logo.':'.')}catch(_){msg.textContent='Could not save the brand here (storage is full or blocked).'}drawBrand()};
-$('#buse').onclick=async()=>{const b=brand();if(!b.colors&&!b.font&&!b.logo){msg.textContent='Nothing saved yet. Set your colors, font and logo, then tap Save brand.';return}
-  if(b.logo&&!stk.some(q=>q.url===b.logo)){try{stk.push({url:b.logo,bmp:await bmpOf(b.logo),x:.85,y:.07,w:.22,uid:++UID})}catch(_){}}
-  const t=texts[sel];if(t){if(b.font){t.font=b.font;loadFont(b.font)}if(b.colors&&b.colors[0])t.color=b.colors[0];selT(sel)}render()};
-drawBrand();
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
-// ---------- try an example (works offline, no AI needed) ----------
-$('#demo').onclick=async()=>{try{orig=await bmpOf('example-photo.jpg');const c=await bmpOf('example-cutout.png');cut=mk(c.width,c.height);cut.getContext('2d').drawImage(c,0,0);bb=null;editN++;undo=[];redoL=[];name='example';
-  $('#pick').style.display='none';$('#stage').style.display='block';bar.style.display='none';$('#errrow').style.display='none';msg.textContent='Example loaded – try the tools below, or tap New image to use your own photo.';
-  $('#opts').style.display='block';$('#dl').disabled=false;render();baseline()}catch(e){alert('The example needs example-photo.jpg and example-cutout.png next to this page.')}};
-$('#retry').onclick=()=>{if(lastFiles&&!busy)run(lastFiles)};
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: #E4E4E7;
+      border-radius: 999px;
+      outline: none;
+    }
 
-// ---------- export ----------
-// ---------- English / नेपाली ----------
-const NE={"Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.": "केही सेकेन्डमै फोटोको ब्याकग्राउन्ड हटाउनुहोस्। निःशुल्क, साइन-अप चाहिँदैन, र तपाईंका फोटो तपाईंको उपकरणबाट बाहिर जाँदैनन्।", "Use online": "अनलाइन प्रयोग गर्नुहोस्", "Download Android app": "एन्ड्रोइड एप डाउनलोड", "Tap to choose images": "फोटो छान्न ट्याप गर्नुहोस्", "drag & drop, or paste (Ctrl+V) · select several to batch": "तानेर छाड्नुहोस्, वा पेस्ट गर्नुहोस् (Ctrl+V) · धेरै छान्दा एकसाथ हुन्छ", "✨ Try an example": "✨ उदाहरण हेर्नुहोस्", "📂 Open saved project": "📂 सुरक्षित प्रोजेक्ट खोल्नुहोस्", "🔒 Your photos never leave your device": "🔒 तपाईंका फोटो तपाईंको उपकरणबाट बाहिर जाँदैनन्", "Best quality (slower)": "उत्कृष्ट गुणस्तर (ढिलो)", "↩ Continue where you left off": "↩ छोडेको ठाउँबाट जारी राख्नुहोस्", "Touch-up:": "सच्याउने:", "Undo": "पूर्ववत्", "Redo": "फेरि गर्नुहोस्", "Soft brush": "नरम ब्रश", "Brush": "ब्रश", "Erase": "मेटाउनुहोस्", "Restore": "फर्काउनुहोस्", "Move photo": "फोटो सार्नुहोस्", "Move text/logo": "टेक्स्ट/लोगो सार्नुहोस्", "Crop": "काट्नुहोस्", "Apply crop": "काट्न लागू गर्नुहोस्", "Template:": "टेम्प्लेट:", "Choose a poster template…": "पोस्टर टेम्प्लेट छान्नुहोस्…", "Before ⟷ After": "अघि ⟷ पछि", "Background:": "ब्याकग्राउन्ड:", "🖼️ Photo": "🖼️ फोटो", "Blurred photo": "धमिलो फोटो", "Zoom": "जुम", "Text:": "टेक्स्ट:", "+ Add text": "+ टेक्स्ट थप्नुहोस्", "Delete": "हटाउनुहोस्", "Size": "आकार", "Bold": "बोल्ड", "Shadow": "छाया", "Behind subject": "मानिसको पछाडि", "Outline": "आउटलाइन", "Rotate selected": "घुमाउनुहोस्", "Logo:": "लोगो:", "+ Logo / sticker": "+ लोगो / स्टिकर", "Shapes:": "आकृति:", "▭ Box": "▭ बाकस", "● Circle": "● गोलो", "▬ Banner": "▬ ब्यानर", "★ Star": "★ तारा", "♥ Heart": "♥ मुटु", "✸ Burst": "✸ विस्फोट", "➜ Arrow": "➜ तीर", "💬 Bubble": "💬 बबल", "Opacity": "पारदर्शिता", "Center selected": "बीचमा ल्याउनुहोस्", "Emoji:": "इमोजी:", "Passport photo:": "पासपोर्ट फोटो:", "Single photo": "एउटै फोटो", "Print sheet 4×6 in": "प्रिन्ट सिट ४×६ इन्च", "Print sheet A4": "प्रिन्ट सिट A4", "Brand:": "ब्रान्ड:", "Save brand": "ब्रान्ड सुरक्षित", "Use brand": "ब्रान्ड प्रयोग", "Arrange:": "मिलाउनुहोस्:", "▲ Front": "▲ अगाडि", "▼ Back": "▼ पछाडि", "Duplicate": "नक्कल", "Grid": "ग्रिड", "Snap": "स्न्याप", "Filter:": "फिल्टर:", "None": "कुनै छैन", "Black & white": "कालो-सेतो", "Sepia": "सेपिया", "Vivid": "चटक", "Warm": "न्यानो", "Cool": "चिसो", "Fade": "फिक्का", "Bright": "उज्यालो", "Contrast": "कन्ट्रास्ट", "Blur photo bg": "फोटो ब्याकग्राउन्ड धमिलो", "Smooth edges": "किनारा चिल्लो", "Effects:": "प्रभाव:", "Sticker outline": "स्टिकर आउटलाइन", "Subject ⟷": "मानिस ⟷", "Subject ↕": "मानिस ↕", "Subject size": "मानिसको आकार", "Export:": "निर्यात:", "Original size": "मूल आकार", "Crop to subject": "मानिसको आधारमा काट्नुहोस्", "No size limit": "साइज सीमा छैन", "Under 100 KB": "१०० KB भन्दा कम", "Under 200 KB": "२०० KB भन्दा कम", "Under 500 KB": "५०० KB भन्दा कम", "Under 1 MB": "१ MB भन्दा कम", "Text (.txt)": "टेक्स्ट (.txt)", "Download": "डाउनलोड", "Share": "सेयर", "💾 Save project": "💾 प्रोजेक्ट सुरक्षित", "New image": "नयाँ फोटो", "Try again": "फेरि प्रयास", "Report a problem": "समस्या बुझाउनुहोस्", "🔒 Private": "🔒 निजी", "Everything runs on your device. Nothing is uploaded.": "सबै काम तपाईंको उपकरणमै हुन्छ। केही पनि अपलोड हुँदैन।", "🖌️ Touch-up & effects": "🖌️ सच्याउने र प्रभाव", "Fix edges, add backgrounds, shadows and sticker outlines.": "किनारा मिलाउनुहोस्, ब्याकग्राउन्ड, छाया र स्टिकर आउटलाइन थप्नुहोस्।", "📱 Web & Android": "📱 वेब र एन्ड्रोइड", "Use it in any browser or install the app.": "जुनसुकै ब्राउजरमा चलाउनुहोस् वा एप इन्स्टल गर्नुहोस्।", "Get the Android app": "एन्ड्रोइड एप लिनुहोस्", "Download APK": "APK डाउनलोड", "Privacy": "गोपनीयता", "Source": "स्रोत", "Removing background (first time downloads the AI model, ~40 MB)…": "ब्याकग्राउन्ड हटाउँदै (पहिलो पटक AI मोडेल डाउनलोड हुन्छ)…", "Done! Use the tools below to fine-tune.": "भयो! तल औजार प्रयोग गरेर मिलाउनुहोस्।", "Cropped. Undo brings it back.": "काटियो। पूर्ववत् थिचेर फर्काउन सकिन्छ।", "Choose Crop, then drag a box on the picture.": "‘काट्नुहोस्’ छानेर फोटोमा बाकस तान्नुहोस्।", "Drag a bigger box on the picture first.": "पहिले फोटोमा ठूलो बाकस तान्नुहोस्।", "Example loaded – try the tools below, or tap New image to use your own photo.": "उदाहरण खुल्यो – तल औजार प्रयोग गरेर हेर्नुहोस्, वा ‘नयाँ फोटो’ थिचेर आफ्नै फोटो प्रयोग गर्नुहोस्।", "Project opened.": "प्रोजेक्ट खुल्यो।", "Nothing saved yet. Set your colors, font and logo, then tap Save brand.": "अहिलेसम्म केही सुरक्षित छैन। रङ, फन्ट र लोगो मिलाएर ‘ब्रान्ड सुरक्षित’ थिच्नुहोस्।", "Your text": "तपाईंको टेक्स्ट", "Sale": "बिक्री", "Night event": "राति कार्यक्रम", "Minimal": "सरल", "Birthday": "जन्मदिन", "Fashion": "फेसन", "Game day": "खेल दिन", "Quote": "उद्धरण", "YouTube thumbnail": "युट्युब थम्बनेल", "Presentation slide": "प्रस्तुति स्लाइड", "Cover banner": "कभर ब्यानर", "Sale (wide)": "बिक्री (चौडा)", "Live event (wide)": "लाइभ कार्यक्रम (चौडा)", "Passport 35×45 mm": "पासपोर्ट ३५×४५ मिमी", "Photo 2×2 in": "फोटो २×२ इन्च", "ID 33×48 mm": "परिचयपत्र ३३×४८ मिमी", "Square 1080": "वर्गाकार १०८०", "Story 1080×1920": "स्टोरी १०८०×१९२०", "Poster A4 landscape": "पोस्टर A4 (तेर्सो)", "Landscape 1920×1080": "ल्यान्डस्केप १९२०×१०८०", "Thumbnail 1280×720": "थम्बनेल १२८०×७२०", "Cover banner 1640×624": "कभर ब्यानर १६४०×६२४", "Poster A4 (1240×1754)": "पोस्टर A4 (१२४०×१७५४)", "Poster 4:5 (1080×1350)": "पोस्टर ४:५ (१०८०×१३५०)"};
-let LANG='en';try{LANG=localStorage.getItem('kutout.lang')||(/^ne/i.test(navigator.language||'')?'ne':'en')}catch(_){}
-const trMap=new WeakMap();
-function trAll(){const ne=LANG==='ne',w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.id==='lang')continue;
-    if(!trMap.has(n)){const t=n.nodeValue.trim();if(!t||!NE[t])continue;trMap.set(n,n.nodeValue)}
-    const o=trMap.get(n),t=o.trim();n.nodeValue=ne&&NE[t]?o.replace(t,NE[t]):o}
-  document.querySelectorAll('textarea[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=ne&&NE[e.dataset.ph]||e.dataset.ph});
-  document.documentElement.lang=ne?'ne':'en';$('#lang').textContent=ne?'English':'नेपाली'}
-$('#lang').onclick=()=>{LANG=LANG==='ne'?'en':'ne';try{localStorage.setItem('kutout.lang',LANG)}catch(_){}trAll()};
-// messages the page writes while you work are translated too
-new MutationObserver(()=>{if(LANG!=='ne')return;const t=msg.textContent;if(NE[t]&&t!==NE[t])msg.textContent=NE[t]}).observe(msg,{childList:true,characterData:true,subtree:true});
-trAll();
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
 
-// ---------- export formats ----------
-const SIZES={orig:null,sq:[1080,1080],story:[1080,1920],pass:[413,531],a4:[1240,1754,1],p45:[1080,1350,1],yt:[1280,720,1],land:[1920,1080,1],fb:[1640,624,1],a4l:[1754,1240,1],pp35:[413,531,2],pp2:[600,600,2],pp33:[390,567,2]};
-const PASS={pp35:1,pp2:1,pp33:1};
-const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
-function zip(files,type){const enc=new TextEncoder(),parts=[],cd=[];let off=0,cs=0;
-  for(const [n,d] of files){const nb=enc.encode(n),c=crc(d),h=new DataView(new ArrayBuffer(30));
-    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);parts.push(h,nb,d);
-    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
-    cd.push(e,nb);cs+=46+nb.length;off+=30+nb.length+d.length}
-  const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
-  return new Blob([...parts,...cd,end],{type:type||'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
-function pdf(jpg,w,h,dpi){const enc=new TextEncoder(),pw=+(w*72/(dpi||96)).toFixed(2),ph=+(h*72/(dpi||96)).toFixed(2),off=[],chunks=[];let len=0;
-  const add=x=>{const b=typeof x==='string'?enc.encode(x):x;chunks.push(b);len+=b.length};
-  const obj=(n,body)=>{off[n]=len;add(`${n} 0 obj\n${body}\nendobj\n`)};
-  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
-  obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>`);
-  off[4]=len;add(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);add(jpg);add('\nendstream\nendobj\n');
-  const c=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(5,`<</Length ${c.length}>>\nstream\n${c}\nendstream`);
-  const xr=len;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<6;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');
-  add(`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(chunks,{type:'application/pdf'})}
-async function docx(png,w,h,lines){const enc=new TextEncoder(),k=Math.min(6400800/w,8229600/h),cx=Math.round(w*k),cy=Math.round(h*k),esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const paras=lines.map(l=>`<w:p><w:r><w:t xml:space="preserve">${esc(l)}</w:t></w:r></w:p>`).join('');
-  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body><w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Kutout"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="design.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>${paras}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/',P='package/2006/relationships';
-  return zip([['[Content_Types].xml',enc.encode(`${X}<Types xmlns="${R}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`)],
-    ['_rels/.rels',enc.encode(`${X}<Relationships xmlns="${R}${P}"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`)],
-    ['word/document.xml',enc.encode(doc)],
-    ['word/_rels/document.xml.rels',enc.encode(`${X}<Relationships xmlns="${R}${P}"><Relationship Id="rId1" Type="${R}officeDocument/2006/relationships/image" Target="media/image1.png"/></Relationships>`)],
-    ['word/media/image1.png',new Uint8Array(await png.arrayBuffer())]])}
-const tb=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q||.95));
-const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(b)});
-// smallest-quality search so a JPG/WebP/PDF image fits under the size limit (for forms and job portals)
-async function toCap(c,type,cap){let b=await tb(c,type,.92);if(!cap||b.size<=cap)return b;
-  let lo=.15,hi=.92;for(let i=0;i<7;i++){const q=(lo+hi)/2;b=await tb(c,type,q);if(b.size>cap)hi=q;else lo=q}
-  b=await tb(c,type,lo);let sc=1;while(b.size>cap&&sc>.15){sc*=.85;const cc=mk(Math.max(40,Math.round(c.width*sc)),Math.max(40,Math.round(c.height*sc)));cc.getContext('2d').drawImage(c,0,0,cc.width,cc.height);b=await tb(cc,type,.8)}
-  return b}
-// several passport photos on one 4x6 in or A4 page at 300 dpi
-function makeSheet(c,kind){const base=kind==='a4'?[2480,3508]:[1200,1800],gap=24,m=48;let best=null;
-  [[base[0],base[1]],[base[1],base[0]]].forEach(([SW,SH])=>{const cols=Math.max(0,Math.floor((SW-2*m+gap)/(c.width+gap))),rows=Math.max(0,Math.floor((SH-2*m+gap)/(c.height+gap)));if(!best||cols*rows>best.n)best={SW,SH,cols,rows,n:cols*rows}});
-  if(!best||!best.n)return c;
-  const sh=mk(best.SW,best.SH),x=sh.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,best.SW,best.SH);
-  const gw=best.cols*c.width+(best.cols-1)*gap,gh=best.rows*c.height+(best.rows-1)*gap,x0=(best.SW-gw)/2,y0=(best.SH-gh)/2;x.strokeStyle='#c8c8c8';x.lineWidth=1;
-  for(let j=0;j<best.rows;j++)for(let i=0;i<best.cols;i++){const px=x0+i*(c.width+gap),py=y0+j*(c.height+gap);x.drawImage(c,px,py);x.strokeRect(px+.5,py+.5,c.width-1,c.height-1)}
-  return sh}
-async function exportBlob(){
-  let f=$('#fmt').value;const lines=texts.map(t=>t.t).filter(Boolean),cap=+$('#cap').value*1024;
-  if(f==='txt')return[new Blob([lines.join('\n\n')||'(no text on this design)'],{type:'text/plain'}),'txt'];
-  try{await Promise.all(texts.map(t=>document.fonts.load(`40px ${t.font}`)))}catch(_){}
-  const d=dims();let c=compose(d.w,d.h,d.t,d.fit,false),dpi=96;
-  if(PASS[$('#size').value]){dpi=300;if($('#sheet').value!=='one')c=makeSheet(c,$('#sheet').value)}
-  if(cap&&(f==='png'))f='jpg';   // PNG cannot be made smaller by lowering quality, so a size limit means JPG
-  if(f==='jpg'||f==='pdf'){const j=mk(c.width,c.height),x=j.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,j.width,j.height);x.drawImage(c,0,0);c=j}
-  if(f==='jpg')return[await toCap(c,'image/jpeg',cap),'jpg'];
-  if(f==='webp')return[await toCap(c,'image/webp',cap),'webp'];
-  if(f==='pdf')return[pdf(new Uint8Array(await (await toCap(c,'image/jpeg',cap)).arrayBuffer()),c.width,c.height,dpi),'pdf'];
-  if(f==='docx')return[await docx(await tb(c,'image/png'),c.width,c.height,lines),'docx'];
-  if(f==='svg')return[new Blob([`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${c.width}" height="${c.height}" viewBox="0 0 ${c.width} ${c.height}"><image width="${c.width}" height="${c.height}" xlink:href="data:image/png;base64,${await b64(await tb(c,'image/png'))}"/></svg>`],{type:'image/svg+xml'}),'svg'];
-  return[await tb(c,'image/png'),'png']}
-async function out(){const [b,e]=await exportBlob();await save(b,`${name}-kutout.${e}`);msg.textContent='Saved '+Math.round(b.size/1024)+' KB ('+e.toUpperCase()+')'}
-$('#share').onclick=async()=>{const [b,e]=await exportBlob(),fn=`${name}-kutout.${e}`;try{const f=new File([b],fn,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Kutout'});return}}catch(_){}await save(b,fn)};
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
 
-async function save(blob,fn){
-  if(NATIVE){try{const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
-    const {Filesystem,Share}=window.Capacitor.Plugins,w=await Filesystem.writeFile({path:fn,data:b64,directory:'CACHE'});await Share.share({title:fn,url:w.uri});return}catch(e){console.error(e)}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click();await new Promise(r=>setTimeout(r,300))}
-$('#dl').onclick=out;
-</script>
+    /* Checkerboard Swatch */
+    .swatch-checker {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #D4D4D8 25%, transparent 25%),
+        linear-gradient(-45deg, #D4D4D8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #D4D4D8 75%),
+        linear-gradient(-45deg, transparent 75%, #D4D4D8 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    }
+
+    .studio-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+    }
+
+    @keyframes slideDown {
+      0% { transform: translate(-50%, -14px); opacity: 0; }
+      100% { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full pb-14">
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="upload-subject-input" accept="image/*" class="hidden" onchange="handleSubjectUpload(event)" />
+  <input type="file" id="upload-bg-input" accept="image/*" class="hidden" onchange="handleBgPhotoUpload(event)" />
+  <input type="file" id="upload-sticker-input" accept="image/*" class="hidden" onchange="handleStickerUpload(event)" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. MINIMALIST HORIZONTAL TOP NAVIGATION BAR & NEPALI TOGGLE           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-3.5 pt-2.5 pb-2 flex items-center justify-between gap-2">
+      <!-- Brand Logo + Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#top" class="flex items-center gap-2 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-indigoAccent to-purple-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <span class="text-lg leading-none">✂️</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-[18px] tracking-tight text-ink leading-none">Kutout</span>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[9.5px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span data-i18n="onDeviceBadge">On-Device</span>
+              </span>
+            </div>
+            <p class="text-[10.5px] text-muted truncate max-w-[165px] sm:max-w-[270px]" data-i18n="navTagline">
+              Free • No sign-up • 100% private
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Action Button: Prominent नेपाली / English Toggle -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="lang-toggle-btn"
+          onclick="toggleLanguage()"
+          aria-label="Switch Language between English and Nepali"
+          class="h-8 px-3 rounded-xl bg-white hover:bg-stoneBg border border-hairline shadow-pill text-[12.5px] font-bold text-ink flex items-center gap-1.5 active:scale-95 transition"
+        >
+          <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+          <span id="lang-toggle-label">नेपाली</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Tool Category Navigation Strip -->
+    <nav aria-label="Studio Sections" class="max-w-3xl mx-auto px-3.5 pb-2 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="filterToolGroup('all')" data-group="all" class="group-pill active shrink-0 px-3 py-1 rounded-full text-[11.5px] font-bold bg-ink text-white transition" data-i18n="tabAll">All Tools</button>
+      <button onclick="filterToolGroup('touchup')" data-group="touchup" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabTouchup">Templates &amp; Touch-up</button>
+      <button onclick="filterToolGroup('backdrop')" data-group="backdrop" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabBackdrop">Background</button>
+      <button onclick="filterToolGroup('text')" data-group="text" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabText">Text &amp; Nepali Fonts</button>
+      <button onclick="filterToolGroup('shapes')" data-group="shapes" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabShapes">Shapes, Stickers &amp; Filters</button>
+      <button onclick="filterToolGroup('passport')" data-group="passport" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabPassport">Passport ID</button>
+      <button onclick="filterToolGroup('export')" data-group="export" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabExport">Brand &amp; Export</button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. COMPACT HERO STRIP                                                 -->
+  <!-- ===================================================================== -->
+  <section id="top" class="max-w-3xl mx-auto px-3.5 pt-3 pb-1">
+    <div class="bg-white border border-hairline rounded-2xl p-3.5 sm:p-4 shadow-pill flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">✂️</span>
+          <h1 class="font-display font-extrabold text-[19px] sm:text-[21px] text-ink tracking-tight">Kutout</h1>
+          <span class="px-2 py-0.5 rounded-md bg-indigoSoft text-indigoAccent font-mono text-[10px] font-bold">v38</span>
+        </div>
+        <p class="text-[12px] text-muted leading-snug" data-i18n="heroSubtitle">
+          Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="document.getElementById('upload-subject-input').click()" class="px-3.5 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12px] font-bold shadow-xs active:scale-95 transition" data-i18n="useOnlineBtn">
+          Use online
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN INTERACTIVE STUDIO WORKSPACE                                  -->
+  <!-- ===================================================================== -->
+  <main class="max-w-3xl mx-auto px-3.5 pt-2.5 space-y-3">
+
+    <!-- STICKY INTERACTIVE CANVAS STAGE -->
+    <section class="studio-card !p-3 relative">
+      <!-- Sample Subject Selector & Canvas Dimensions Pill -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5">
+        <div class="flex items-center gap-1 bg-stoneBg border border-hairline rounded-full p-0.5">
+          <button onclick="loadPresetSubject('portrait')" data-subj="portrait" class="subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-ink text-white transition" data-i18n="samplePortrait">Portrait</button>
+          <button onclick="loadPresetSubject('sneaker')" data-subj="sneaker" class="subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-muted hover:text-ink transition" data-i18n="sampleProduct">Sneaker</button>
+          <button onclick="loadPresetSubject('coffee')" data-subj="coffee" class="subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-muted hover:text-ink transition" data-i18n="sampleCup">Coffee</button>
+          <button onclick="loadPresetSubject('nepal')" data-subj="nepal" class="subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-muted hover:text-ink transition">नेपाल 🇳🇵</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span id="canvas-dim-badge" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-stoneBg border border-hairline text-muted">
+            1080×1080
+          </span>
+          <button onclick="document.getElementById('upload-subject-input').click()" class="px-2 py-0.5 rounded-full bg-indigoSoft text-indigoAccent text-[10.5px] font-bold hover:bg-indigo-100 transition">
+            + <span data-i18n="uploadPhotoShort">Photo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Viewport Container -->
+      <div class="w-full flex items-center justify-center bg-stoneBg/70 rounded-xl py-2.5 px-2 border border-hairline/70 overflow-hidden">
+        <div id="canvas-wrapper" class="relative rounded-xl overflow-hidden shadow-studio border border-hairline bg-white">
+          <canvas id="studio-canvas" class="block touch-none cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Before / After Split Line Overlay -->
+          <div id="compare-line" class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-indigoAccent shadow-[0_0_8px_rgba(79,70,229,0.9)]" style="left: 0%; display: none;">
+            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-indigoAccent text-white flex items-center justify-center border-2 border-white shadow">
+              <i data-lucide="chevrons-left-right" class="w-3 h-3"></i>
+            </div>
+          </div>
+
+          <!-- Crop Frame Overlay -->
+          <div id="crop-frame-overlay" class="hidden pointer-events-none absolute inset-5 border-2 border-dashed border-indigoAccent bg-indigoAccent/10 rounded-lg flex items-end justify-center pb-1.5">
+            <span class="px-2 py-0.5 rounded bg-ink/80 text-white font-mono text-[9.5px]" data-i18n="cropHint">Crop Area Ready</span>
+          </div>
+
+          <!-- Brush Reticle -->
+          <div id="brush-cursor" class="hidden pointer-events-none absolute rounded-full border-2 border-indigoAccent bg-indigoAccent/15 -translate-x-1/2 -translate-y-1/2"></div>
+        </div>
+      </div>
+
+      <!-- Status Line + Before ↔ After Slider -->
+      <div class="pt-2.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-[11.5px] text-muted font-medium" data-i18n="doneStatusLine">
+            Done! Use the tools below to fine-tune.
+          </p>
+          <span id="active-layer-badge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigoSoft text-indigoAccent font-semibold">
+            Layer: Subject
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5 bg-stoneBg px-3 py-1.5 rounded-xl border border-hairline">
+          <span class="text-[11.5px] font-semibold text-ink shrink-0" data-i18n="beforeAfterLabel">Before ↔ After</span>
+          <input id="before-after-slider" type="range" min="0" max="100" value="0" oninput="updateBeforeAfterSlider(this.value)" class="w-full" />
+          <span id="val-before-after" class="font-mono text-[10px] text-muted w-8 text-right">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD A: TEMPLATES (PORTRAIT / LANDSCAPE / नेपाली) & TOUCH-UP TOOLS   -->
+    <!-- =================================================================== -->
+    <section data-section="touchup" class="tool-section studio-card space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="poster-template-select" class="text-[12px] font-bold text-ink shrink-0" data-i18n="templateLabel">Template:</label>
+        <select
+          id="poster-template-select"
+          onchange="applyPosterTemplate(this.value)"
+          class="flex-1 min-w-[200px] h-9 px-3 rounded-xl bg-white border border-hairline text-[12.5px] font-semibold text-ink focus:outline-none focus:border-indigoAccent"
+        >
+          <option value="" data-i18n="chooseTemplateOpt">Choose a poster template...</option>
+          <optgroup label="Portrait">
+            <option value="sale">Sale</option>
+            <option value="night_event">Night event</option>
+            <option value="minimal">Minimal</option>
+            <option value="birthday">Birthday</option>
+            <option value="fashion">Fashion</option>
+            <option value="game_day">Game day</option>
+            <option value="quote">Quote</option>
+          </optgroup>
+          <optgroup label="Landscape">
+            <option value="yt_thumb">YouTube thumbnail</option>
+            <option value="presentation">Presentation slide</option>
+            <option value="cover_banner">Cover banner</option>
+            <option value="sale_wide">Sale (wide)</option>
+            <option value="live_wide">Live event (wide)</option>
+          </optgroup>
+          <optgroup label="नेपाली">
+            <option value="np_dashain">दशैं (Dashain)</option>
+            <option value="np_tihar">तिहार (Tihar)</option>
+            <option value="np_birthday">जन्मदिन (Birthday)</option>
+            <option value="np_newyear">नयाँ वर्ष (New Year)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[12px] font-bold text-ink mr-1" data-i18n="touchupLabel">Touch-up:</span>
+          <button onclick="setToolMode('erase')" data-mode="erase" class="mode-btn px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink transition" data-i18n="btnErase">Erase</button>
+          <button onclick="setToolMode('restore')" data-mode="restore" class="mode-btn px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink transition" data-i18n="btnRestore">Restore</button>
+          <button onclick="setToolMode('move_photo')" data-mode="move_photo" class="mode-btn active px-2.5 py-1.5 rounded-xl border border-indigoAccent bg-indigoSoft text-[11.5px] font-bold text-indigoAccent transition" data-i18n="btnMovePhoto">Move photo</button>
+          <button onclick="setToolMode('move_layer')" data-mode="move_layer" class="mode-btn px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink transition" data-i18n="btnMoveText">Move text/logo</button>
+          <button onclick="startCropMode()" class="px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink transition" data-i18n="btnCrop">Crop</button>
+          <button onclick="applyCropMode()" class="px-3 py-1.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[11.5px] font-bold transition" data-i18n="btnApplyCrop">Apply crop</button>
+          <button onclick="cancelCropMode()" title="Cancel Crop / Reset" class="w-8 h-8 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-ink text-[12px] font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <div class="flex items-center gap-2 flex-1 min-w-[150px]">
+            <span class="text-[11.5px] font-semibold text-muted" data-i18n="brushLabel">Brush</span>
+            <input type="range" min="6" max="72" value="24" oninput="updateBrushSize(this.value)" class="w-full" />
+            <span id="val-brush" class="font-mono text-[10px] text-muted w-7">24</span>
+          </div>
+          <button id="btn-undo" onclick="undo()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink disabled:opacity-40" data-i18n="btnUndo">Undo</button>
+          <button id="btn-redo" onclick="redo()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink disabled:opacity-40" data-i18n="btnRedo">Redo</button>
+          <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-muted cursor-pointer">
+            <input type="checkbox" checked onchange="state.softBrush = this.checked" class="w-3.5 h-3.5 accent-indigoAccent rounded" />
+            <span data-i18n="softBrushLabel">Soft brush</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD B: BACKGROUND SWATCHES, PATTERNS, PHOTO BG & ZOOM              -->
+    <!-- =================================================================== -->
+    <section data-section="backdrop" class="tool-section studio-card space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[12px] font-bold text-ink mr-0.5" data-i18n="bgLabel">Background:</span>
+        <button onclick="setBackdrop('transparent')" title="Transparent" class="w-7 h-7 rounded-full swatch-checker border-2 border-indigoAccent shrink-0"></button>
+        <button onclick="setBackdrop('#FFFFFF')" title="White" class="w-7 h-7 rounded-full bg-white border border-hairline shrink-0"></button>
+        <button onclick="setBackdrop('#111827')" title="Black" class="w-7 h-7 rounded-full bg-gray-900 shrink-0"></button>
+        <button onclick="setBackdrop('#4F46E5')" title="Indigo" class="w-7 h-7 rounded-full bg-indigoAccent shrink-0"></button>
+        <button onclick="setBackdrop('#FACC15')" title="Yellow" class="w-7 h-7 rounded-full bg-yellow-400 border border-yellow-500 shrink-0"></button>
+        <button onclick="setBackdrop('grad-coral')" title="Coral" class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg, #FB923C, #F43F5E);"></button>
+        <button onclick="setBackdrop('grad-teal')" title="Teal" class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg, #0D9488, #1E293B);"></button>
+        <button onclick="setBackdrop('grad-lavender')" title="Lavender" class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg, #E9D5FF, #93C5FD);"></button>
+        <button onclick="setBackdrop('grad-slate')" title="Midnight" class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg, #334155, #0F172A);"></button>
+        <button onclick="setBackdrop('grad-gold')" title="Gold" class="w-7 h-7 rounded-full shrink-0" style="background: linear-gradient(135deg, #F59E0B, #FEF08A);"></button>
+
+        <input type="color" value="#4F46E5" onchange="setBackdrop(this.value)" title="Custom Color" class="w-7 h-7 rounded-lg border border-hairline cursor-pointer bg-transparent" />
+
+        <button onclick="document.getElementById('upload-bg-input').click()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink flex items-center gap-1">
+          <span>🖼️</span> <span data-i18n="photoBgBtn">Photo</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-0.5">
+        <button onclick="setBackdrop('blurred')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="blurredPhotoBtn">
+          Blurred photo
+        </button>
+
+        <button onclick="setBackdrop('pattern-dots')" title="Polka Dots" class="w-7 h-7 rounded-full border border-hairline shrink-0" style="background: radial-gradient(#F59E0B 2px, #FEF3C7 2px); background-size: 7px 7px;"></button>
+        <button onclick="setBackdrop('pattern-stripes')" title="Vertical Stripes" class="w-7 h-7 rounded-full border border-hairline shrink-0" style="background: repeating-linear-gradient(90deg, #38BDF8, #38BDF8 3px, #E0F2FE 3px, #E0F2FE 6px);"></button>
+        <button onclick="setBackdrop('pattern-checker')" title="Green Checker" class="w-7 h-7 rounded-full border border-hairline shrink-0" style="background-image: linear-gradient(45deg, #22C55E 25%, transparent 25%), linear-gradient(-45deg, #22C55E 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #22C55E 75%), linear-gradient(-45deg, transparent 75%, #22C55E 75%); background-size: 8px 8px; background-color: #DCFCE7;"></button>
+        <button onclick="setBackdrop('pattern-diag')" title="Diagonal Stripes" class="w-7 h-7 rounded-full border border-hairline shrink-0" style="background: repeating-linear-gradient(45deg, #A855F7, #A855F7 3px, #F3E8FF 3px, #F3E8FF 6px);"></button>
+
+        <div class="flex items-center gap-2 flex-1 min-w-[130px] ml-1">
+          <span class="text-[11.5px] font-semibold text-muted" data-i18n="zoomLabel">Zoom</span>
+          <input id="zoom-slider" type="range" min="50" max="180" value="100" oninput="updateCanvasZoom(this.value)" class="w-full" />
+          <span id="val-zoom" class="font-mono text-[10px] text-muted w-9">100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD C: TEXT, NEPALI FONTS & DEPTH LAYERING                        -->
+    <!-- =================================================================== -->
+    <section data-section="text" class="tool-section studio-card space-y-2.5">
+      <div class="flex flex-wrap items-start gap-2">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[12px] font-bold text-ink" data-i18n="textLabel">Text:</span>
+          <button onclick="addTextLayer()" class="px-2.5 py-1.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[11.5px] font-bold transition" data-i18n="addTextBtn">
+            + Add text
+          </button>
+          <button onclick="deleteSelectedLayer()" class="px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-rose-50 hover:text-rose-600 text-[11.5px] font-semibold text-ink transition" data-i18n="deleteBtn">
+            Delete
+          </button>
+        </div>
+
+        <textarea
+          id="text-input-box"
+          rows="2"
+          oninput="updateSelectedText('text', this.value)"
+          placeholder="Your text / तपाईंको पाठ लेख्नुहोस्..."
+          class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-xl bg-white border border-hairline text-[12.5px] font-medium text-ink focus:outline-none focus:border-indigoAccent resize-y"
+        >Your text</textarea>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="font-mono text-[10px] text-muted shrink-0">नेपाली Quick:</span>
+        <button onclick="insertNepaliPhrase('शुभ विजया दशमी')" class="px-2 py-0.5 rounded-lg bg-stoneBg border border-hairline hover:border-indigoAccent text-[11px] font-semibold shrink-0">शुभ विजया दशमी</button>
+        <button onclick="insertNepaliPhrase('शुभ तिहार तथा दीपावली')" class="px-2 py-0.5 rounded-lg bg-stoneBg border border-hairline hover:border-indigoAccent text-[11px] font-semibold shrink-0">शुभ तिहार</button>
+        <button onclick="insertNepaliPhrase('जन्मदिनको हार्दिक शुभकामना')" class="px-2 py-0.5 rounded-lg bg-stoneBg border border-hairline hover:border-indigoAccent text-[11px] font-semibold shrink-0">जन्मदिनको शुभकामना</button>
+        <button onclick="insertNepaliPhrase('नयाँ वर्ष २०८३ को शुभकामना')" class="px-2 py-0.5 rounded-lg bg-stoneBg border border-hairline hover:border-indigoAccent text-[11px] font-semibold shrink-0">नयाँ वर्ष २०८३</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="font-family-select"
+          onchange="updateSelectedText('font', this.value)"
+          class="h-8 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink focus:outline-none focus:border-indigoAccent"
+        >
+          <option value="Impact">Impact</option>
+          <option value="Arial Black">Arial Black</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Pacifico">Script</option>
+          <option value="JetBrains Mono">Typewriter</option>
+          <option value="Plus Jakarta Sans">Clean</option>
+          <option value="Anton">Anton</option>
+          <option value="Bebas Neue">Bebas Neue</option>
+          <option value="Oswald">Oswald</option>
+          <option value="Playfair Display">Playfair</option>
+          <option value="Pacifico">Pacifico</option>
+          <option value="Lobster">Lobster</option>
+          <option value="Permanent Marker">Marker</option>
+          <option value="Noto Sans Devanagari">नेपाली · Noto Sans</option>
+          <option value="Mukta">नेपाली · Mukta</option>
+          <option value="Hind">नेपाली · Hind</option>
+          <option value="Tiro Devanagari Nepali">नेपाली · Tiro</option>
+        </select>
+
+        <input id="text-color-picker" type="color" value="#18181B" oninput="updateSelectedText('color', this.value)" class="w-8 h-8 rounded-lg border border-hairline cursor-pointer bg-transparent" />
+
+        <div class="flex items-center gap-1.5 flex-1 min-w-[115px]">
+          <span class="text-[11.5px] font-semibold text-muted" data-i18n="sizeLabel">Size</span>
+          <input id="text-size-slider" type="range" min="14" max="110" value="42" oninput="updateSelectedText('size', Number(this.value))" class="w-full" />
+        </div>
+
+        <label class="flex items-center gap-1 text-[11.5px] font-medium text-ink cursor-pointer">
+          <input id="chk-bold" type="checkbox" checked onchange="updateSelectedText('bold', this.checked)" class="accent-indigoAccent" />
+          <span data-i18n="boldLabel">Bold</span>
+        </label>
+        <label class="flex items-center gap-1 text-[11.5px] font-medium text-ink cursor-pointer">
+          <input id="chk-text-shadow" type="checkbox" checked onchange="updateSelectedText('shadow', this.checked)" class="accent-indigoAccent" />
+          <span data-i18n="shadowLabel">Shadow</span>
+        </label>
+        <label class="flex items-center gap-1 text-[11.5px] font-bold text-indigoAccent cursor-pointer">
+          <input id="chk-behind-subject" type="checkbox" onchange="updateSelectedText('behindSubject', this.checked)" class="accent-indigoAccent" />
+          <span data-i18n="behindSubjectLabel">Behind subject</span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-0.5">
+        <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-ink cursor-pointer">
+          <input id="chk-text-outline" type="checkbox" onchange="updateSelectedText('outline', this.checked)" class="accent-indigoAccent" />
+          <span data-i18n="outlineLabel">Outline</span>
+        </label>
+
+        <div class="flex items-center gap-2 flex-1 min-w-[170px]">
+          <span class="text-[11.5px] font-semibold text-muted shrink-0" data-i18n="rotateSelectedLabel">Rotate selected</span>
+          <input id="rotate-slider" type="range" min="-180" max="180" value="0" oninput="updateSelectedRotation(Number(this.value))" class="w-full" />
+          <span id="val-rotate" class="font-mono text-[10px] text-muted w-8">0°</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD D: LOGO/STICKER, SHAPES, ARRANGE, FILTERS & EMOJI              -->
+    <!-- =================================================================== -->
+    <section data-section="shapes" class="tool-section studio-card space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[12px] font-bold text-ink" data-i18n="logoLabel">Logo:</span>
+        <button onclick="document.getElementById('upload-sticker-input').click()" class="px-2.5 py-1.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[11.5px] font-bold transition" data-i18n="addLogoBtn">
+          + Logo / sticker
+        </button>
+        <button onclick="deleteSelectedLayer()" class="px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-rose-50 text-[11.5px] font-semibold text-ink transition" data-i18n="deleteBtn">
+          Delete
+        </button>
+        <div class="flex items-center gap-2 flex-1 min-w-[120px]">
+          <span class="text-[11.5px] font-semibold text-muted" data-i18n="sizeLabel">Size</span>
+          <input type="range" min="24" max="220" value="90" oninput="updateSelectedSize(Number(this.value))" class="w-full" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[12px] font-bold text-ink mr-0.5" data-i18n="shapesLabel">Shapes:</span>
+        <button onclick="addShapeLayer('box')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">▭ Box</button>
+        <button onclick="addShapeLayer('circle')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">● Circle</button>
+        <button onclick="addShapeLayer('banner')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">▬ Banner</button>
+        <button onclick="addShapeLayer('star')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">★ Star</button>
+        <button onclick="addShapeLayer('heart')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">♥ Heart</button>
+        <button onclick="addShapeLayer('burst')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">✸ Burst</button>
+        <button onclick="addShapeLayer('arrow')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">➔ Arrow</button>
+        <button onclick="addShapeLayer('bubble')" class="px-2.5 py-1 rounded-xl bg-indigoAccent text-white text-[11px] font-semibold">💬 Bubble</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input id="shape-color-picker" type="color" value="#FACC15" oninput="updateSelectedShape('color', this.value)" class="w-8 h-7 rounded-lg border border-hairline cursor-pointer" />
+        <div class="flex items-center gap-2 flex-1 min-w-[130px]">
+          <span class="text-[11.5px] font-semibold text-muted" data-i18n="opacityLabel">Opacity</span>
+          <input type="range" min="15" max="100" value="100" oninput="updateSelectedShape('opacity', Number(this.value)/100)" class="w-full" />
+        </div>
+        <button onclick="centerSelectedLayer()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="centerSelectedBtn">
+          Center selected
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[12px] font-bold text-ink" data-i18n="arrangeLabel">Arrange:</span>
+        <button onclick="arrangeLayer('front')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="frontBtn">▲ Front</button>
+        <button onclick="arrangeLayer('back')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="backBtn">▼ Back</button>
+        <button onclick="duplicateSelectedLayer()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="duplicateBtn">Duplicate</button>
+        <label class="flex items-center gap-1 text-[11.5px] font-medium text-ink cursor-pointer">
+          <input type="checkbox" onchange="state.showGrid = this.checked; renderCanvas();" class="accent-indigoAccent" />
+          <span data-i18n="gridLabel">Grid</span>
+        </label>
+        <label class="flex items-center gap-1 text-[11.5px] font-medium text-ink cursor-pointer">
+          <input type="checkbox" checked onchange="state.snapToGrid = this.checked" class="accent-indigoAccent" />
+          <span data-i18n="snapLabel">Snap</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[11.5px] font-bold text-ink shrink-0" data-i18n="filterLabel">Filter:</span>
+          <select id="filter-select" onchange="state.filter = this.value; renderCanvas();" class="h-8 px-2 rounded-xl bg-white border border-hairline text-[11.5px] font-semibold text-ink">
+            <option value="none">None</option>
+            <option value="vivid">Vivid</option>
+            <option value="bw">B&amp;W</option>
+            <option value="warm">Warm</option>
+            <option value="cool">Cool</option>
+            <option value="vintage">Vintage</option>
+          </select>
+          <span class="text-[11px] text-muted ml-1" data-i18n="brightLabel">Bright</span>
+          <input type="range" min="60" max="150" value="100" oninput="state.brightness = Number(this.value); renderCanvas();" class="w-full" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-muted" data-i18n="contrastLabel">Contrast</span>
+          <input type="range" min="60" max="160" value="100" oninput="state.contrast = Number(this.value); renderCanvas();" class="w-full" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-muted shrink-0" data-i18n="blurBgLabel">Blur photo bg</span>
+          <input type="range" min="0" max="24" value="10" oninput="state.bgBlur = Number(this.value); renderCanvas();" class="w-full" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-muted shrink-0" data-i18n="smoothEdgesLabel">Smooth edges</span>
+          <input type="range" min="0" max="12" value="0" oninput="state.smoothEdges = Number(this.value); renderCanvas();" class="w-full" />
+        </div>
+      </div>
+
+      <div class="space-y-1.5 pt-0.5">
+        <span class="text-[11.5px] font-bold text-muted block" data-i18n="emojiLabel">Emoji:</span>
+        <div id="emoji-tray" class="grid grid-cols-8 sm:grid-cols-12 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD E: PASSPORT PHOTO & PRINT SHEET STUDIO                          -->
+    <!-- =================================================================== -->
+    <section data-section="passport" class="tool-section studio-card space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[12px] font-bold text-ink" data-i18n="passportLabel">Passport photo:</span>
+        <button onclick="applyPassportSize('35x45')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">35×45 mm</button>
+        <button onclick="applyPassportSize('2x2')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">2×2 in</button>
+        <button onclick="applyPassportSize('33x48')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">33×48 mm</button>
+
+        <button onclick="setBackdrop('#FFFFFF')" title="White ID" class="w-7 h-7 rounded-full bg-white border border-gray-300 shrink-0"></button>
+        <button onclick="setBackdrop('#2563EB')" title="Passport Blue" class="w-7 h-7 rounded-full bg-blue-600 shrink-0"></button>
+        <button onclick="setBackdrop('#DC2626')" title="Crimson Red" class="w-7 h-7 rounded-full bg-red-600 shrink-0"></button>
+        <button onclick="setBackdrop('#E5E7EB')" title="Light Grey" class="w-7 h-7 rounded-full bg-gray-200 border border-gray-300 shrink-0"></button>
+      </div>
+
+      <div>
+        <select
+          id="passport-sheet-select"
+          onchange="setPassportSheetLayout(this.value)"
+          class="h-9 px-3 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink focus:outline-none focus:border-indigoAccent"
+        >
+          <option value="single">Single photo</option>
+          <option value="4x6">Print sheet 4×6 in</option>
+          <option value="a4">Print sheet A4</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CARD F: BRAND KIT, EFFECTS & MULTI-FORMAT EXPORT                    -->
+    <!-- =================================================================== -->
+    <section data-section="export" class="tool-section studio-card space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[12px] font-bold text-ink" data-i18n="brandLabel">Brand:</span>
+        <button onclick="saveBrandKit()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="saveBrandBtn">Save brand</button>
+        <button onclick="useBrandKit()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="useBrandBtn">Use brand</button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-[12px] font-bold text-ink" data-i18n="effectsLabel">Effects:</span>
+          <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-ink cursor-pointer">
+            <input id="chk-subj-shadow" type="checkbox" checked onchange="state.subjectShadow = this.checked; renderCanvas();" class="accent-indigoAccent" />
+            <span data-i18n="shadowLabel">Shadow</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-ink cursor-pointer">
+            <input id="chk-subj-outline" type="checkbox" checked onchange="state.subjectOutline = this.checked; renderCanvas();" class="accent-indigoAccent" />
+            <span data-i18n="stickerOutlineLabel">Sticker outline</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 flex-1 min-w-[120px]">
+            <span class="text-[11px] text-muted shrink-0">Subject ↔</span>
+            <input type="range" min="-50" max="50" value="0" oninput="state.subjectX = Number(this.value)/100; renderCanvas();" class="w-full" />
+          </div>
+          <div class="flex items-center gap-1.5 flex-1 min-w-[120px]">
+            <span class="text-[11px] text-muted shrink-0">Subject ↕</span>
+            <input type="range" min="-50" max="50" value="0" oninput="state.subjectY = Number(this.value)/100; renderCanvas();" class="w-full" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 max-w-[260px]">
+          <span class="text-[11.5px] font-semibold text-muted shrink-0" data-i18n="subjectSizeLabel">Subject size</span>
+          <input type="range" min="40" max="170" value="100" oninput="state.subjectScale = Number(this.value)/100; renderCanvas();" class="w-full" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-hairline">
+        <span class="text-[12px] font-bold text-ink" data-i18n="exportLabel">Export:</span>
+
+        <select id="export-format-select" class="h-9 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink focus:outline-none focus:border-indigoAccent">
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+          <option value="webp">WebP</option>
+          <option value="pdf">PDF</option>
+          <option value="docx">Word (.docx)</option>
+          <option value="svg">SVG</option>
+          <option value="txt">Text (.txt)</option>
+        </select>
+
+        <select id="export-size-select" onchange="previewExportAspect(this.value)" class="h-9 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink focus:outline-none focus:border-indigoAccent">
+          <option value="orig">Original size</option>
+          <option value="1080x1080">Square 1080</option>
+          <option value="1080x1920">Story 1080×1920</option>
+          <option value="413x531">Passport 413×531</option>
+          <option value="1240x1754">Poster A4 (1240×1754)</option>
+          <option value="1080x1350">Poster 4:5 (1080×1350)</option>
+          <option value="1280x720">Thumbnail 1280×720</option>
+          <option value="1920x1080">Landscape 1920×1080</option>
+          <option value="1640x624">Cover banner 1640×624</option>
+          <option value="1754x1240">Poster A4 landscape</option>
+          <option value="413x531">Passport 35×45 mm</option>
+          <option value="600x600">Photo 2×2 in</option>
+          <option value="390x567">ID 33×48 mm</option>
+        </select>
+
+        <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-muted cursor-pointer">
+          <input id="chk-crop-subject" type="checkbox" class="accent-indigoAccent" />
+          <span data-i18n="cropToSubjectLabel">Crop to subject</span>
+        </label>
+
+        <select id="export-limit-select" class="h-9 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink focus:outline-none">
+          <option value="0">No size limit</option>
+          <option value="50">Under 50 KB</option>
+          <option value="100">Under 100 KB</option>
+          <option value="200">Under 200 KB</option>
+          <option value="500">Under 500 KB</option>
+          <option value="1024">Under 1 MB</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button onclick="executeDownload()" class="px-5 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[13px] font-bold shadow-sm active:scale-95 transition" data-i18n="downloadBtn">
+          Download
+        </button>
+        <button onclick="executeShare()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition" data-i18n="shareBtn">
+          Share
+        </button>
+        <button onclick="saveProjectLocal()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink flex items-center gap-1.5 active:scale-95 transition">
+          <span>💾</span> <span data-i18n="saveProjectBtn">Save project</span>
+        </button>
+        <button onclick="document.getElementById('upload-subject-input').click()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition" data-i18n="newImageBtn">
+          New image
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. FEATURE CARDS & GET APP ACROSS PLATFORMS                         -->
+    <!-- =================================================================== -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div class="studio-card !p-3.5 space-y-1">
+        <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
+          <span>🔒</span> <span data-i18n="cardPrivateTitle">Private</span>
+        </div>
+        <p class="text-[11.5px] text-muted leading-relaxed" data-i18n="cardPrivateDesc">
+          Everything runs on your device. Nothing is uploaded.
+        </p>
+      </div>
+
+      <div class="studio-card !p-3.5 space-y-1">
+        <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
+          <span>🖌️</span> <span data-i18n="cardTouchTitle">Touch-up &amp; effects</span>
+        </div>
+        <p class="text-[11.5px] text-muted leading-relaxed" data-i18n="cardTouchDesc">
+          Fix edges, add backgrounds, shadows and sticker outlines.
+        </p>
+      </div>
+
+      <div class="studio-card !p-3.5 space-y-1">
+        <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
+          <span>📱</span> <span data-i18n="cardWebTitle">Web &amp; Android</span>
+        </div>
+        <p class="text-[11.5px] text-muted leading-relaxed" data-i18n="cardWebDesc">
+          Use it in any browser or install the app.
+        </p>
+      </div>
+    </section>
+
+    <section class="studio-card !p-5 text-center space-y-3">
+      <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="getAppTitle">Get the app across platforms</h2>
+      <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="getAppDesc">
+        Install the Android APK, download a self-contained Web app bundle, or download a Windows desktop launcher/HTA app. On iPhone, open this page in Safari → Share → Add to Home Screen.
+      </p>
+      <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+        <button onclick="openPlatformModal('android')" class="px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold shadow-sm active:scale-95 transition flex items-center gap-1.5">
+          <span>🤖</span>
+          <span data-i18n="downloadApkBtn">Download Android app (v38)</span>
+        </button>
+        <button onclick="openPlatformModal('web')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-ink text-[12.5px] font-semibold shadow-pill active:scale-95 transition flex items-center gap-1.5">
+          <span>🌐</span>
+          <span data-i18n="downloadWebBtn">Download Web app</span>
+        </button>
+        <button onclick="openPlatformModal('windows')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-ink text-[12.5px] font-semibold shadow-pill active:scale-95 transition flex items-center gap-1.5">
+          <span>🪟</span>
+          <span data-i18n="downloadWindowsBtn">Download Windows app</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-muted" data-i18n="apkVersionMeta">Latest version v38 · released 12/8/2026</p>
+    </section>
+
+    <footer class="text-center text-[11px] text-muted pt-1 pb-4 space-x-3">
+      <span>© 2026 Kart Production. All rights reserved.</span>
+      <span>Powered by @imgly/background-removal (AGPL-3.0)</span>
+      <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
+      <a href="./privacy.html" class="underline hover:text-ink">Privacy</a>
+    </footer>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-[12px] font-semibold shadow-xl items-center gap-2 whitespace-nowrap toast-anim">
+    <span class="w-2 h-2 rounded-full bg-indigoAccent"></span>
+    <span id="toast-msg">Ready</span>
+  </div>
+
+  <!-- PLATFORM DOWNLOAD / INSTALL MODAL (ANDROID, WEB APP, WINDOWS APP) -->
+  <div id="apk-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-hairline p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="platform-modal-icon" class="text-xl">✂️</span>
+          <h3 id="platform-modal-title" class="font-display font-extrabold text-[16px] text-ink">Kutout Android (v38)</h3>
+        </div>
+        <button onclick="closeApkModal()" class="w-7 h-7 rounded-full bg-stoneBg flex items-center justify-center text-ink font-bold">✕</button>
+      </div>
+      <p id="platform-modal-desc" class="text-[12px] text-muted leading-relaxed">
+        Offline-capable Android package (Capacitor build v38) with full Nepali &amp; English templates, Passport Print Sheet export, and local cutout tools.
+      </p>
+      <div id="platform-modal-meta" class="p-3 rounded-2xl bg-stoneBg border border-hairline font-mono text-[11px] text-ink space-y-1">
+        <div>Package: com.kartproduction.kutout</div>
+        <div>Version: 38 (Released 12/8/2026)</div>
+        <div>Privacy: 0 Network Uploads</div>
+      </div>
+      <button id="platform-modal-action" onclick="triggerPlatformDownload()" class="w-full py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[13px] font-bold">
+        Download APK (v38)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        onDeviceBadge: 'On-Device',
+        navTagline: 'Free • No sign-up • 100% private',
+        useOnlineBtn: 'Use online',
+        downloadApkBtn: 'Download Android app (v38)',
+        downloadWebBtn: 'Download Web app',
+        downloadWindowsBtn: 'Download Windows app',
+        heroSubtitle: 'Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.',
+        tabAll: 'All Tools',
+        tabTouchup: 'Templates & Touch-up',
+        tabBackdrop: 'Background',
+        tabText: 'Text & Nepali Fonts',
+        tabShapes: 'Shapes, Stickers & Filters',
+        tabPassport: 'Passport ID',
+        tabExport: 'Brand & Export',
+        samplePortrait: 'Portrait',
+        sampleProduct: 'Sneaker',
+        sampleCup: 'Coffee',
+        uploadPhotoShort: 'Photo',
+        doneStatusLine: 'Done! Use the tools below to fine-tune.',
+        beforeAfterLabel: 'Before ↔ After',
+        templateLabel: 'Template:',
+        chooseTemplateOpt: 'Choose a poster template...',
+        touchupLabel: 'Touch-up:',
+        btnErase: 'Erase',
+        btnRestore: 'Restore',
+        btnMovePhoto: 'Move photo',
+        btnMoveText: 'Move text/logo',
+        btnCrop: 'Crop',
+        btnApplyCrop: 'Apply crop',
+        brushLabel: 'Brush',
+        btnUndo: 'Undo',
+        btnRedo: 'Redo',
+        softBrushLabel: 'Soft brush',
+        bgLabel: 'Background:',
+        photoBgBtn: 'Photo',
+        blurredPhotoBtn: 'Blurred photo',
+        zoomLabel: 'Zoom',
+        textLabel: 'Text:',
+        addTextBtn: '+ Add text',
+        deleteBtn: 'Delete',
+        sizeLabel: 'Size',
+        boldLabel: 'Bold',
+        shadowLabel: 'Shadow',
+        behindSubjectLabel: 'Behind subject',
+        outlineLabel: 'Outline',
+        rotateSelectedLabel: 'Rotate selected',
+        logoLabel: 'Logo:',
+        addLogoBtn: '+ Logo / sticker',
+        shapesLabel: 'Shapes:',
+        opacityLabel: 'Opacity',
+        centerSelectedBtn: 'Center selected',
+        arrangeLabel: 'Arrange:',
+        frontBtn: '▲ Front',
+        backBtn: '▼ Back',
+        duplicateBtn: 'Duplicate',
+        gridLabel: 'Grid',
+        snapLabel: 'Snap',
+        filterLabel: 'Filter:',
+        brightLabel: 'Bright',
+        contrastLabel: 'Contrast',
+        blurBgLabel: 'Blur photo bg',
+        smoothEdgesLabel: 'Smooth edges',
+        emojiLabel: 'Emoji:',
+        passportLabel: 'Passport photo:',
+        brandLabel: 'Brand:',
+        saveBrandBtn: 'Save brand',
+        useBrandBtn: 'Use brand',
+        effectsLabel: 'Effects:',
+        stickerOutlineLabel: 'Sticker outline',
+        subjectSizeLabel: 'Subject size',
+        exportLabel: 'Export:',
+        cropToSubjectLabel: 'Crop to subject',
+        downloadBtn: 'Download',
+        shareBtn: 'Share',
+        saveProjectBtn: 'Save project',
+        newImageBtn: 'New image',
+        cardPrivateTitle: 'Private',
+        cardPrivateDesc: 'Everything runs on your device. Nothing is uploaded.',
+        cardTouchTitle: 'Touch-up & effects',
+        cardTouchDesc: 'Fix edges, add backgrounds, shadows and sticker outlines.',
+        cardWebTitle: 'Web & Android',
+        cardWebDesc: 'Use it in any browser or install the app.',
+        getAppTitle: 'Get the app across platforms',
+        getAppDesc: 'Install the Android APK, download a self-contained Web app bundle, or download a Windows desktop launcher/HTA app. On iPhone, open this page in Safari → Share → Add to Home Screen.',
+        apkVersionMeta: 'Latest version v38 · released 12/8/2026'
+      },
+      np: {
+        onDeviceBadge: 'अफलाइन',
+        navTagline: 'निःशुल्क • साइन-अप बिना • १००% निजी',
+        useOnlineBtn: 'अनलाइन प्रयोग',
+        downloadApkBtn: 'एन्ड्रोइड एप डाउनलोड (v38)',
+        downloadWebBtn: 'वेब एप डाउनलोड',
+        downloadWindowsBtn: 'विन्डोज एप डाउनलोड',
+        heroSubtitle: 'केही सेकेन्डमै फोटोको ब्याकग्राउन्ड हटाउनुहोस्। निःशुल्क, साइन-अप बिना, र तपाईंको फोटो डिभाइसमै सुरक्षित रहन्छ।',
+        tabAll: 'सबै उपकरण',
+        tabTouchup: 'टेम्प्लेट र टच-अप',
+        tabBackdrop: 'ब्याकग्राउन्ड',
+        tabText: 'नेपाली फन्ट र पाठ',
+        tabShapes: 'आकार, स्टिकर र फिल्टर',
+        tabPassport: 'पासपोर्ट फोटो',
+        tabExport: 'ब्रान्ड र एक्सपोर्ट',
+        samplePortrait: 'व्यक्ति',
+        sampleProduct: 'जुत्ता',
+        sampleCup: 'कफी',
+        uploadPhotoShort: 'फोटो',
+        doneStatusLine: 'तयार भयो! तलका उपकरणहरू प्रयोग गरी मिलाउनुहोस्।',
+        beforeAfterLabel: 'पहिले ↔ पछि',
+        templateLabel: 'टेम्प्लेट:',
+        chooseTemplateOpt: 'पोस्टर टेम्प्लेट छान्नुहोस्...',
+        touchupLabel: 'टच-अप:',
+        btnErase: 'मेटाउनुहोस्',
+        btnRestore: 'फिर्ता ल्याउनुहोस्',
+        btnMovePhoto: 'फोटो सार्नुहोस्',
+        btnMoveText: 'पाठ/लोगो सार्नुहोस्',
+        btnCrop: 'क्रप',
+        btnApplyCrop: 'क्रप लागू',
+        brushLabel: 'ब्रश',
+        btnUndo: 'अन्डु',
+        btnRedo: 'रिडु',
+        softBrushLabel: 'नरम ब्रश',
+        bgLabel: 'ब्याकग्राउन्ड:',
+        photoBgBtn: 'फोटो',
+        blurredPhotoBtn: 'धमिलो फोटो',
+        zoomLabel: 'जुम',
+        textLabel: 'पाठ:',
+        addTextBtn: '+ पाठ थप्नुहोस्',
+        deleteBtn: 'हटाउनुहोस्',
+        sizeLabel: 'आकार',
+        boldLabel: 'गाढा',
+        shadowLabel: 'छायाँ',
+        behindSubjectLabel: 'फोटो पछाडि',
+        outlineLabel: 'बाहिरी रेखा',
+        rotateSelectedLabel: 'घुमाउनुहोस्',
+        logoLabel: 'लोगो:',
+        addLogoBtn: '+ लोगो / स्टिकर',
+        shapesLabel: 'आकारहरू:',
+        opacityLabel: 'पारदर्शिता',
+        centerSelectedBtn: 'बीचमा राख्नुहोस्',
+        arrangeLabel: 'क्रम:',
+        frontBtn: '▲ अगाडि',
+        backBtn: '▼ पछाडि',
+        duplicateBtn: 'प्रतिलिपि',
+        gridLabel: 'ग्रिड',
+        snapLabel: 'स्न्याप',
+        filterLabel: 'फिल्टर:',
+        brightLabel: 'उज्यालो',
+        contrastLabel: 'कन्ट्रास्ट',
+        blurBgLabel: 'पछाडि धमिलो',
+        smoothEdgesLabel: 'किनारा मिलाउनुहोस्',
+        emojiLabel: 'इमोजी:',
+        passportLabel: 'पासपोर्ट फोटो:',
+        brandLabel: 'ब्रान्ड:',
+        saveBrandBtn: 'ब्रान्ड सेभ',
+        useBrandBtn: 'ब्रान्ड प्रयोग',
+        effectsLabel: 'इफेक्ट:',
+        stickerOutlineLabel: 'स्टिकर आउटलाइन',
+        subjectSizeLabel: 'मुख्य आकार',
+        exportLabel: 'एक्सपोर्ट:',
+        cropToSubjectLabel: 'विषयमा क्रप',
+        downloadBtn: 'डाउनलोड',
+        shareBtn: 'सेयर',
+        saveProjectBtn: 'प्रोजेक्ट सेभ',
+        newImageBtn: 'नयाँ फोटो',
+        cardPrivateTitle: 'निजी र सुरक्षित',
+        cardPrivateDesc: 'सबै काम तपाईंको डिभाइसमै हुन्छ। केही पनि अपलोड हुँदैन।',
+        cardTouchTitle: 'टच-अप र इफेक्ट',
+        cardTouchDesc: 'किनारा मिलाउनुहोस्, ब्याकग्राउन्ड, छायाँ र स्टिकर आउटलाइन थप्नुहोस्।',
+        cardWebTitle: 'वेब र एन्ड्रोइड',
+        cardWebDesc: 'कुनै पनि ब्राउजरमा चलाउनुहोस् वा एप इन्स्टल गर्नुहोस्।',
+        getAppTitle: 'सबै डिभाइसको लागि एप पाउनुहोस्',
+        getAppDesc: 'एन्ड्रोइड APK इन्स्टल गर्नुहोस्, वेब एप बन्डल डाउनलोड गर्नुहोस्, वा विन्डोज एप डाउनलोड गर्नुहोस्। iPhone मा Safari → Share → Add to Home Screen गर्नुहोस्।',
+        apkVersionMeta: 'नयाँ संस्करण v38 · १२/८/२०२६'
+      }
+    };
+
+    const EMOJIS = [
+      '🎉', '🎂', '❤️', '⭐', '🔥', '👍', '😀', '😂',
+      '🌸', '🥭', '🎊', '✨', '🙏', '🎁', '🛍️', '🍕',
+      '💯', '🌈', '🍀', '🥥', 'NP', '⛰️', '🪷', '🕉️'
+    ];
+
+    const state = {
+      lang: 'en',
+      toolMode: 'move_photo',
+      brushSize: 24,
+      softBrush: true,
+      compareRatio: 0,
+      cropActive: false,
+      aspectRatio: 1,
+      zoom: 1,
+      backdrop: 'transparent',
+      bgImage: null,
+      bgBlur: 10,
+      subjectPreset: 'portrait',
+      subjectX: 0,
+      subjectY: 0,
+      subjectScale: 1,
+      subjectRotation: 0,
+      subjectShadow: true,
+      subjectOutline: true,
+      filter: 'none',
+      brightness: 100,
+      contrast: 100,
+      smoothEdges: 0,
+      passportLayout: 'single',
+      showGrid: false,
+      snapToGrid: true,
+      layers: [],
+      selectedLayerId: 'subject'
+    };
+
+    const ORIG_SIZE = 640;
+    const originalCanvas = document.createElement('canvas');
+    originalCanvas.width = ORIG_SIZE;
+    originalCanvas.height = ORIG_SIZE;
+    const origCtx = originalCanvas.getContext('2d');
+
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = ORIG_SIZE;
+    maskCanvas.height = ORIG_SIZE;
+    const maskCtx = maskCanvas.getContext('2d');
+
+    const compSubjectCanvas = document.createElement('canvas');
+    compSubjectCanvas.width = ORIG_SIZE;
+    compSubjectCanvas.height = ORIG_SIZE;
+    const compSubjCtx = compSubjectCanvas.getContext('2d');
+
+    const canvas = document.getElementById('studio-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let undoStack = [];
+    let redoStack = [];
+    let isDragging = false;
+    let dragMode = null;
+    let startX = 0, startY = 0;
+    let initLayerX = 0, initLayerY = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('serviceWorker' in navigator && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      renderEmojiTray();
+      resizeStudioCanvas();
+      loadPresetSubject('portrait', false);
+      saveSnapshot();
+      lucide.createIcons();
+    });
+
+    window.addEventListener('resize', () => {
+      resizeStudioCanvas();
+      renderCanvas();
+    });
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'np' : 'en';
+      document.getElementById('lang-toggle-label').textContent = state.lang === 'en' ? 'नेपाली' : 'English';
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      showToast(state.lang === 'np' ? 'नेपाली भाषा सक्रिय गरियो' : 'Switched to English');
+    }
+
+    function filterToolGroup(group) {
+      document.querySelectorAll('.group-pill').forEach(btn => {
+        const active = btn.dataset.group === group;
+        btn.className = active
+          ? 'group-pill active shrink-0 px-3 py-1 rounded-full text-[11.5px] font-bold bg-ink text-white transition'
+          : 'group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition';
+      });
+
+      document.querySelectorAll('.tool-section').forEach(sec => {
+        if (group === 'all' || sec.dataset.section === group) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderEmojiTray() {
+      const tray = document.getElementById('emoji-tray');
+      tray.innerHTML = EMOJIS.map(em => `
+        <button
+          onclick="addEmojiLayer('${em}')"
+          class="h-8 rounded-xl bg-white border border-hairline hover:border-indigoAccent hover:bg-indigoSoft/40 text-[15px] font-bold flex items-center justify-center active:scale-90 transition"
+        >${em}</button>
+      `).join('');
+    }
+
+    function resizeStudioCanvas() {
+      const parentW = canvas.parentElement.parentElement.clientWidth - 20;
+      const maxH = 340;
+      const maxW = Math.min(540, Math.max(240, parentW));
+
+      let w, h;
+      if (state.aspectRatio >= 1) {
+        w = Math.min(maxW, maxH * state.aspectRatio);
+        h = w / state.aspectRatio;
+      } else {
+        h = maxH;
+        w = h * state.aspectRatio;
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      const wrapper = document.getElementById('canvas-wrapper');
+      wrapper.style.width = `${Math.round(w)}px`;
+      wrapper.style.height = `${Math.round(h)}px`;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${Math.round(w)}px`;
+      canvas.style.height = `${Math.round(h)}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function loadPresetSubject(preset, pushHistory = true) {
+      state.subjectPreset = preset;
+      state.passportLayout = 'single';
+      document.getElementById('passport-sheet-select').value = 'single';
+
+      document.querySelectorAll('.subj-pill').forEach(btn => {
+        const active = btn.dataset.subj === preset;
+        btn.className = active
+          ? 'subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-ink text-white transition'
+          : 'subj-pill px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-muted hover:text-ink transition';
+      });
+
+      origCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+      maskCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+
+      const bgGrad = origCtx.createLinearGradient(0, 0, ORIG_SIZE, ORIG_SIZE);
+      bgGrad.addColorStop(0, '#CBD5E1');
+      bgGrad.addColorStop(1, '#94A3B8');
+      origCtx.fillStyle = bgGrad;
+      origCtx.fillRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+
+      const temp = document.createElement('canvas');
+      temp.width = ORIG_SIZE;
+      temp.height = ORIG_SIZE;
+      const t = temp.getContext('2d');
+
+      if (preset === 'portrait') drawPortraitSubject(t);
+      else if (preset === 'sneaker') drawSneakerSubject(t);
+      else if (preset === 'coffee') drawCoffeeSubject(t);
+      else if (preset === 'nepal') drawNepalHeritageSubject(t);
+
+      origCtx.drawImage(temp, 0, 0);
+      maskCtx.drawImage(temp, 0, 0);
+
+      renderCanvas();
+      if (pushHistory) saveSnapshot();
+    }
+
+    function drawPortraitSubject(c) {
+      c.save();
+      c.fillStyle = '#18181B';
+      c.beginPath();
+      c.moveTo(150, 565);
+      c.quadraticCurveTo(175, 415, 320, 415);
+      c.quadraticCurveTo(465, 415, 490, 565);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#4F46E5';
+      c.beginPath();
+      c.roundRect(272, 368, 96, 90, 24);
+      c.fill();
+
+      c.fillStyle = '#F2C6A0';
+      c.fillRect(286, 324, 68, 68);
+
+      c.fillStyle = '#FAD3B2';
+      c.beginPath();
+      c.ellipse(320, 250, 90, 112, 0, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#18181B';
+      c.beginPath();
+      c.arc(320, 218, 98, Math.PI * 0.95, Math.PI * 2.05);
+      c.quadraticCurveTo(420, 138, 320, 126);
+      c.quadraticCurveTo(220, 138, 222, 218);
+      c.fill();
+
+      c.strokeStyle = '#18181B';
+      c.lineWidth = 7;
+      c.fillStyle = 'rgba(255,255,255,0.22)';
+      c.beginPath(); c.roundRect(248, 226, 60, 38, 10); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(332, 226, 60, 38, 10); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(308, 244); c.lineTo(332, 244); c.stroke();
+
+      c.strokeStyle = '#9A3412';
+      c.lineWidth = 5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.arc(320, 294, 24, 0.15 * Math.PI, 0.85 * Math.PI);
+      c.stroke();
+      c.restore();
+    }
+
+    function drawSneakerSubject(c) {
+      c.save();
+      c.translate(320, 330);
+      c.rotate(-0.14);
+      c.fillStyle = '#F8FAFC';
+      c.beginPath(); c.roundRect(-205, 38, 410, 52, 24); c.fill();
+      c.fillStyle = '#4F46E5';
+      c.beginPath();
+      c.moveTo(-190, 38); c.lineTo(-175, -48);
+      c.quadraticCurveTo(-85, -36, -38, -102);
+      c.lineTo(70, -85);
+      c.quadraticCurveTo(165, -22, 195, 38);
+      c.closePath(); c.fill();
+      c.fillStyle = '#FACC15';
+      c.beginPath();
+      c.moveTo(-95, 22); c.lineTo(42, -48); c.lineTo(68, -22); c.lineTo(-58, 38);
+      c.closePath(); c.fill();
+      c.restore();
+    }
+
+    function drawCoffeeSubject(c) {
+      c.save();
+      c.fillStyle = '#FFFFFF';
+      c.beginPath();
+      c.moveTo(215, 205); c.lineTo(425, 205); c.lineTo(395, 505); c.lineTo(245, 505);
+      c.closePath(); c.fill();
+      c.fillStyle = '#D97706';
+      c.beginPath();
+      c.moveTo(226, 290); c.lineTo(414, 290); c.lineTo(404, 420); c.lineTo(236, 420);
+      c.closePath(); c.fill();
+      c.fillStyle = '#18181B';
+      c.beginPath(); c.roundRect(200, 168, 240, 40, 12); c.fill();
+      c.beginPath(); c.roundRect(224, 144, 192, 28, 8); c.fill();
+      c.restore();
+    }
+
+    function drawNepalHeritageSubject(c) {
+      c.save();
+      c.fillStyle = '#1E3A8A';
+      c.beginPath();
+      c.moveTo(130, 450); c.lineTo(270, 210); c.lineTo(380, 360); c.lineTo(440, 250); c.lineTo(520, 450);
+      c.closePath(); c.fill();
+
+      c.fillStyle = '#FFFFFF';
+      c.beginPath();
+      c.moveTo(270, 210); c.lineTo(228, 282); c.lineTo(255, 270); c.lineTo(275, 290); c.lineTo(308, 265);
+      c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(440, 250); c.lineTo(410, 305); c.lineTo(435, 295); c.lineTo(452, 310); c.lineTo(468, 295);
+      c.closePath(); c.fill();
+
+      c.fillStyle = '#DC2626';
+      c.beginPath(); c.arc(320, 415, 76, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FFFFFF';
+      c.font = '800 34px "Noto Sans Devanagari", sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('नेपाल', 320, 415);
+      c.restore();
+    }
+
+    // ---- AI background removal (@imgly/background-removal, runs fully on-device) ----
+    // Offline first: if the build step bundled the library and model (vendor/rb.js, models/), use them; otherwise load from the CDN.
+    const RB_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm';
+    let rbBusy = false;
+
+    async function rbHasModels() {
+      try { return (await fetch(new URL('models/resources.json', location.href), { method: 'HEAD' })).ok; }
+      catch (_) { return false; }
+    }
+
+    async function aiCutout(bmp) {
+      const k = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k);
+      c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+
+      let lastPct = -100;
+      const progress = (key, cur, total) => {
+        if (!total) return;
+        const p = Math.round(cur / total * 100);
+        if (p - lastPct >= 25 || p === 100) {
+          lastPct = p;
+          showToast((state.lang === 'np' ? 'ब्याकग्राउन्ड हटाउँदै… ' : 'Removing background… ') + p + '%');
+        }
+      };
+
+      // Try several ways, from fastest/offline to most compatible. Each failure is recorded.
+      const tries = [];
+      if (await rbHasModels()) {
+        tries.push({ label: 'bundled', lib: new URL('vendor/rb.js', location.href).href, cfg: { model: 'isnet_fp16', publicPath: new URL('models/', location.href).href } });
+      }
+      tries.push({ label: 'cdn', lib: RB_LIB, cfg: { model: 'isnet_fp16' } });
+      tries.push({ label: 'cdn-small', lib: RB_LIB, cfg: { model: 'isnet_quint8', device: 'cpu' } });
+
+      const errors = [];
+      for (const t of tries) {
+        try {
+          const m = await import(t.lib);
+          const res = await m.removeBackground(blob, Object.assign({ progress }, t.cfg));
+          return await createImageBitmap(res);
+        } catch (err) {
+          console.warn('AI attempt failed (' + t.label + '):', err);
+          errors.push(t.label + ': ' + String((err && (err.message || err.name)) || err).replace(/\s+/g, ' ').slice(0, 160));
+        }
+      }
+      const e = new Error(errors.join(' | '));
+      e.attempts = errors;
+      throw e;
+    }
+
+    async function handleSubjectUpload(e) {
+      const input = e.target;
+      const file = input.files[0];
+      if (!file || rbBusy) return;
+      rbBusy = true;
+      const np = state.lang === 'np';
+      try {
+        let bmp;
+        try { bmp = await createImageBitmap(file); }
+        catch (_) { showToast(np ? 'यो फोटो खोल्न सकिएन' : 'Could not read this image'); return; }
+
+        origCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+        maskCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+        const scale = Math.min(ORIG_SIZE / bmp.width, ORIG_SIZE / bmp.height);
+        const w = bmp.width * scale;
+        const h = bmp.height * scale;
+        const x = (ORIG_SIZE - w) / 2;
+        const y = (ORIG_SIZE - h) / 2;
+        origCtx.drawImage(bmp, x, y, w, h);
+
+        showToast(np ? 'ब्याकग्राउन्ड हटाउँदै… (पहिलो पटक ~४० MB मोडेल डाउनलोड हुन्छ)' : 'Removing background… (first time downloads the AI model, ~40 MB)');
+
+        let message;
+        try {
+          window.lastAIError = null;
+          const cut = await aiCutout(bmp);
+          maskCtx.drawImage(cut, x, y, w, h);
+          message = np ? 'ब्याकग्राउन्ड हटाइयो!' : 'Background removed on-device!';
+        } catch (err) {
+          console.warn('AI background removal unavailable, using simple removal:', err);
+          window.lastAIError = err;
+          const why = String((err && (err.message || err.name)) || err).replace(/\s+/g, ' ').slice(0, 400);
+          maskCtx.drawImage(bmp, x, y, w, h);
+          const found = autoIsolateSubject(maskCtx, x, y, w, h);
+          message = found
+            ? (np ? 'AI उपलब्ध छैन — सामान्य विधि प्रयोग गरियो: ' : 'AI unavailable — used simple removal: ') + why
+            : (np ? 'सादा ब्याकग्राउन्ड फेला परेन — Erase/Restore प्रयोग गर्नुहोस्' : 'No plain background found — use Erase / Restore to touch up') + ' (' + why + ')';
+        }
+
+        renderCanvas();
+        saveSnapshot();
+        showToast(message, window.lastAIError ? 15000 : 2200);
+      } finally {
+        rbBusy = false;
+        try { input.value = ''; } catch (_) {}
+      }
+    }
+
+    function autoIsolateSubject(c, x, y, w, h) {
+      const imgData = c.getImageData(0, 0, ORIG_SIZE, ORIG_SIZE);
+      const d = imgData.data;
+      const sx = Math.max(0, Math.floor(x + 4));
+      const sy = Math.max(0, Math.floor(y + 4));
+      const idx0 = (sy * ORIG_SIZE + sx) * 4;
+      const bgR = d[idx0], bgG = d[idx0 + 1], bgB = d[idx0 + 2];
+
+      let removed = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue;
+        const dist = Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB);
+        if (dist < 46) {
+          d[i + 3] = 0;
+          removed++;
+        } else if (dist < 65) {
+          d[i + 3] = Math.round(((dist - 46) / 19) * 255);
+        }
+      }
+
+      if (removed < w * h * 0.05) {
+        c.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+        c.save();
+        c.beginPath();
+        c.ellipse(ORIG_SIZE / 2, ORIG_SIZE / 2, w * 0.38, h * 0.44, 0, 0, Math.PI * 2);
+        c.clip();
+        c.drawImage(originalCanvas, 0, 0);
+        c.restore();
+        return false;
+      }
+      c.putImageData(imgData, 0, 0);
+      return true;
+    }
+
+    function handleBgPhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          state.bgImage = img;
+          state.backdrop = 'photo';
+          renderCanvas();
+          saveSnapshot();
+          showToast('Photo background applied');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleStickerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const id = 'logo-' + Date.now();
+          state.layers.push({
+            id,
+            type: 'sticker',
+            label: 'Logo',
+            img,
+            x: 0.22,
+            y: -0.22,
+            size: 95,
+            rotation: 0,
+            opacity: 1,
+            behindSubject: false
+          });
+          selectLayer(id);
+          renderCanvas();
+          saveSnapshot();
+          showToast('Logo / sticker added');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyPosterTemplate(tpl) {
+      if (!tpl) return;
+      state.layers = [];
+      state.passportLayout = 'single';
+      document.getElementById('passport-sheet-select').value = 'single';
+
+      const landscapeSet = ['yt_thumb', 'presentation', 'cover_banner', 'sale_wide', 'live_wide'];
+      state.aspectRatio = landscapeSet.includes(tpl) ? 16 / 9 : 4 / 5;
+
+      if (tpl === 'sale' || tpl === 'sale_wide') {
+        state.backdrop = '#FACC15';
+        state.layers.push({
+          id: 't-shp', type: 'shape', label: 'Burst', shape: 'burst', color: '#DC2626',
+          size: 115, opacity: 1, behindSubject: false, x: 0.28, y: -0.24, rotation: 10
+        });
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'SALE', text: 'MEGA SALE',
+          font: 'Impact', color: '#18181B', size: 46, bold: true, shadow: false, outline: true,
+          behindSubject: true, x: 0, y: -0.32, rotation: 0
+        });
+      } else if (tpl === 'night_event' || tpl === 'live_wide') {
+        state.backdrop = 'grad-slate';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'NIGHT LIVE', text: 'NIGHT LIVE',
+          font: 'Bebas Neue', color: '#FACC15', size: 54, bold: true, shadow: true, outline: false,
+          behindSubject: true, x: 0, y: -0.3, rotation: 0
+        });
+      } else if (tpl === 'minimal') {
+        state.backdrop = '#F7F6F2';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'MINIMAL', text: 'STUDIO EDITION',
+          font: 'Space Grotesk', color: '#18181B', size: 34, bold: true, shadow: false, outline: false,
+          behindSubject: true, x: 0, y: -0.34, rotation: 0
+        });
+      } else if (tpl === 'birthday') {
+        state.backdrop = 'grad-lavender';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'BIRTHDAY', text: 'HAPPY BIRTHDAY!',
+          font: 'Lobster', color: '#4F46E5', size: 40, bold: true, shadow: true, outline: true,
+          behindSubject: false, x: 0, y: 0.34, rotation: -3
+        });
+      } else if (tpl === 'fashion') {
+        state.backdrop = '#FFFFFF';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'VOGUE', text: 'COLLECTION 26',
+          font: 'Playfair Display', color: '#18181B', size: 42, bold: true, shadow: false, outline: false,
+          behindSubject: true, x: 0, y: -0.32, rotation: 0
+        });
+      } else if (tpl === 'game_day') {
+        state.backdrop = '#111827';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'GAME DAY', text: 'MATCH DAY',
+          font: 'Anton', color: '#EF4444', size: 52, bold: true, shadow: true, outline: true,
+          behindSubject: true, x: 0, y: -0.3, rotation: 0
+        });
+      } else if (tpl === 'quote') {
+        state.backdrop = 'grad-teal';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'QUOTE', text: '“CREATE DAILY”',
+          font: 'Georgia', color: '#FFFFFF', size: 34, bold: true, shadow: true, outline: false,
+          behindSubject: false, x: 0, y: 0.34, rotation: 0
+        });
+      } else if (tpl === 'yt_thumb' || tpl === 'presentation' || tpl === 'cover_banner') {
+        state.backdrop = '#4F46E5';
+        state.layers.push({
+          id: 't-txt', type: 'text', label: 'HEADLINE', text: 'HOW IT WORKS',
+          font: 'Impact', color: '#FFFFFF', size: 48, bold: true, shadow: true, outline: false,
+          behindSubject: false, x: -0.22, y: 0, rotation: -2
+        });
+      } else if (tpl === 'np_dashain') {
+        state.backdrop = 'grad-coral';
+        state.layers.push({
+          id: 'np-1', type: 'text', label: 'दशैं', text: 'शुभ विजया दशमी',
+          font: 'Tiro Devanagari Nepali', color: '#FEF08A', size: 42, bold: true, shadow: true, outline: false,
+          behindSubject: false, x: 0, y: -0.34, rotation: 0
+        });
+        state.layers.push({
+          id: 'np-em', type: 'emoji', label: 'Flower', emoji: '🌸', size: 48, opacity: 1, behindSubject: false, x: 0.32, y: -0.22, rotation: 0
+        });
+      } else if (tpl === 'np_tihar') {
+        state.backdrop = 'grad-gold';
+        state.layers.push({
+          id: 'np-2', type: 'text', label: 'तिहार', text: 'शुभ तिहार तथा दीपावली',
+          font: 'Mukta', color: '#991B1B', size: 36, bold: true, shadow: false, outline: true,
+          behindSubject: false, x: 0, y: -0.34, rotation: 0
+        });
+        state.layers.push({
+          id: 'np-em2', type: 'emoji', label: 'Sparkles', emoji: '✨', size: 52, opacity: 1, behindSubject: false, x: -0.3, y: -0.22, rotation: 0
+        });
+      } else if (tpl === 'np_birthday') {
+        state.backdrop = 'grad-lavender';
+        state.layers.push({
+          id: 'np-3', type: 'text', label: 'जन्मदिन', text: 'जन्मदिनको हार्दिक शुभकामना',
+          font: 'Noto Sans Devanagari', color: '#1E1B4B', size: 34, bold: true, shadow: false, outline: true,
+          behindSubject: false, x: 0, y: 0.34, rotation: 0
+        });
+        state.layers.push({
+          id: 'np-em3', type: 'emoji', label: 'Cake', emoji: '🎂', size: 54, opacity: 1, behindSubject: false, x: 0.3, y: -0.26, rotation: 8
+        });
+      } else if (tpl === 'np_newyear') {
+        state.backdrop = '#DC2626';
+        state.layers.push({
+          id: 'np-4', type: 'text', label: 'नयाँ वर्ष', text: 'नयाँ वर्षको शुभकामना',
+          font: 'Hind', color: '#FACC15', size: 38, bold: true, shadow: true, outline: false,
+          behindSubject: false, x: 0, y: -0.33, rotation: 0
+        });
+        state.layers.push({
+          id: 'np-em4', type: 'emoji', label: 'Party', emoji: '🎉', size: 54, opacity: 1, behindSubject: false, x: 0.3, y: -0.24, rotation: 0
+        });
+      }
+
+      updateDimBadge();
+      resizeStudioCanvas();
+      renderCanvas();
+      saveSnapshot();
+      showToast('Template applied');
+    }
+
+    function buildCompositeSubject() {
+      compSubjCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+
+      if (state.subjectOutline) {
+        const sil = document.createElement('canvas');
+        sil.width = ORIG_SIZE;
+        sil.height = ORIG_SIZE;
+        const sctx = sil.getContext('2d');
+        sctx.drawImage(maskCanvas, 0, 0);
+        sctx.globalCompositeOperation = 'source-in';
+        sctx.fillStyle = '#FFFFFF';
+        sctx.fillRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+
+        const r = 7;
+        for (let i = 0; i < 16; i++) {
+          const a = (i * Math.PI * 2) / 16;
+          compSubjCtx.drawImage(sil, Math.cos(a) * r, Math.sin(a) * r);
+        }
+      }
+
+      compSubjCtx.save();
+      const filters = [];
+      if (state.smoothEdges > 0) filters.push(`blur(${state.smoothEdges * 0.25}px)`);
+      if (state.brightness !== 100) filters.push(`brightness(${state.brightness}%)`);
+      if (state.contrast !== 100) filters.push(`contrast(${state.contrast}%)`);
+      if (state.filter === 'vivid') filters.push('saturate(150%) contrast(110%)');
+      if (state.filter === 'bw') filters.push('grayscale(100%) contrast(120%)');
+      if (state.filter === 'warm') filters.push('sepia(30%) saturate(125%)');
+      if (state.filter === 'cool') filters.push('hue-rotate(16deg) saturate(110%)');
+      if (state.filter === 'vintage') filters.push('sepia(45%) contrast(92%)');
+
+      compSubjCtx.filter = filters.length ? filters.join(' ') : 'none';
+      compSubjCtx.drawImage(maskCanvas, 0, 0);
+      compSubjCtx.restore();
+    }
+
+    function renderCanvas() {
+      const W = canvas.clientWidth;
+      const H = canvas.clientHeight;
+      if (!W || !H) return;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(state.zoom, state.zoom);
+      ctx.translate(-W / 2, -H / 2);
+
+      drawBackdrop(ctx, W, H);
+      buildCompositeSubject();
+
+      state.layers.filter(l => l.behindSubject).forEach(l => drawLayer(ctx, l, W, H));
+
+      if (state.passportLayout !== 'single') {
+        drawPassportSheet(ctx, W, H, state.passportLayout);
+      } else {
+        drawMainSubject(ctx, W, H);
+      }
+
+      state.layers.filter(l => !l.behindSubject).forEach(l => drawLayer(ctx, l, W, H));
+
+      if (state.showGrid) drawGridOverlay(ctx, W, H);
+
+      if (state.selectedLayerId && state.selectedLayerId !== 'subject') {
+        const sel = state.layers.find(l => l.id === state.selectedLayerId);
+        if (sel) drawSelectionOutline(ctx, sel, W, H);
+      }
+
+      ctx.restore();
+
+      if (state.compareRatio > 0) {
+        const splitX = W * state.compareRatio;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, H);
+        ctx.clip();
+        const scale = Math.max(W / ORIG_SIZE, H / ORIG_SIZE);
+        ctx.drawImage(originalCanvas, (W - ORIG_SIZE * scale) / 2, (H - ORIG_SIZE * scale) / 2, ORIG_SIZE * scale, ORIG_SIZE * scale);
+        ctx.restore();
+      }
+    }
+
+    function drawBackdrop(c, W, H) {
+      const bg = state.backdrop;
+      if (bg === 'transparent') {
+        const t = 14;
+        for (let y = 0; y < H; y += t) {
+          for (let x = 0; x < W; x += t) {
+            c.fillStyle = ((x / t + y / t) % 2 === 0) ? '#FFFFFF' : '#EFEFF1';
+            c.fillRect(x, y, t, t);
+          }
+        }
+      } else if (bg === 'blurred') {
+        c.save();
+        c.filter = `blur(${state.bgBlur}px) brightness(0.95)`;
+        const s = Math.max(W / ORIG_SIZE, H / ORIG_SIZE) * 1.15;
+        c.drawImage(originalCanvas, (W - ORIG_SIZE * s) / 2, (H - ORIG_SIZE * s) / 2, ORIG_SIZE * s, ORIG_SIZE * s);
+        c.restore();
+      } else if (bg === 'photo' && state.bgImage) {
+        c.save();
+        c.filter = state.bgBlur > 0 ? `blur(${state.bgBlur * 0.4}px)` : 'none';
+        const s = Math.max(W / state.bgImage.width, H / state.bgImage.height);
+        c.drawImage(state.bgImage, (W - state.bgImage.width * s) / 2, (H - state.bgImage.height * s) / 2, state.bgImage.width * s, state.bgImage.height * s);
+        c.restore();
+      } else if (bg.startsWith('grad-')) {
+        const g = c.createLinearGradient(0, 0, W, H);
+        if (bg === 'grad-coral') { g.addColorStop(0, '#FB923C'); g.addColorStop(1, '#DC2626'); }
+        else if (bg === 'grad-teal') { g.addColorStop(0, '#0D9488'); g.addColorStop(1, '#1E293B'); }
+        else if (bg === 'grad-lavender') { g.addColorStop(0, '#E9D5FF'); g.addColorStop(1, '#93C5FD'); }
+        else if (bg === 'grad-slate') { g.addColorStop(0, '#334155'); g.addColorStop(1, '#0F172A'); }
+        else { g.addColorStop(0, '#F59E0B'); g.addColorStop(1, '#FEF08A'); }
+        c.fillStyle = g;
+        c.fillRect(0, 0, W, H);
+      } else if (bg === 'pattern-dots') {
+        c.fillStyle = '#FEF3C7'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#F59E0B';
+        for (let y = 12; y < H; y += 22) for (let x = 12; x < W; x += 22) { c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill(); }
+      } else if (bg === 'pattern-stripes') {
+        c.fillStyle = '#E0F2FE'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#38BDF8';
+        for (let x = 0; x < W; x += 24) c.fillRect(x, 0, 10, H);
+      } else if (bg === 'pattern-checker') {
+        c.fillStyle = '#DCFCE7'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#22C55E';
+        for (let y = 0; y < H; y += 20) for (let x = 0; x < W; x += 20) if (((x + y) / 20) % 2 === 0) c.fillRect(x, y, 20, 20);
+      } else if (bg === 'pattern-diag') {
+        c.fillStyle = '#F3E8FF'; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#A855F7'; c.lineWidth = 5;
+        for (let i = -H; i < W + H; i += 20) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + H, H); c.stroke(); }
+      } else {
+        c.fillStyle = bg;
+        c.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawMainSubject(c, W, H) {
+      const size = Math.min(W, H) * 0.85 * state.subjectScale;
+      const cx = W / 2 + state.subjectX * W;
+      const cy = H / 2 + state.subjectY * H;
+
+      c.save();
+      c.translate(cx, cy);
+      c.rotate((state.subjectRotation * Math.PI) / 180);
+      if (state.subjectShadow) {
+        c.shadowColor = 'rgba(24, 24, 27, 0.28)';
+        c.shadowBlur = 16;
+        c.shadowOffsetY = 9;
+      }
+      c.drawImage(compSubjectCanvas, -size / 2, -size / 2, size, size);
+      c.restore();
+    }
+
+    function drawPassportSheet(c, W, H, layout) {
+      c.fillStyle = '#F4F4F5';
+      c.fillRect(0, 0, W, H);
+      const cols = layout === 'a4' ? 4 : 3;
+      const rows = layout === 'a4' ? 3 : 2;
+      const pad = 10;
+      const cellW = (W - pad * (cols + 1)) / cols;
+      const cellH = (H - pad * (rows + 1)) / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const x = pad + col * (cellW + pad);
+          const y = pad + r * (cellH + pad);
+          c.save();
+          c.beginPath(); c.rect(x, y, cellW, cellH); c.clip();
+          c.fillStyle = state.backdrop.startsWith('#') ? state.backdrop : '#FFFFFF';
+          c.fillRect(x, y, cellW, cellH);
+          const s = Math.min(cellW, cellH) * 0.92;
+          c.drawImage(compSubjectCanvas, x + (cellW - s) / 2, y + (cellH - s) / 2 + 4, s, s);
+          c.restore();
+          c.strokeStyle = '#D4D4D8';
+          c.lineWidth = 1;
+          c.strokeRect(x, y, cellW, cellH);
+        }
+      }
+    }
+
+    function drawLayer(c, layer, W, H) {
+      const cx = W / 2 + layer.x * W;
+      const cy = H / 2 + layer.y * H;
+
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(((layer.rotation || 0) * Math.PI) / 180);
+      c.globalAlpha = layer.opacity ?? 1;
+
+      if (layer.type === 'text') {
+        const weight = layer.bold ? '800' : '500';
+        c.font = `${weight} ${layer.size}px "${layer.font}", "Noto Sans Devanagari", sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+
+        if (layer.shadow) {
+          c.shadowColor = 'rgba(0,0,0,0.35)';
+          c.shadowBlur = 10;
+          c.shadowOffsetY = 4;
+        }
+        const lines = String(layer.text).split('\n');
+        const lineHeight = layer.size * 1.18;
+        lines.forEach((line, idx) => {
+          const ly = (idx - (lines.length - 1) / 2) * lineHeight;
+          if (layer.outline) {
+            c.strokeStyle = '#FFFFFF';
+            c.lineWidth = Math.max(3, layer.size * 0.12);
+            c.lineJoin = 'round';
+            c.strokeText(line, 0, ly);
+          }
+          c.fillStyle = layer.color;
+          c.fillText(line, 0, ly);
+        });
+      } else if (layer.type === 'emoji') {
+        c.font = `700 ${layer.size}px "Plus Jakarta Sans", sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(layer.emoji, 0, 0);
+      } else if (layer.type === 'sticker' && layer.img) {
+        c.drawImage(layer.img, -layer.size / 2, -layer.size / 2, layer.size, layer.size);
+      } else if (layer.type === 'shape') {
+        const s = layer.size;
+        c.fillStyle = layer.color;
+        c.beginPath();
+        if (layer.shape === 'box') c.roundRect(-s / 2, -s * 0.35, s, s * 0.7, 10);
+        else if (layer.shape === 'circle') c.arc(0, 0, s / 2, 0, Math.PI * 2);
+        else if (layer.shape === 'banner') c.roundRect(-s * 0.75, -s * 0.2, s * 1.5, s * 0.4, 999);
+        else if (layer.shape === 'star') {
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? s * 0.55 : s * 0.24;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            i === 0 ? c.moveTo(Math.cos(a) * r, Math.sin(a) * r) : c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          c.closePath();
+        } else if (layer.shape === 'burst') {
+          for (let i = 0; i < 24; i++) {
+            const r = i % 2 === 0 ? s * 0.56 : s * 0.38;
+            const a = (i * Math.PI) / 12;
+            i === 0 ? c.moveTo(Math.cos(a) * r, Math.sin(a) * r) : c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          c.closePath();
+        } else if (layer.shape === 'heart') {
+          const hs = s * 0.48;
+          c.moveTo(0, hs * 0.8);
+          c.bezierCurveTo(-hs * 1.3, -hs * 0.2, -hs * 0.5, -hs * 1.1, 0, -hs * 0.35);
+          c.bezierCurveTo(hs * 0.5, -hs * 1.1, hs * 1.3, -hs * 0.2, 0, hs * 0.8);
+        } else if (layer.shape === 'arrow') {
+          c.moveTo(-s * 0.5, -s * 0.16); c.lineTo(s * 0.1, -s * 0.16); c.lineTo(s * 0.1, -s * 0.36);
+          c.lineTo(s * 0.55, 0); c.lineTo(s * 0.1, s * 0.36); c.lineTo(s * 0.1, s * 0.16); c.lineTo(-s * 0.5, s * 0.16);
+          c.closePath();
+        } else if (layer.shape === 'bubble') {
+          c.roundRect(-s * 0.55, -s * 0.36, s * 1.1, s * 0.65, 16);
+          c.moveTo(-s * 0.2, s * 0.28); c.lineTo(-s * 0.35, s * 0.52); c.lineTo(0, s * 0.28);
+        }
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function drawGridOverlay(c, W, H) {
+      c.save();
+      c.strokeStyle = 'rgba(79, 70, 229, 0.22)';
+      c.lineWidth = 1;
+      [1 / 3, 2 / 3].forEach(f => {
+        c.beginPath(); c.moveTo(W * f, 0); c.lineTo(W * f, H); c.stroke();
+        c.beginPath(); c.moveTo(0, H * f); c.lineTo(W, H * f); c.stroke();
+      });
+      c.restore();
+    }
+
+    function drawSelectionOutline(c, layer, W, H) {
+      const cx = W / 2 + layer.x * W;
+      const cy = H / 2 + layer.y * H;
+      const bw = layer.type === 'text' ? Math.max(85, layer.text.length * layer.size * 0.52) : layer.size * 1.15;
+      const bh = layer.size * 1.15;
+      c.save();
+      c.translate(cx, cy);
+      c.strokeStyle = '#4F46E5';
+      c.lineWidth = 1.5;
+      c.setLineDash([4, 3]);
+      c.strokeRect(-bw / 2, -bh / 2, bw, bh);
+      c.restore();
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const W = rect.width;
+      const H = rect.height;
+
+      isDragging = true;
+      startX = px;
+      startY = py;
+      canvas.setPointerCapture(e.pointerId);
+
+      if (state.toolMode === 'erase' || state.toolMode === 'restore') {
+        dragMode = 'brush';
+        applyMaskBrush(px, py, W, H);
+        return;
+      }
+
+      const hit = hitTestLayers(px, py, W, H);
+      if (hit) {
+        selectLayer(hit.id);
+        dragMode = 'layer';
+        initLayerX = hit.x;
+        initLayerY = hit.y;
+      } else {
+        selectLayer('subject');
+        dragMode = 'layer';
+        initLayerX = state.subjectX;
+        initLayerY = state.subjectY;
+      }
+      renderCanvas();
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const W = rect.width;
+      const H = rect.height;
+
+      const cursor = document.getElementById('brush-cursor');
+      if (state.toolMode === 'erase' || state.toolMode === 'restore') {
+        cursor.classList.remove('hidden');
+        cursor.style.left = `${px}px`;
+        cursor.style.top = `${py}px`;
+        cursor.style.width = `${state.brushSize}px`;
+        cursor.style.height = `${state.brushSize}px`;
+      } else {
+        cursor.classList.add('hidden');
+      }
+
+      if (!isDragging) return;
+
+      if (dragMode === 'brush') {
+        applyMaskBrush(px, py, W, H);
+        return;
+      }
+
+      if (dragMode === 'layer') {
+        let nx = initLayerX + (px - startX) / W;
+        let ny = initLayerY + (py - startY) / H;
+        if (state.snapToGrid) {
+          if (Math.abs(nx) < 0.025) nx = 0;
+          if (Math.abs(ny) < 0.025) ny = 0;
+        }
+        if (state.selectedLayerId === 'subject') {
+          state.subjectX = nx;
+          state.subjectY = ny;
+        } else {
+          const l = state.layers.find(item => item.id === state.selectedLayerId);
+          if (l) { l.x = nx; l.y = ny; }
+        }
+        renderCanvas();
+      }
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      saveSnapshot();
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      document.getElementById('brush-cursor').classList.add('hidden');
+    });
+
+    function hitTestLayers(px, py, W, H) {
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        const l = state.layers[i];
+        const cx = W / 2 + l.x * W;
+        const cy = H / 2 + l.y * H;
+        if (Math.hypot(px - cx, py - cy) <= Math.max(36, l.size * 0.65)) return l;
+      }
+      return null;
+    }
+
+    function applyMaskBrush(px, py, W, H) {
+      const baseSize = Math.min(W, H) * 0.85 * state.subjectScale;
+      const cx = W / 2 + state.subjectX * W;
+      const cy = H / 2 + state.subjectY * H;
+      const mx = ((px - (cx - baseSize / 2)) / baseSize) * ORIG_SIZE;
+      const my = ((py - (cy - baseSize / 2)) / baseSize) * ORIG_SIZE;
+      const mr = (state.brushSize / baseSize) * ORIG_SIZE * 0.5;
+
+      maskCtx.save();
+      if (state.toolMode === 'erase') {
+        maskCtx.globalCompositeOperation = 'destination-out';
+        if (state.softBrush) {
+          const g = maskCtx.createRadialGradient(mx, my, mr * 0.25, mx, my, mr);
+          g.addColorStop(0, 'rgba(0,0,0,1)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          maskCtx.fillStyle = g;
+        } else {
+          maskCtx.fillStyle = 'rgba(0,0,0,1)';
+        }
+        maskCtx.beginPath(); maskCtx.arc(mx, my, mr, 0, Math.PI * 2); maskCtx.fill();
+      } else {
+        maskCtx.beginPath(); maskCtx.arc(mx, my, mr, 0, Math.PI * 2); maskCtx.clip();
+        maskCtx.drawImage(originalCanvas, 0, 0);
+      }
+      maskCtx.restore();
+      renderCanvas();
+    }
+
+    function updateBeforeAfterSlider(val) {
+      state.compareRatio = Number(val) / 100;
+      document.getElementById('val-before-after').textContent = `${val}%`;
+      const line = document.getElementById('compare-line');
+      if (state.compareRatio > 0) {
+        line.style.display = 'block';
+        line.style.left = `${val}%`;
+      } else {
+        line.style.display = 'none';
+      }
+      renderCanvas();
+    }
+
+    function setToolMode(mode) {
+      state.toolMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'mode-btn active px-2.5 py-1.5 rounded-xl border border-indigoAccent bg-indigoSoft text-[11.5px] font-bold text-indigoAccent transition'
+          : 'mode-btn px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink transition';
+      });
+    }
+
+    function updateBrushSize(val) {
+      state.brushSize = Number(val);
+      document.getElementById('val-brush').textContent = val;
+    }
+
+    function startCropMode() {
+      state.cropActive = true;
+      document.getElementById('crop-frame-overlay').classList.remove('hidden');
+      showToast('Crop overlay active — click Apply crop');
+    }
+
+    function applyCropMode() {
+      if (!state.cropActive) startCropMode();
+      state.subjectScale = Math.min(1.65, state.subjectScale + 0.22);
+      state.cropActive = false;
+      document.getElementById('crop-frame-overlay').classList.add('hidden');
+      renderCanvas();
+      saveSnapshot();
+      showToast('Crop applied');
+    }
+
+    function cancelCropMode() {
+      state.cropActive = false;
+      document.getElementById('crop-frame-overlay').classList.add('hidden');
+    }
+
+    function setBackdrop(val) {
+      state.backdrop = val;
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function updateCanvasZoom(val) {
+      state.zoom = Number(val) / 100;
+      document.getElementById('val-zoom').textContent = `${val}%`;
+      renderCanvas();
+    }
+
+    function addTextLayer() {
+      const txt = document.getElementById('text-input-box').value || 'Your text';
+      const id = 'txt-' + Date.now();
+      state.layers.push({
+        id,
+        type: 'text',
+        label: txt.slice(0, 14),
+        text: txt,
+        font: document.getElementById('font-family-select').value,
+        color: document.getElementById('text-color-picker').value,
+        size: Number(document.getElementById('text-size-slider').value),
+        bold: document.getElementById('chk-bold').checked,
+        shadow: document.getElementById('chk-text-shadow').checked,
+        outline: document.getElementById('chk-text-outline').checked,
+        behindSubject: document.getElementById('chk-behind-subject').checked,
+        x: 0,
+        y: -0.25,
+        rotation: 0
+      });
+      selectLayer(id);
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function insertNepaliPhrase(phrase) {
+      document.getElementById('text-input-box').value = phrase;
+      document.getElementById('font-family-select').value = 'Noto Sans Devanagari';
+      const sel = state.layers.find(l => l.id === state.selectedLayerId && l.type === 'text');
+      if (sel) {
+        sel.text = phrase;
+        sel.font = 'Noto Sans Devanagari';
+        renderCanvas();
+      } else {
+        addTextLayer();
+      }
+    }
+
+    function updateSelectedText(prop, val) {
+      let l = state.layers.find(item => item.id === state.selectedLayerId && item.type === 'text');
+      if (!l) l = [...state.layers].reverse().find(item => item.type === 'text');
+      if (!l) return;
+      l[prop] = val;
+      if (prop === 'text') l.label = val.slice(0, 14) || 'Text';
+      renderCanvas();
+    }
+
+    function updateSelectedRotation(deg) {
+      document.getElementById('val-rotate').textContent = `${deg}°`;
+      if (state.selectedLayerId === 'subject') {
+        state.subjectRotation = deg;
+      } else {
+        const l = state.layers.find(item => item.id === state.selectedLayerId);
+        if (l) l.rotation = deg;
+      }
+      renderCanvas();
+    }
+
+    function updateSelectedSize(sz) {
+      if (state.selectedLayerId === 'subject') {
+        state.subjectScale = sz / 100;
+      } else {
+        const l = state.layers.find(item => item.id === state.selectedLayerId);
+        if (l) l.size = sz;
+      }
+      renderCanvas();
+    }
+
+    function addShapeLayer(shape) {
+      const id = 'shp-' + Date.now();
+      state.layers.push({
+        id,
+        type: 'shape',
+        label: shape.toUpperCase(),
+        shape,
+        color: document.getElementById('shape-color-picker').value,
+        size: 95,
+        opacity: 1,
+        behindSubject: false,
+        x: 0.16,
+        y: -0.16,
+        rotation: 0
+      });
+      selectLayer(id);
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function updateSelectedShape(prop, val) {
+      let l = state.layers.find(item => item.id === state.selectedLayerId && item.type === 'shape');
+      if (!l) l = [...state.layers].reverse().find(item => item.type === 'shape');
+      if (!l) return;
+      l[prop] = val;
+      renderCanvas();
+    }
+
+    function addEmojiLayer(em) {
+      const id = 'em-' + Date.now();
+      state.layers.push({
+        id,
+        type: 'emoji',
+        label: em,
+        emoji: em,
+        size: 62,
+        opacity: 1,
+        behindSubject: false,
+        x: (Math.random() - 0.5) * 0.3,
+        y: (Math.random() - 0.5) * 0.3,
+        rotation: 0
+      });
+      selectLayer(id);
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function selectLayer(id) {
+      state.selectedLayerId = id;
+      const badge = document.getElementById('active-layer-badge');
+      if (id === 'subject') {
+        badge.textContent = 'Layer: Subject';
+      } else {
+        const l = state.layers.find(item => item.id === id);
+        badge.textContent = `Layer: ${l ? l.label : 'Item'}`;
+      }
+    }
+
+    function centerSelectedLayer() {
+      if (state.selectedLayerId === 'subject') {
+        state.subjectX = 0; state.subjectY = 0;
+      } else {
+        const l = state.layers.find(item => item.id === state.selectedLayerId);
+        if (l) { l.x = 0; l.y = 0; }
+      }
+      renderCanvas();
+      saveSnapshot();
+      showToast('Centered selected');
+    }
+
+    function arrangeLayer(dir) {
+      if (state.selectedLayerId === 'subject') return;
+      const idx = state.layers.findIndex(l => l.id === state.selectedLayerId);
+      if (idx === -1) return;
+      const [item] = state.layers.splice(idx, 1);
+      if (dir === 'front') { item.behindSubject = false; state.layers.push(item); }
+      else { item.behindSubject = true; state.layers.unshift(item); }
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function duplicateSelectedLayer() {
+      if (state.selectedLayerId === 'subject') return;
+      const l = state.layers.find(item => item.id === state.selectedLayerId);
+      if (!l) return;
+      const copy = { ...l, id: 'dup-' + Date.now(), x: l.x + 0.08, y: l.y + 0.08 };
+      state.layers.push(copy);
+      selectLayer(copy.id);
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function deleteSelectedLayer() {
+      if (state.selectedLayerId === 'subject') return;
+      state.layers = state.layers.filter(l => l.id !== state.selectedLayerId);
+      selectLayer('subject');
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function applyPassportSize(preset) {
+      if (preset === '35x45') { state.aspectRatio = 35 / 45; document.getElementById('canvas-dim-badge').textContent = '35×45 mm'; }
+      else if (preset === '2x2') { state.aspectRatio = 1; document.getElementById('canvas-dim-badge').textContent = '2×2 in'; }
+      else if (preset === '33x48') { state.aspectRatio = 33 / 48; document.getElementById('canvas-dim-badge').textContent = '33×48 mm'; }
+      if (state.backdrop === 'transparent') state.backdrop = '#FFFFFF';
+      resizeStudioCanvas();
+      renderCanvas();
+      saveSnapshot();
+      showToast(`Passport ${preset} applied`);
+    }
+
+    function setPassportSheetLayout(layout) {
+      state.passportLayout = layout;
+      if (layout === '4x6') { state.aspectRatio = 6 / 4; document.getElementById('canvas-dim-badge').textContent = 'Sheet 4×6 in'; }
+      else if (layout === 'a4') { state.aspectRatio = 297 / 210; document.getElementById('canvas-dim-badge').textContent = 'Sheet A4'; }
+      else { state.aspectRatio = 35 / 45; document.getElementById('canvas-dim-badge').textContent = 'Single ID'; }
+      resizeStudioCanvas();
+      renderCanvas();
+      saveSnapshot();
+    }
+
+    function previewExportAspect(val) {
+      if (val === 'orig') { state.aspectRatio = 1; document.getElementById('canvas-dim-badge').textContent = 'Original'; }
+      else {
+        const [w, h] = val.split('x').map(Number);
+        state.aspectRatio = w / h;
+        document.getElementById('canvas-dim-badge').textContent = `${w}×${h}`;
+      }
+      resizeStudioCanvas();
+      renderCanvas();
+    }
+
+    function saveBrandKit() {
+      localStorage.setItem('kutout_brand_v38', JSON.stringify({
+        backdrop: state.backdrop,
+        font: document.getElementById('font-family-select').value,
+        color: document.getElementById('text-color-picker').value,
+        outline: state.subjectOutline
+      }));
+      showToast('Brand kit saved!');
+    }
+
+    function useBrandKit() {
+      const raw = localStorage.getItem('kutout_brand_v38');
+      if (!raw) return showToast('Save a brand kit first');
+      const b = JSON.parse(raw);
+      state.backdrop = b.backdrop;
+      state.subjectOutline = b.outline;
+      document.getElementById('font-family-select').value = b.font;
+      document.getElementById('text-color-picker').value = b.color;
+      renderCanvas();
+      showToast('Brand kit applied!');
+    }
+
+    function saveSnapshot() {
+      undoStack.push({
+        mask: maskCtx.getImageData(0, 0, ORIG_SIZE, ORIG_SIZE),
+        backdrop: state.backdrop,
+        subjectX: state.subjectX,
+        subjectY: state.subjectY,
+        subjectScale: state.subjectScale,
+        layers: JSON.parse(JSON.stringify(state.layers.map(l => ({ ...l, img: undefined }))))
+      });
+      if (undoStack.length > 15) undoStack.shift();
+      redoStack = [];
+    }
+
+    function undo() {
+      if (undoStack.length <= 1) return;
+      redoStack.push(undoStack.pop());
+      const prev = undoStack[undoStack.length - 1];
+      maskCtx.putImageData(prev.mask, 0, 0);
+      state.backdrop = prev.backdrop;
+      state.subjectX = prev.subjectX;
+      state.subjectY = prev.subjectY;
+      state.subjectScale = prev.subjectScale;
+      state.layers = JSON.parse(JSON.stringify(prev.layers));
+      renderCanvas();
+    }
+
+    function redo() {
+      if (!redoStack.length) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      maskCtx.putImageData(next.mask, 0, 0);
+      state.backdrop = next.backdrop;
+      state.subjectX = next.subjectX;
+      state.subjectY = next.subjectY;
+      state.subjectScale = next.subjectScale;
+      state.layers = JSON.parse(JSON.stringify(next.layers));
+      renderCanvas();
+    }
+
+    function renderCleanExportCanvas() {
+      const sizeOpt = document.getElementById('export-size-select').value;
+      let outW = 1080, outH = 1080;
+      if (sizeOpt !== 'orig') {
+        [outW, outH] = sizeOpt.split('x').map(Number);
+      } else {
+        outW = Math.round(canvas.clientWidth * 2);
+        outH = Math.round(canvas.clientHeight * 2);
+      }
+
+      const exp = document.createElement('canvas');
+      exp.width = outW;
+      exp.height = outH;
+      const ectx = exp.getContext('2d');
+
+      drawBackdrop(ectx, outW, outH);
+      state.layers.filter(l => l.behindSubject).forEach(l => drawLayer(ectx, l, outW, outH));
+      if (state.passportLayout !== 'single') drawPassportSheet(ectx, outW, outH, state.passportLayout);
+      else drawMainSubject(ectx, outW, outH);
+      state.layers.filter(l => !l.behindSubject).forEach(l => drawLayer(ectx, l, outW, outH));
+
+      return exp;
+    }
+
+    function executeDownload() {
+      const fmt = document.getElementById('export-format-select').value;
+      const limitKB = Number(document.getElementById('export-limit-select').value);
+      const expCanvas = renderCleanExportCanvas();
+      const stamp = Date.now();
+
+      if (fmt === 'png' || fmt === 'jpg' || fmt === 'webp') {
+        const mime = fmt === 'png' ? 'image/png' : fmt === 'jpg' ? 'image/jpeg' : 'image/webp';
+        let quality = 0.92;
+        let dataUrl = expCanvas.toDataURL(mime, quality);
+        if (limitKB > 0 && fmt !== 'png') {
+          while (quality > 0.25 && Math.round((dataUrl.length * 3) / 4 / 1024) > limitKB) {
+            quality -= 0.08;
+            dataUrl = expCanvas.toDataURL(mime, quality);
+          }
+        }
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `kutout-${stamp}.${fmt}`;
+        a.click();
+        showToast(`${fmt.toUpperCase()} downloaded`);
+        return;
+      }
+
+      if (fmt === 'svg') {
+        const pngUrl = expCanvas.toDataURL('image/png');
+        const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${expCanvas.width}" height="${expCanvas.height}" viewBox="0 0 ${expCanvas.width} ${expCanvas.height}">\n  <image href="${pngUrl}" width="${expCanvas.width}" height="${expCanvas.height}" />\n</svg>`;
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `kutout-${stamp}.svg`);
+        showToast('SVG downloaded');
+        return;
+      }
+
+      if (fmt === 'txt') {
+        const textLines = [
+          'Kutout Studio Export Summary',
+          `Language: ${state.lang === 'np' ? 'नेपाली (Nepali)' : 'English'}`,
+          `Dimensions: ${expCanvas.width}x${expCanvas.height}`,
+          `Backdrop: ${state.backdrop}`,
+          ...state.layers.filter(l => l.type === 'text').map(l => `Text (${l.font}): ${l.text}`)
+        ].join('\n');
+        const blob = new Blob([textLines], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `kutout-${stamp}.txt`);
+        showToast('Text (.txt) downloaded');
+        return;
+      }
+
+      if (fmt === 'docx') {
+        const pngUrl = expCanvas.toDataURL('image/png');
+        const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Kutout Export</title></head><body><p>Kutout Studio Export (${expCanvas.width}×${expCanvas.height})</p><img src="${pngUrl}" style="max-width:100%;height:auto;" /></body></html>`;
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `kutout-${stamp}.doc`);
+        showToast('Word document downloaded');
+        return;
+      }
+
+      if (fmt === 'pdf') {
+        const pngUrl = expCanvas.toDataURL('image/jpeg', 0.92);
+        const w = expCanvas.width;
+        const h = expCanvas.height;
+        const pdfBlob = buildSimpleImagePdf(pngUrl, w, h);
+        triggerDownload(URL.createObjectURL(pdfBlob), `kutout-${stamp}.pdf`);
+        showToast('PDF downloaded');
+      }
+    }
+
+    function buildSimpleImagePdf(jpegDataUrl, pxW, pxH) {
+      const base64 = jpegDataUrl.split(',')[1] || '';
+      const binStr = atob(base64);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const ptW = Math.max(72, Math.round((pxW * 72) / 96));
+      const ptH = Math.max(72, Math.round((pxH * 72) / 96));
+      const encoder = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      const pushStr = (str) => {
+        const arr = encoder.encode(str);
+        chunks.push(arr);
+        byteLen += arr.length;
+      };
+      const pushBytes = (arr) => {
+        chunks.push(arr);
+        byteLen += arr.length;
+      };
+
+      pushStr('%PDF-1.4\n');
+      offsets.push(byteLen);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      offsets.push(byteLen);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+      offsets.push(byteLen);
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+      offsets.push(byteLen);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+      pushBytes(imgBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const streamCmd = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q\n`;
+      offsets.push(byteLen);
+      pushStr(`5 0 obj\n<< /Length ${encoder.encode(streamCmd).length} >>\nstream\n${streamCmd}endstream\nendobj\n`);
+
+      const xrefPos = byteLen;
+      pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+      for (let i = 1; i <= 5; i++) {
+        pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function executeShare() {
+      const expCanvas = renderCleanExportCanvas();
+      try {
+        if (navigator.share && navigator.canShare) {
+          const blob = await new Promise(resolve => expCanvas.toBlob(resolve, 'image/png'));
+          const file = new File([blob], 'kutout-creation.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Kutout Studio', files: [file] });
+            showToast('Shared');
+            return;
+          }
+        }
+      } catch (_) {}
+      executeDownload();
+    }
+
+    function saveProjectLocal() {
+      try {
+        localStorage.setItem('kutout_project_v38', JSON.stringify({
+          lang: state.lang,
+          backdrop: state.backdrop,
+          aspectRatio: state.aspectRatio,
+          subjectX: state.subjectX,
+          subjectY: state.subjectY,
+          subjectScale: state.subjectScale,
+          subjectRotation: state.subjectRotation,
+          layers: state.layers.map(l => ({ ...l, img: undefined }))
+        }));
+        showToast(state.lang === 'np' ? 'प्रोजेक्ट सेभ गरियो' : 'Project saved locally');
+      } catch (_) {
+        showToast('Could not save project');
+      }
+    }
+
+    function updateDimBadge() {
+      const badge = document.getElementById('canvas-dim-badge');
+      if (!badge) return;
+      badge.textContent = state.aspectRatio > 1 ? '1280×720' : '1080×1350';
+    }
+
+    function openApkModal() { openPlatformModal('android'); }
+    function closeApkModal() { document.getElementById('apk-modal').classList.add('hidden'); }
+
+    let selectedPlatform = 'android';
+    function openPlatformModal(platform) {
+      selectedPlatform = platform;
+      const iconEl = document.getElementById('platform-modal-icon');
+      const titleEl = document.getElementById('platform-modal-title');
+      const descEl = document.getElementById('platform-modal-desc');
+      const metaEl = document.getElementById('platform-modal-meta');
+      const actionEl = document.getElementById('platform-modal-action');
+
+      if (platform === 'web') {
+        iconEl.textContent = '🌐';
+        titleEl.textContent = state.lang === 'np' ? 'Kutout वेब एप बन्डल' : 'Kutout Web App Bundle';
+        descEl.textContent = state.lang === 'np'
+          ? 'तपाईंको ब्राउजरमा अफलाइन चलाउन वा आफ्नै होस्टिङमा राख्न मिल्ने HTML वेब एप फाइल डाउनलोड गर्नुहोस्।'
+          : 'Downloads a standalone HTML Web app bundle directly from this page so you can open or host Kutout locally.';
+        metaEl.innerHTML = `
+          <div>Format: Standalone Web App (.html)</div>
+          <div>Version: 38 (Released 12/8/2026)</div>
+          <div>Privacy: 100% Local Execution</div>
+        `;
+        actionEl.textContent = state.lang === 'np' ? 'वेब एप डाउनलोड गर्नुहोस्' : 'Download Web app';
+      } else if (platform === 'windows') {
+        iconEl.textContent = '🪟';
+        titleEl.textContent = state.lang === 'np' ? 'Kutout विन्डोज एप (.hta)' : 'Kutout Windows App (.hta)';
+        descEl.textContent = state.lang === 'np'
+          ? 'विन्डोज डेस्कटपमा खोल्न मिल्ने Kutout HTML Application (.hta) लन्चर डाउनलोड गर्नुहोस्।'
+          : 'Generates and downloads a Windows HTML Application (.hta) desktop launcher wrapping Kutout locally.';
+        metaEl.innerHTML = `
+          <div>Package: Kutout-Studio-v38.hta</div>
+          <div>Platform: Windows Desktop (MSHTA / Edge)</div>
+          <div>Privacy: Local Device Only</div>
+        `;
+        actionEl.textContent = state.lang === 'np' ? 'विन्डोज एप डाउनलोड गर्नुहोस्' : 'Download Windows app';
+      } else {
+        iconEl.textContent = '✂️';
+        titleEl.textContent = state.lang === 'np' ? 'Kutout एन्ड्रोइड (v38)' : 'Kutout Android (v38)';
+        descEl.textContent = state.lang === 'np'
+          ? 'नेपाली र अंग्रेजी टेम्प्लेट, पासपोर्ट प्रिन्ट सिट र लोकल कटआउट सुविधा भएको एन्ड्रोइड प्याकेज जानकारी।'
+          : 'Offline-capable Android package (Capacitor build v38) with full Nepali & English templates, Passport Print Sheet export, and local cutout tools.';
+        metaEl.innerHTML = `
+          <div>Package: com.kartproduction.kutout</div>
+          <div>Version: 38 (Released 12/8/2026)</div>
+          <div>Privacy: 0 Network Uploads</div>
+        `;
+        actionEl.textContent = state.lang === 'np' ? 'एन्ड्रोइड एप जानकारी डाउनलोड' : 'Download APK info (v38)';
+      }
+
+      document.getElementById('apk-modal').classList.remove('hidden');
+    }
+
+    function triggerPlatformDownload() {
+      const stamp = Date.now();
+      if (selectedPlatform === 'web') {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `kutout-web-app-v38-${stamp}.html`);
+        showToast(state.lang === 'np' ? 'वेब एप फाइल डाउनलोड भयो' : 'Web app HTML bundle downloaded');
+      } else if (selectedPlatform === 'windows') {
+        const htaContent = `<!DOCTYPE html>
+<html>
+<head>
+  <title>Kutout Studio (Windows App v38)</title>
+  <HTA:APPLICATION ID="KutoutWinApp" APPLICATIONNAME="Kutout Studio" BORDER="thin" BORDERSTYLE="normal" CAPTION="yes" MAXIMIZEBUTTON="yes" MINIMIZEBUTTON="yes" SINGLEINSTANCE="yes" />
+  <meta http-equiv="refresh" content="0;url=https://kartproduction.github.io/kutout" />
+</head>
+<body style="font-family:Segoe UI,sans-serif;padding:24px;">
+  <h2>Kutout Studio — Windows App (v38)</h2>
+  <p>Launching Kutout Studio... If it does not open automatically, visit <a href="https://kartproduction.github.io/kutout">https://kartproduction.github.io/kutout</a>.</p>
+</body>
+</html>`;
+        const blob = new Blob([htaContent], { type: 'application/hta;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `Kutout-Studio-v38.hta`);
+        showToast(state.lang === 'np' ? 'विन्डोज एप (.hta) डाउनलोड भयो' : 'Windows app launcher (.hta) downloaded');
+      } else {
+        const infoTxt = [
+          'KUTOUT ANDROID APP (v38) - KART PRODUCTION',
+          'Package ID: com.kartproduction.kutout',
+          'Version: v38 (Released 12/8/2026)',
+          'Web App URL: https://kartproduction.github.io/kutout'
+        ].join('\n');
+        const blob = new Blob([infoTxt], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), `Kutout-Android-v38-info.txt`);
+        showToast(state.lang === 'np' ? 'एन्ड्रोइड v38 जानकारी डाउनलोड भयो' : 'Android v38 release info downloaded');
+      }
+      closeApkModal();
+    }
+
+    let toastTimer = null;
+    function showToast(msg, ms) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.style.whiteSpace = ms ? 'normal' : '';
+      el.style.maxWidth = '92vw';
+      el.style.textAlign = ms ? 'left' : '';
+      el.style.borderRadius = ms ? '16px' : '';
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, ms || 2200);
+    }
+  </script>
 </body>
 </html>
