@@ -707,7 +707,7 @@
     <!-- =================================================================== -->
     <!-- 4. FEATURE CARDS & GET APP ACROSS PLATFORMS                         -->
     <!-- =================================================================== -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <section id="feature-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <div class="studio-card !p-3.5 space-y-1">
         <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
           <span>🔒</span> <span data-i18n="cardPrivateTitle">Private</span>
@@ -726,7 +726,7 @@
         </p>
       </div>
 
-      <div class="studio-card !p-3.5 space-y-1">
+      <div id="card-web" class="studio-card !p-3.5 space-y-1">
         <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
           <span>📱</span> <span data-i18n="cardWebTitle">Web &amp; Android</span>
         </div>
@@ -766,7 +766,9 @@
         <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
         <a href="https://kartproduction.github.io/kutout/privacy.html" class="underline hover:text-ink">Privacy</a>
       </span>
-      <script>if (location.hostname === 'localhost' || location.protocol === 'app:') document.getElementById('web-links').hidden = document.getElementById('get-app').hidden = true; // Android app, Windows app</script>
+      <script>if (location.hostname === 'localhost' || location.protocol === 'app:') {
+        document.getElementById('web-links').hidden = document.getElementById('get-app').hidden = document.getElementById('card-web').hidden = true; // Android app, Windows app
+        document.getElementById('feature-cards').classList.replace('sm:grid-cols-3', 'sm:grid-cols-2');}</script>
     </footer>
   </main>
 
