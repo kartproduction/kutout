@@ -739,7 +739,7 @@
     <section class="studio-card !p-5 text-center space-y-3">
       <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="getAppTitle">Get the app across platforms</h2>
       <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="getAppDesc">
-        Install the Android APK, download a self-contained Web app bundle, or download a Windows desktop launcher/HTA app. On iPhone, open this page in Safari → Share → Add to Home Screen.
+        Install the Android APK, download a self-contained Web app bundle, or download the Windows app. On iPhone, open this page in Safari → Share → Add to Home Screen.
       </p>
       <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
         <button onclick="openPlatformModal('android')" class="px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold shadow-sm active:scale-95 transition flex items-center gap-1.5">
@@ -761,8 +761,12 @@
     <footer class="text-center text-[11px] text-muted pt-1 pb-4 space-x-3">
       <span>© <span class="yr">2026</span> Kart Production. All rights reserved.</span>
       <span>Powered by @imgly/background-removal (AGPL-3.0)</span>
-      <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
-      <a href="./privacy.html" class="underline hover:text-ink">Privacy</a>
+      <!-- Source and Privacy: website only, not in the apps -->
+      <span id="web-links" class="space-x-3">
+        <a href="https://github.com/kartproduction/kutout" class="underline hover:text-ink">Source</a>
+        <a href="https://kartproduction.github.io/kutout/privacy.html" class="underline hover:text-ink">Privacy</a>
+      </span>
+      <script>if (location.hostname === 'localhost' || location.protocol === 'app:') document.getElementById('web-links').hidden = true; // Android app, Windows app</script>
     </footer>
   </main>
 
@@ -882,7 +886,7 @@
         cardWebTitle: 'Web & Android',
         cardWebDesc: 'Use it in any browser or install the app.',
         getAppTitle: 'Get the app across platforms',
-        getAppDesc: 'Install the Android APK, download a self-contained Web app bundle, or download a Windows desktop launcher/HTA app. On iPhone, open this page in Safari → Share → Add to Home Screen.',
+        getAppDesc: 'Install the Android APK, download a self-contained Web app bundle, or download the Windows app. On iPhone, open this page in Safari → Share → Add to Home Screen.',
         apkVersionMeta: 'Always downloads the latest version'
       },
       np: {
@@ -2502,13 +2506,13 @@
         actionEl.textContent = state.lang === 'np' ? 'वेब एप डाउनलोड गर्नुहोस्' : 'Download Web app';
       } else if (platform === 'windows') {
         iconEl.textContent = '🪟';
-        titleEl.textContent = state.lang === 'np' ? 'Kutout विन्डोज एप (.hta)' : 'Kutout Windows App (.hta)';
+        titleEl.textContent = state.lang === 'np' ? 'Kutout विन्डोज एप' : 'Kutout Windows App';
         descEl.textContent = state.lang === 'np'
-          ? 'विन्डोज डेस्कटपमा खोल्न मिल्ने Kutout HTML Application (.hta) लन्चर डाउनलोड गर्नुहोस्।'
-          : 'Generates and downloads a Windows HTML Application (.hta) desktop launcher wrapping Kutout locally.';
+          ? 'विन्डोज डेस्कटपमा खोल्न मिल्ने Kutout एप (.exe) डाउनलोड गर्नुहोस्।'
+          : 'Kutout in its own window, no installation needed. Photos are processed on your computer.';
         metaEl.innerHTML = `
-          <div>Package: Kutout-Studio-v38.hta</div>
-          <div>Platform: Windows Desktop (MSHTA / Edge)</div>
+          <div>Package: Kutout-Windows.exe</div>
+          <div>Platform: Windows 10 or 11 (64-bit)</div>
           <div>Privacy: Local Device Only</div>
         `;
         actionEl.textContent = state.lang === 'np' ? 'विन्डोज एप डाउनलोड गर्नुहोस्' : 'Download Windows app';
@@ -2537,21 +2541,8 @@
         triggerDownload(URL.createObjectURL(blob), `kutout-web-app-v38-${stamp}.html`);
         showToast(state.lang === 'np' ? 'वेब एप फाइल डाउनलोड भयो' : 'Web app HTML bundle downloaded');
       } else if (selectedPlatform === 'windows') {
-        const htaContent = `<!DOCTYPE html>
-<html>
-<head>
-  <title>Kutout Studio (Windows App v38)</title>
-  <HTA:APPLICATION ID="KutoutWinApp" APPLICATIONNAME="Kutout Studio" BORDER="thin" BORDERSTYLE="normal" CAPTION="yes" MAXIMIZEBUTTON="yes" MINIMIZEBUTTON="yes" SINGLEINSTANCE="yes" />
-  <meta http-equiv="refresh" content="0;url=https://kartproduction.github.io/kutout" />
-</head>
-<body style="font-family:Segoe UI,sans-serif;padding:24px;">
-  <h2>Kutout Studio — Windows App (v38)</h2>
-  <p>Launching Kutout Studio... If it does not open automatically, visit <a href="https://kartproduction.github.io/kutout">https://kartproduction.github.io/kutout</a>.</p>
-</body>
-</html>`;
-        const blob = new Blob([htaContent], { type: 'application/hta;charset=utf-8' });
-        triggerDownload(URL.createObjectURL(blob), `Kutout-Studio-v38.hta`);
-        showToast(state.lang === 'np' ? 'विन्डोज एप (.hta) डाउनलोड भयो' : 'Windows app launcher (.hta) downloaded');
+        window.location.href = 'https://github.com/kartproduction/kutout/releases/latest/download/Kutout-Windows.exe';
+        showToast(state.lang === 'np' ? 'विन्डोज एप डाउनलोड हुँदैछ' : 'Downloading Windows app (.exe)');
       } else {
         window.location.href = 'https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk';
         showToast(state.lang === 'np' ? 'एन्ड्रोइड एप डाउनलोड हुँदैछ' : 'Downloading Android app (APK)');

@@ -1,0 +1,20 @@
+{
+  "name": "kutout-desktop",
+  "version": "1.0.0",
+  "description": "Kutout for Windows",
+  "author": "Kart Production",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.kartproduction.kutout",
+    "productName": "Kutout",
+    "files": ["main.js", "www/**/*"],
+    "directories": { "output": "dist", "buildResources": "." },
+    "win": { "target": ["portable"], "icon": "icon.png" },
+    "portable": { "artifactName": "Kutout-Windows.exe" }
+  }
+}

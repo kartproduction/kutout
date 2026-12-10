@@ -5,7 +5,7 @@ Free, no-sign-up bilingual (**English / नेपाली**) cutout, poster, an
 - 🌐 **Use online:** https://kartproduction.github.io/kutout/
 - 📱 **Android app:** [Download the latest APK](https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk)
 - 🍎 **iPhone:** open the website in Safari → Share → Add to Home Screen
-- 💻 **Windows:** open the website, tap the download button and choose **Windows** to get `Kutout-Studio-v38.hta`, a launcher that opens Kutout in a window
+- 💻 **Windows app:** [Download the latest EXE](https://github.com/kartproduction/kutout/releases/latest/download/Kutout-Windows.exe)
 - 🗂️ **Web app file:** the same menu has a **Web** option that saves the app as a single HTML file
 
 ## Features
@@ -19,9 +19,9 @@ Free, no-sign-up bilingual (**English / नेपाली**) cutout, poster, an
 
 ## Install on Windows
 
-1. On the website, use the download button and choose **Windows**.
-2. Double-click the downloaded `.hta` file. Windows may warn about an unknown publisher: choose **More info → Run anyway**.
-3. It opens Kutout online, so you need an internet connection.
+1. Download `Kutout-Windows.exe` from the link above.
+2. Double-click it. Windows may warn about an unknown publisher: choose **More info → Run anyway**.
+3. No installation is needed. The first start can take a little while.
 
 ## Install the APK
 
