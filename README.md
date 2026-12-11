@@ -1,40 +1,50 @@
-# ✂️ Kutout (v38) – Free Background Remover & Poster Studio
+# ✂️ Kutout – AI Background Remover & Poster Studio
 
-Free, no-sign-up bilingual (**English / नेपाली**) cutout, poster, and passport photo studio by **Kart Production**. Your photos never leave your device.
+**Kutout** removes image backgrounds automatically with AI. It is free, needs no sign-up, and your photos never leave your device. It is also a bilingual (**English / नेपाली**) poster and passport photo studio, made by **Kart Production**.
 
-- 🌐 **Use online:** https://kartproduction.github.io/kutout/
-- 📱 **Android app:** [Download the latest APK](https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk)
-- 🍎 **iPhone:** open the website in Safari → Share → Add to Home Screen
-- 💻 **Windows app:** [Download the latest EXE](https://github.com/kartproduction/kutout/releases/latest/download/Kutout-Windows.exe)
-- 🗂️ **Web app file:** the same menu has a **Web** option that saves the app as a single HTML file
+## Get Kutout
+
+| Platform | How to get it |
+| --- | --- |
+| 🌐 **Website** | [AI Background Remover (online)](https://kartproduction.github.io/kutout/) |
+| 📱 **Android** | [Download the latest APK](https://github.com/kartproduction/kutout/releases/latest/download/Kutout.apk) |
+| 🍎 **iPhone** | Open the website in Safari → Share → Add to Home Screen |
+| 💻 **Windows** | [Download the latest EXE](https://github.com/kartproduction/kutout/releases/latest/download/Kutout-Windows.exe) |
+| 🗂️ **Web app file** | Use the **Web** option in the site's "Get the app" section to save Kutout as a single HTML file |
 
 ## Features
 
-- **AI background removal** that runs fully on your device (falls back to a simple color-based removal if the AI model can't load).
-- **Bilingual UI & Nepali typography**: instant **नेपाली / English** toggle, Devanagari templates (*दशैं, तिहार, जन्मदिन, नयाँ वर्ष*), quick phrase chips, and Nepali fonts (*Noto Sans Devanagari, Mukta, Hind, Tiro Devanagari Nepali*).
-- **Touch-up & layer studio**: Erase/Restore mask brush with Undo/Redo, Before ↔ After comparison slider, background swatches/patterns/photo blur, shapes, stickers, emojis, and text behind the subject.
-- **Passport photo & print sheets**: `35×45 mm`, `2×2 in`, `33×48 mm`, plus `Single photo`, `Print sheet 4×6 in` and `Print sheet A4` layouts.
-- **Multi-format export**: `PNG`, `JPG`, `WebP`, `PDF`, `Word (.docx)`, `SVG` and `Text (.txt)`.
-- Works in any modern browser, as an installable web app, and as an Android app.
+- **AI background removal**: pick a photo and the background is removed automatically. It runs fully on your device, and falls back to simple color-based removal if the AI model can't load.
+- **Touch-up studio**: Erase and Restore brush with Undo/Redo, Before ↔ After slider, smooth edges, shadow and sticker outline.
+- **New backgrounds**: transparent, solid colors, gradients, patterns, your own photo, or a blurred copy of the original.
+- **Poster tools**: templates, text (including text behind the subject), shapes, stickers, emojis, filters and a brand kit.
+- **Nepali support**: instant नेपाली / English switch, Devanagari templates (*दशैं, तिहार, जन्मदिन, नयाँ वर्ष*), quick phrase chips and Nepali fonts (*Noto Sans Devanagari, Mukta, Hind, Tiro Devanagari Nepali*).
+- **Passport photos**: `35×45 mm`, `2×2 in`, `33×48 mm`, with single photo, `4×6 in` and `A4` print sheets.
+- **Export**: `PNG`, `JPG`, `WebP`, `PDF`, `Word (.docx)`, `SVG` and `Text (.txt)`, with size presets and file-size limits.
+- Works in any modern browser, as an installable web app, on Android and on Windows.
 
-## Install on Windows
+## Install
 
-1. Download `Kutout-Windows.exe` from the link above.
-2. Double-click it. Windows may warn about an unknown publisher: choose **More info → Run anyway**.
-3. No installation is needed. The first start can take a little while.
-
-## Install the APK
-
+**Android**
 1. Download `Kutout.apk` from the link above.
 2. Open it and allow "Install from unknown sources" if Android asks.
 
+**Windows**
+1. Download `Kutout-Windows.exe` from the link above.
+2. Double-click it. If Windows warns about an unknown publisher, choose **More info → Run anyway**.
+3. No installation is needed. The first start can take a little while.
+
 ## For developers
 
-1. Push to `main`. The **Deploy site** workflow publishes the website to GitHub Pages, and the **Build APK** workflow publishes `Kutout.apk` to Releases.
+1. Push to `main`. The **Deploy site** workflow publishes the website to GitHub Pages, and the **Build APK** workflow publishes the Android and Windows apps to Releases.
 2. Settings → Pages → Source must be **GitHub Actions**.
 3. Optional signing secrets for the APK: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`.
 
 Built with [Capacitor](https://capacitorjs.com) and [@imgly/background-removal](https://github.com/imgly/background-removal-js).
+
+## Official source
+
+The only official Kutout is this repository (**github.com/kartproduction/kutout**) and the website at https://kartproduction.github.io/kutout/. Any copy found elsewhere is not authorized and is not connected to Kart Production.
 
 ## License
 

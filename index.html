@@ -217,15 +217,15 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">✂️</span>
           <h1 class="font-display font-extrabold text-[19px] sm:text-[21px] text-ink tracking-tight">Kutout</h1>
-          <span class="px-2 py-0.5 rounded-md bg-indigoSoft text-indigoAccent font-mono text-[10px] font-bold">v38</span>
+          <span class="px-2 py-0.5 rounded-md bg-indigoSoft text-indigoAccent font-mono text-[10px] font-bold">Latest version</span>
         </div>
         <p class="text-[12px] text-muted leading-snug" data-i18n="heroSubtitle">
           Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="document.getElementById('upload-subject-input').click()" class="px-3.5 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12px] font-bold shadow-xs active:scale-95 transition" data-i18n="useOnlineBtn">
-          Use online
+        <button onclick="document.getElementById('upload-subject-input').click()" class="px-3.5 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12px] font-bold shadow-xs active:scale-95 transition whitespace-nowrap" data-i18n="useOnlineBtn">
+          ✨ AI Background Remover
         </button>
       </div>
     </div>
@@ -841,7 +841,7 @@
       en: {
         onDeviceBadge: 'On-Device',
         navTagline: 'Free • No sign-up • 100% private',
-        useOnlineBtn: 'Use online',
+        useOnlineBtn: '✨ AI Background Remover',
         downloadApkBtn: 'Download Android app',
         downloadWebBtn: 'Download Web app',
         downloadWindowsBtn: 'Download Windows app',
@@ -934,7 +934,7 @@
       np: {
         onDeviceBadge: 'अफलाइन',
         navTagline: 'निःशुल्क • साइन-अप बिना • १००% निजी',
-        useOnlineBtn: 'अनलाइन प्रयोग',
+        useOnlineBtn: '✨ एआई ब्याकग्राउन्ड रिमुभर',
         downloadApkBtn: 'एन्ड्रोइड एप डाउनलोड',
         downloadWebBtn: 'वेब एप डाउनलोड',
         downloadWindowsBtn: 'विन्डोज एप डाउनलोड',
@@ -2589,7 +2589,7 @@
         clone.querySelectorAll('#app-demo iframe').forEach(f => { f.removeAttribute('src'); f.removeAttribute('style'); });
         const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        triggerDownload(URL.createObjectURL(blob), `kutout-web-app-v38-${stamp}.html`);
+        triggerDownload(URL.createObjectURL(blob), `kutout-web-app-${stamp}.html`);
         showToast(state.lang === 'np' ? 'वेब एप फाइल डाउनलोड भयो' : 'Web app HTML bundle downloaded');
       } else if (selectedPlatform === 'windows') {
         window.location.href = 'https://github.com/kartproduction/kutout/releases/latest/download/Kutout-Windows.exe';
