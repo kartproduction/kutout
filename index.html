@@ -120,6 +120,14 @@
       background-position: 0 0, 0 4px, 4px -4px, -4px 0;
     }
 
+    body[data-view="home"] .studio-only { display: none !important; }
+    body[data-view="studio"] .home-only { display: none !important; }
+    body[data-tool="batch"] .canvas-stage { display: none !important; }
+    .chip { padding: 5px 10px; border-radius: 12px; border: 1px solid #e7e5e4; background: #fff; font-size: 11.5px; font-weight: 600; color: #1c1917; }
+    .chip:hover { border-color: #4f46e5; }
+    .tool-card { text-align: left; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 12px; transition: transform .15s, border-color .15s; }
+    .tool-card:active { transform: scale(.97); }
+    .tool-card:hover { border-color: #4f46e5; }
     .studio-card {
       background: #FFFFFF;
       border: 1px solid #E4E4E7;
@@ -149,11 +157,13 @@
     html.preview #get-app, html.preview #web-links { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen w-full pb-14">
+<body data-view="home" class="min-h-screen w-full pb-14">
 
   <!-- Hidden File Inputs -->
   <input type="file" id="upload-subject-input" accept="image/*" class="hidden" onchange="handleSubjectUpload(event)" />
   <input type="file" id="upload-bg-input" accept="image/*" class="hidden" onchange="handleBgPhotoUpload(event)" />
+  <input type="file" id="upload-batch-input" accept="image/*" multiple class="hidden" onchange="runBatch(this.files); this.value=''" />
+  <input type="file" id="upload-logo-input" accept="image/*" class="hidden" onchange="handleLogoSetup(event)" />
   <input type="file" id="upload-sticker-input" accept="image/*" class="hidden" onchange="handleStickerUpload(event)" />
 
   <!-- ===================================================================== -->
@@ -199,6 +209,7 @@
     <!-- Horizontal Scrollable Tool Category Navigation Strip -->
     <nav aria-label="Studio Sections" class="max-w-3xl mx-auto px-3.5 pb-2 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
       <button onclick="filterToolGroup('all')" data-group="all" class="group-pill active shrink-0 px-3 py-1 rounded-full text-[11.5px] font-bold bg-ink text-white transition" data-i18n="tabAll">All Tools</button>
+      <button onclick="filterToolGroup('batch')" data-group="batch" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabBatch">Batch</button>
       <button onclick="filterToolGroup('touchup')" data-group="touchup" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabTouchup">Templates &amp; Touch-up</button>
       <button onclick="filterToolGroup('backdrop')" data-group="backdrop" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabBackdrop">Background</button>
       <button onclick="filterToolGroup('text')" data-group="text" class="group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition" data-i18n="tabText">Text &amp; Nepali Fonts</button>
@@ -211,7 +222,7 @@
   <!-- ===================================================================== -->
   <!-- 2. COMPACT HERO STRIP                                                 -->
   <!-- ===================================================================== -->
-  <section id="top" class="max-w-3xl mx-auto px-3.5 pt-3 pb-1">
+  <section id="top" class="home-only max-w-3xl mx-auto px-3.5 pt-3 pb-1">
     <div class="bg-white border border-hairline rounded-2xl p-3.5 sm:p-4 shadow-pill flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="space-y-1">
         <div class="flex items-center gap-2">
@@ -227,7 +238,54 @@
         <button onclick="document.getElementById('upload-subject-input').click()" class="px-3.5 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12px] font-bold shadow-xs active:scale-95 transition whitespace-nowrap" data-i18n="useOnlineBtn">
           ✨ AI Background Remover
         </button>
+        <button onclick="filterToolGroup('touchup')" class="px-3.5 py-2 rounded-xl bg-white border border-hairline text-ink text-[12px] font-bold shadow-xs active:scale-95 transition whitespace-nowrap" data-i18n="trySample">Try a sample</button>
       </div>
+    </div>
+  </section>
+
+  <section id="recent-projects" class="home-only max-w-3xl mx-auto px-3.5 pt-2.5" style="display:none">
+    <h2 class="text-[13px] font-bold text-ink pb-2" data-i18n="recentTitle">Continue where you left off</h2>
+    <div id="recent-list" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+  </section>
+
+  <section id="tool-grid" class="home-only max-w-3xl mx-auto px-3.5 pt-2.5">
+    <h2 class="text-[13px] font-bold text-ink pb-2" data-i18n="toolGridTitle">Studio Shortcuts</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+      <button onclick="filterToolGroup('batch')" class="tool-card">
+        <div class="text-xl">📦</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabBatch">Batch</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescBatch">Many photos at once, download as ZIP</p>
+      </button>
+      <button onclick="filterToolGroup('touchup')" class="tool-card">
+        <div class="text-xl">🖌️</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabTouchup">Templates &amp; Touch-up</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescTouchup">Templates, eraser &amp; restore brush</p>
+      </button>
+      <button onclick="filterToolGroup('backdrop')" class="tool-card">
+        <div class="text-xl">🎨</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabBackdrop">Background</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescBackdrop">Colors, patterns, photo or blur</p>
+      </button>
+      <button onclick="filterToolGroup('text')" class="tool-card">
+        <div class="text-xl">🔤</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabText">Text &amp; Nepali Fonts</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescText">Text in English &amp; Nepali fonts</p>
+      </button>
+      <button onclick="filterToolGroup('shapes')" class="tool-card">
+        <div class="text-xl">✨</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabShapes">Shapes, Stickers &amp; Filters</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescShapes">Shapes, stickers, emojis &amp; filters</p>
+      </button>
+      <button onclick="filterToolGroup('passport')" class="tool-card">
+        <div class="text-xl">🪪</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabPassport">Passport ID</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescPassport">Passport sizes &amp; print sheets</p>
+      </button>
+      <button onclick="filterToolGroup('export')" class="tool-card">
+        <div class="text-xl">📤</div>
+        <div class="font-bold text-[13px] text-ink pt-1" data-i18n="tabExport">Brand &amp; Export</div>
+        <p class="text-[11px] text-muted leading-snug pt-0.5" data-i18n="toolDescExport">Brand kit, PNG, JPG, PDF &amp; more</p>
+      </button>
     </div>
   </section>
 
@@ -237,7 +295,7 @@
   <main class="max-w-3xl mx-auto px-3.5 pt-2.5 space-y-3">
 
     <!-- STICKY INTERACTIVE CANVAS STAGE -->
-    <section class="studio-card !p-3 relative">
+    <section class="studio-only canvas-stage studio-card !p-3 relative">
       <!-- Sample Subject Selector & Canvas Dimensions Pill -->
       <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5">
         <div class="flex items-center gap-1 bg-stoneBg border border-hairline rounded-full p-0.5">
@@ -301,7 +359,28 @@
     <!-- =================================================================== -->
     <!-- CARD A: TEMPLATES (PORTRAIT / LANDSCAPE / नेपाली) & TOUCH-UP TOOLS   -->
     <!-- =================================================================== -->
-    <section data-section="touchup" class="tool-section studio-card space-y-3">
+    <!-- BATCH: many photos -> ZIP -->
+    <section data-section="batch" class="studio-only tool-section studio-card space-y-3">
+      <div>
+        <div class="font-bold text-[14px] text-ink">📦 <span data-i18n="tabBatch">Batch</span></div>
+        <p class="text-[11.5px] text-muted pt-0.5" data-i18n="batchDesc">Pick many photos. Each one gets its background removed on your device, then you download everything as one ZIP.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="text-[12px] font-bold text-ink" for="batch-bg">Background:</label>
+        <select id="batch-bg" class="h-9 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink">
+          <option value="transparent">Transparent (PNG)</option>
+          <option value="#FFFFFF">White (JPG)</option>
+          <option value="#E5E7EB">Light grey (JPG)</option>
+          <option value="#2563EB">Blue (JPG)</option>
+        </select>
+        <button onclick="document.getElementById('upload-batch-input').click()" class="px-4 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold active:scale-95 transition">Choose photos</button>
+      </div>
+      <p id="batch-status" class="text-[11.5px] text-muted font-medium"></p>
+      <div id="batch-list" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+      <button id="batch-zip-btn" onclick="downloadBatchZip()" style="display:none" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold active:scale-95 transition">⬇️ Download ZIP</button>
+    </section>
+
+    <section data-section="touchup" class="studio-only tool-section studio-card space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <label for="poster-template-select" class="text-[12px] font-bold text-ink shrink-0" data-i18n="templateLabel">Template:</label>
         <select
@@ -331,8 +410,24 @@
             <option value="np_tihar">तिहार (Tihar)</option>
             <option value="np_birthday">जन्मदिन (Birthday)</option>
             <option value="np_newyear">नयाँ वर्ष (New Year)</option>
+            <option value="np_holi">होली (Holi)</option>
+            <option value="np_teej">तीज (Teej)</option>
+            <option value="np_chhath">छठ (Chhath)</option>
+            <option value="np_bs">विक्रम सम्वत् शुभकामना (BS Greeting)</option>
           </optgroup>
         </select>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="text-[12px] font-bold text-ink">Social sizes:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button class="chip" onclick="applySocialSize('1080x1080','Instagram post')">📸 Instagram 1:1</button>
+          <button class="chip" onclick="applySocialSize('1080x1350','Instagram portrait')">📸 Instagram 4:5</button>
+          <button class="chip" onclick="applySocialSize('1080x1920','TikTok / Reel')">🎵 TikTok 9:16</button>
+          <button class="chip" onclick="applySocialSize('1080x1920','WhatsApp status')">💬 WhatsApp Status</button>
+          <button class="chip" onclick="applySocialSize('1200x630','Facebook post')">📘 Facebook Post</button>
+          <button class="chip" onclick="applySocialSize('1640x624','Facebook cover')">📘 Facebook Cover</button>
+        </div>
       </div>
 
       <div class="space-y-2">
@@ -366,7 +461,7 @@
     <!-- =================================================================== -->
     <!-- CARD B: BACKGROUND SWATCHES, PATTERNS, PHOTO BG & ZOOM              -->
     <!-- =================================================================== -->
-    <section data-section="backdrop" class="tool-section studio-card space-y-2.5">
+    <section data-section="backdrop" class="studio-only tool-section studio-card space-y-2.5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[12px] font-bold text-ink mr-0.5" data-i18n="bgLabel">Background:</span>
         <button onclick="setBackdrop('transparent')" title="Transparent" class="w-7 h-7 rounded-full swatch-checker border-2 border-indigoAccent shrink-0"></button>
@@ -408,7 +503,12 @@
     <!-- =================================================================== -->
     <!-- CARD C: TEXT, NEPALI FONTS & DEPTH LAYERING                        -->
     <!-- =================================================================== -->
-    <section data-section="text" class="tool-section studio-card space-y-2.5">
+    <section data-section="text" class="studio-only tool-section studio-card space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="stamp-date" type="date" class="h-8 px-2 rounded-xl bg-white border border-hairline text-[11.5px] text-ink" />
+        <button class="chip" onclick="addNepaliDateStamp('bs')">📅 Nepali date (BS)</button>
+        <button class="chip" onclick="addNepaliDateStamp('ad')">📅 English date (नेपाली)</button>
+      </div>
       <div class="flex flex-wrap items-start gap-2">
         <div class="flex items-center gap-1.5 shrink-0">
           <span class="text-[12px] font-bold text-ink" data-i18n="textLabel">Text:</span>
@@ -500,7 +600,7 @@
     <!-- =================================================================== -->
     <!-- CARD D: LOGO/STICKER, SHAPES, ARRANGE, FILTERS & EMOJI              -->
     <!-- =================================================================== -->
-    <section data-section="shapes" class="tool-section studio-card space-y-2.5">
+    <section data-section="shapes" class="studio-only tool-section studio-card space-y-2.5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[12px] font-bold text-ink" data-i18n="logoLabel">Logo:</span>
         <button onclick="document.getElementById('upload-sticker-input').click()" class="px-2.5 py-1.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[11.5px] font-bold transition" data-i18n="addLogoBtn">
@@ -593,11 +693,15 @@
     <!-- =================================================================== -->
     <!-- CARD E: PASSPORT PHOTO & PRINT SHEET STUDIO                          -->
     <!-- =================================================================== -->
-    <section data-section="passport" class="tool-section studio-card space-y-2.5">
+    <section data-section="passport" class="studio-only tool-section studio-card space-y-2.5">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[12px] font-bold text-ink" data-i18n="passportLabel">Passport photo:</span>
         <button onclick="applyPassportSize('35x45')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">35×45 mm</button>
         <button onclick="applyPassportSize('2x2')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">2×2 in</button>
+        <button onclick="applyPassportSize('30x40')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">30×40 mm Citizenship</button>
+        <button onclick="applyPassportSize('25x30')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">25×30 mm License</button>
+        <button onclick="applyPassportSize('40x50')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">40×50 mm</button>
+        <button onclick="applyPassportSize('50x70')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">50×70 mm Visa</button>
         <button onclick="applyPassportSize('33x48')" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:border-indigoAccent text-[11.5px] font-semibold text-ink">33×48 mm</button>
 
         <button onclick="setBackdrop('#FFFFFF')" title="White ID" class="w-7 h-7 rounded-full bg-white border border-gray-300 shrink-0"></button>
@@ -605,6 +709,15 @@
         <button onclick="setBackdrop('#DC2626')" title="Crimson Red" class="w-7 h-7 rounded-full bg-red-600 shrink-0"></button>
         <button onclick="setBackdrop('#E5E7EB')" title="Light Grey" class="w-7 h-7 rounded-full bg-gray-200 border border-gray-300 shrink-0"></button>
       </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[12px] font-bold text-ink">File size for forms:</span>
+        <button class="chip" onclick="setSizeLimit(50)">≤ 50 KB</button>
+        <button class="chip" onclick="setSizeLimit(100)">≤ 100 KB</button>
+        <button class="chip" onclick="setSizeLimit(200)">≤ 200 KB</button>
+        <button class="chip" onclick="setSizeLimit(500)">≤ 500 KB</button>
+      </div>
+      <p class="text-[11px] text-muted">Sizes differ between offices and countries. Check the size your form asks for.</p>
 
       <div>
         <select
@@ -622,11 +735,21 @@
     <!-- =================================================================== -->
     <!-- CARD F: BRAND KIT, EFFECTS & MULTI-FORMAT EXPORT                    -->
     <!-- =================================================================== -->
-    <section data-section="export" class="tool-section studio-card space-y-3">
+    <section data-section="export" class="studio-only tool-section studio-card space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[12px] font-bold text-ink" data-i18n="brandLabel">Brand:</span>
         <button onclick="saveBrandKit()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="saveBrandBtn">Save brand</button>
         <button onclick="useBrandKit()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink" data-i18n="useBrandBtn">Use brand</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[12px] font-bold text-ink">Logo:</span>
+        <button class="chip" onclick="document.getElementById('upload-logo-input').click()">🏷️ Set my logo</button>
+        <button class="chip" onclick="placeBrandLogo('tl')" title="Top left">↖</button>
+        <button class="chip" onclick="placeBrandLogo('tr')" title="Top right">↗</button>
+        <button class="chip" onclick="placeBrandLogo('bl')" title="Bottom left">↙</button>
+        <button class="chip" onclick="placeBrandLogo('br')" title="Bottom right">↘</button>
+        <button class="chip" onclick="placeBrandLogo('wm')" title="Faint watermark in the middle">Watermark</button>
       </div>
 
       <div class="space-y-2">
@@ -674,6 +797,7 @@
           <option value="orig">Original size</option>
           <option value="1080x1080">Square 1080</option>
           <option value="1080x1920">Story 1080×1920</option>
+          <option value="1200x630">Facebook post 1200×630</option>
           <option value="413x531">Passport 413×531</option>
           <option value="1240x1754">Poster A4 (1240×1754)</option>
           <option value="1080x1350">Poster 4:5 (1080×1350)</option>
@@ -708,6 +832,8 @@
         <button onclick="executeShare()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition" data-i18n="shareBtn">
           Share
         </button>
+        <button onclick="shareTo('whatsapp')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition">💬 WhatsApp</button>
+        <button onclick="shareTo('messenger')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition">💙 Messenger</button>
         <button onclick="saveProjectLocal()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink flex items-center gap-1.5 active:scale-95 transition">
           <span>💾</span> <span data-i18n="saveProjectBtn">Save project</span>
         </button>
@@ -720,7 +846,7 @@
     <!-- =================================================================== -->
     <!-- 4. FEATURE CARDS & GET APP ACROSS PLATFORMS                         -->
     <!-- =================================================================== -->
-    <section id="feature-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <section id="feature-cards" class="home-only grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <div class="studio-card !p-3.5 space-y-1">
         <div class="font-bold text-[13px] text-ink flex items-center gap-1.5">
           <span>🔒</span> <span data-i18n="cardPrivateTitle">Private</span>
@@ -750,13 +876,13 @@
     </section>
 
     <!-- Update link: shown only inside the Android and Windows apps -->
-    <section id="app-update" style="display:none" class="studio-card !p-5 text-center space-y-3">
+    <section id="app-update" style="display:none" class="home-only studio-card !p-5 text-center space-y-3">
       <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="updTitle">Updates</h2>
       <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="updDesc">Opens the Kutout website. If something is new, download it from “Get the app across platforms” at the bottom of the page.</p>
       <a href="https://kartproduction.github.io/kutout/#get-app" target="_blank" rel="noopener" data-i18n="updBtn" class="inline-block px-4 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold shadow-sm active:scale-95 transition">Check for updates</a>
     </section>
 
-    <section id="get-app" class="studio-card !p-5 text-center space-y-3">
+    <section id="get-app" class="home-only studio-card !p-5 text-center space-y-3">
       <h2 class="font-display font-extrabold text-[16px] text-ink" data-i18n="getAppTitle">Get the app across platforms</h2>
       <p class="text-[12px] text-muted max-w-lg mx-auto leading-relaxed" data-i18n="getAppDesc">
         Install the Android APK, download a self-contained Web app bundle, or download the Windows app. On iPhone, open this page in Safari → Share → Add to Home Screen.
@@ -846,13 +972,25 @@
         downloadWebBtn: 'Download Web app',
         downloadWindowsBtn: 'Download Windows app',
         heroSubtitle: 'Remove image backgrounds in seconds. Free, no sign-up, and your photos never leave your device.',
-        tabAll: 'All Tools',
+        tabAll: '🏠 Home',
         tabTouchup: 'Templates & Touch-up',
         tabBackdrop: 'Background',
         tabText: 'Text & Nepali Fonts',
         tabShapes: 'Shapes, Stickers & Filters',
         tabPassport: 'Passport ID',
         tabExport: 'Brand & Export',
+        toolGridTitle: 'Studio Shortcuts',
+        toolDescTouchup: 'Templates, eraser & restore brush',
+        toolDescBackdrop: 'Colors, patterns, photo or blur',
+        toolDescText: 'Text in English & Nepali fonts',
+        toolDescShapes: 'Shapes, stickers, emojis & filters',
+        toolDescPassport: 'Passport sizes & print sheets',
+        toolDescExport: 'Brand kit, PNG, JPG, PDF & more',
+        trySample: 'Try a sample',
+        tabBatch: 'Batch',
+        toolDescBatch: 'Many photos at once, download as ZIP',
+        batchDesc: 'Pick many photos. Each one gets its background removed on your device, then you download everything as one ZIP.',
+        recentTitle: 'Continue where you left off',
         samplePortrait: 'Portrait',
         sampleProduct: 'Sneaker',
         sampleCup: 'Coffee',
@@ -939,13 +1077,25 @@
         downloadWebBtn: 'वेब एप डाउनलोड',
         downloadWindowsBtn: 'विन्डोज एप डाउनलोड',
         heroSubtitle: 'केही सेकेन्डमै फोटोको ब्याकग्राउन्ड हटाउनुहोस्। निःशुल्क, साइन-अप बिना, र तपाईंको फोटो डिभाइसमै सुरक्षित रहन्छ।',
-        tabAll: 'सबै उपकरण',
+        tabAll: '🏠 गृहपृष्ठ',
         tabTouchup: 'टेम्प्लेट र टच-अप',
         tabBackdrop: 'ब्याकग्राउन्ड',
         tabText: 'नेपाली फन्ट र पाठ',
         tabShapes: 'आकार, स्टिकर र फिल्टर',
         tabPassport: 'पासपोर्ट फोटो',
         tabExport: 'ब्रान्ड र एक्सपोर्ट',
+        toolGridTitle: 'स्टुडियो सर्टकट',
+        toolDescTouchup: 'टेम्प्लेट, इरेजर र रिस्टोर ब्रस',
+        toolDescBackdrop: 'रङ, प्याटर्न, फोटो वा ब्लर',
+        toolDescText: 'अंग्रेजी र नेपाली फन्टमा पाठ',
+        toolDescShapes: 'आकार, स्टिकर, इमोजी र फिल्टर',
+        toolDescPassport: 'पासपोर्ट साइज र प्रिन्ट सिट',
+        toolDescExport: 'ब्रान्ड किट, PNG, JPG, PDF आदि',
+        trySample: 'नमूना हेर्नुहोस्',
+        tabBatch: 'ब्याच',
+        toolDescBatch: 'धेरै फोटो एकैपटक, ZIP मा डाउनलोड',
+        batchDesc: 'धेरै फोटो छान्नुहोस्। हरेकको ब्याकग्राउन्ड तपाईंको डिभाइसमै हटाइन्छ, अनि सबै एउटै ZIP मा डाउनलोड गर्नुहोस्।',
+        recentTitle: 'जहाँबाट छोड्नुभएको थियो, त्यहीँबाट सुरु गर्नुहोस्',
         samplePortrait: 'व्यक्ति',
         sampleProduct: 'जुत्ता',
         sampleCup: 'कफी',
@@ -1094,6 +1244,7 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
       renderEmojiTray();
+      renderRecent();
       resizeStudioCanvas();
       loadPresetSubject('portrait', false);
       saveSnapshot();
@@ -1117,21 +1268,476 @@
     }
 
     function filterToolGroup(group) {
+      const home = (group === 'all' || group === 'home');
+      document.body.dataset.view = home ? 'home' : 'studio';
+      document.body.dataset.tool = home ? '' : group;
       document.querySelectorAll('.group-pill').forEach(btn => {
-        const active = btn.dataset.group === group;
+        const active = btn.dataset.group === (home ? 'all' : group);
         btn.className = active
           ? 'group-pill active shrink-0 px-3 py-1 rounded-full text-[11.5px] font-bold bg-ink text-white transition'
           : 'group-pill shrink-0 px-3 py-1 rounded-full text-[11.5px] font-medium bg-stoneBg text-muted border border-hairline hover:text-ink transition';
+        if (active) btn.scrollIntoView({ block: 'nearest', inline: 'center' });
       });
-
       document.querySelectorAll('.tool-section').forEach(sec => {
-        if (group === 'all' || sec.dataset.section === group) {
-          sec.classList.remove('hidden');
-        } else {
-          sec.classList.add('hidden');
+        sec.classList.toggle('hidden', home || sec.dataset.section !== group);
+      });
+      if (!home && group !== 'batch') { resizeStudioCanvas(); renderCanvas(); }
+      if (home) renderRecent();
+      window.scrollTo({ top: 0 });
+    }
+
+    // ================= NEW FEATURES =================
+    const kEl = id => document.getElementById(id);
+
+    // --- Social size presets ---
+    function applySocialSize(val, name) {
+      const sel = kEl('export-size-select');
+      if (![...sel.options].some(o => o.value === val)) sel.add(new Option(name + ' ' + val.replace('x', '×'), val));
+      sel.value = val;
+      previewExportAspect(val);
+      saveSnapshot();
+      showToast(name + ' · ' + val.replace('x', '×'));
+    }
+
+    // --- File size limit for forms ---
+    function setSizeLimit(kb) {
+      kEl('export-limit-select').value = String(kb);
+      const fmt = kEl('export-format-select');
+      if (fmt.value === 'png') fmt.value = 'jpg';
+      showToast('Export will be under ' + kb + ' KB (JPG)');
+    }
+
+    // --- Nepali date stamp (today's date, Nepali script) ---
+    const BS_MONTHS = ['बैशाख', 'जेठ', 'असार', 'श्रावण', 'भाद्र', 'आश्विन', 'कार्तिक', 'मंसिर', 'पौष', 'माघ', 'फाल्गुन', 'चैत्र'];
+    // Month lengths of each BS year (2000 to 2088), taken from the Kalendar by Kasign data.
+    const BS_DATA = {
+      2000: [30,32,31,32,31,30,30,30,29,30,29,31],
+      2001: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2002: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2003: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2004: [30,32,31,32,31,30,30,30,29,30,29,31],
+      2005: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2006: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2007: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2008: [31,31,31,32,31,31,29,30,30,29,29,31],
+      2009: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2010: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2011: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2012: [31,31,31,32,31,31,29,30,30,29,30,30],
+      2013: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2014: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2015: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2016: [31,31,31,32,31,31,29,30,30,29,30,30],
+      2017: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2018: [31,32,31,32,31,30,30,29,30,29,30,30],
+      2019: [31,32,31,32,31,30,30,30,29,30,29,31],
+      2020: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2021: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2022: [31,32,31,32,31,30,30,30,29,29,30,30],
+      2023: [31,32,31,32,31,30,30,30,29,30,29,31],
+      2024: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2025: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2026: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2027: [30,32,31,32,31,30,30,30,29,30,29,31],
+      2028: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2029: [31,31,32,31,32,30,30,29,30,29,30,30],
+      2030: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2031: [30,32,31,32,31,30,30,30,29,30,29,31],
+      2032: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2033: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2034: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2035: [30,32,31,32,31,31,29,30,30,29,29,31],
+      2036: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2037: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2038: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2039: [31,31,31,32,31,31,29,30,30,29,30,30],
+      2040: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2041: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2042: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2043: [31,31,31,32,31,31,29,30,30,29,30,30],
+      2044: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2045: [31,32,31,32,31,30,30,29,30,29,30,30],
+      2046: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2047: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2048: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2049: [31,32,31,32,31,30,30,30,29,29,30,30],
+      2050: [31,32,31,32,31,30,30,30,29,30,29,31],
+      2051: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2052: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2053: [31,32,31,32,31,30,30,30,29,29,30,30],
+      2054: [31,32,31,32,31,30,30,30,29,30,29,31],
+      2055: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2056: [31,31,32,31,32,30,30,29,30,29,30,30],
+      2057: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2058: [30,32,31,32,31,30,30,30,29,30,29,31],
+      2059: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2060: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2061: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2062: [30,32,31,32,31,31,29,30,29,30,29,31],
+      2063: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2064: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2065: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2066: [31,31,31,32,31,31,29,30,30,29,29,31],
+      2067: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2068: [31,31,32,32,31,30,30,29,30,29,30,30],
+      2069: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2070: [31,31,31,32,31,31,29,30,30,29,30,30],
+      2071: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2072: [31,32,31,32,31,30,30,29,30,29,30,30],
+      2073: [31,32,31,32,31,30,30,30,29,29,30,31],
+      2074: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2075: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2076: [31,32,31,32,31,30,30,30,29,29,30,30],
+      2077: [31,32,31,32,31,30,30,30,29,30,29,31],
+      2078: [31,31,31,32,31,31,30,29,30,29,30,30],
+      2079: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2080: [31,32,31,32,31,30,30,30,29,29,30,30],
+      2081: [31,31,32,32,31,30,30,30,29,30,30,30],
+      2082: [30,32,31,32,31,30,30,30,29,30,30,30],
+      2083: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2084: [31,31,32,31,31,31,30,29,30,29,30,30],
+      2085: [31,32,31,32,30,31,30,30,29,30,30,30],
+      2086: [30,32,31,32,31,30,30,30,29,30,30,30],
+      2087: [31,31,32,31,31,31,30,30,29,30,30,30],
+      2088: [30,31,32,32,30,31,30,30,29,30,30,30]
+    };
+    // BS 2000 Baisakh 1 = 14 April 1943. Works to the end of BS 2088 (13 April 2032).
+    function adToBs(y, m, d) {
+      let days = Math.round((Date.UTC(y, m, d) - Date.UTC(1943, 3, 14)) / 86400000);
+      if (days < 0) return null;
+      for (let by = 2000; by <= 2088; by++) {
+        for (let bm = 0; bm < 12; bm++) {
+          const len = BS_DATA[by][bm];
+          if (days < len) return { y: by, m: bm, d: days + 1 };
+          days -= len;
         }
+      }
+      return null;
+    }
+
+    function addNepaliDateStamp(kind) {
+      const dig = '०१२३४५६७८९';
+      const np = n => String(n).replace(/\d/g, d => dig[d]);
+      const days = ['आइतबार', 'सोमबार', 'मङ्गलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार'];
+      const months = ['जनवरी', 'फेब्रुअरी', 'मार्च', 'अप्रिल', 'मे', 'जुन', 'जुलाई', 'अगस्ट', 'सेप्टेम्बर', 'अक्टोबर', 'नोभेम्बर', 'डिसेम्बर'];
+      const v = kEl('stamp-date').value;
+      let y, m, dd;
+      if (v) { [y, m, dd] = v.split('-').map(Number); m -= 1; }
+      else { const t = new Date(); y = t.getFullYear(); m = t.getMonth(); dd = t.getDate(); }
+      const wd = days[new Date(y, m, dd).getDay()];
+      let text;
+      const bs = kind === 'bs' ? adToBs(y, m, dd) : null;
+      if (kind === 'bs' && !bs) { showToast('Nepali (BS) dates work from 1943 to April 2032', 4000); return; }
+      text = bs ? np(bs.y) + ' ' + BS_MONTHS[bs.m] + ' ' + np(bs.d) + ', ' + wd
+                : wd + ', ' + np(dd) + ' ' + months[m] + ' ' + np(y);
+      const id = 'date-' + Date.now();
+      state.layers.push({
+        id, type: 'text', label: 'Date', text, font: 'Mukta', color: '#FFFFFF', size: 22,
+        bold: true, shadow: true, outline: false, behindSubject: false, x: 0, y: 0.4, rotation: 0
+      });
+      selectLayer(id);
+      renderCanvas();
+      saveSnapshot();
+      showToast(text);
+    }
+
+    // --- Batch background removal -> ZIP ---
+    const batchResults = [];
+    async function runBatch(fileList) {
+      const files = [...fileList].filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      if (rbBusy) { showToast('Please wait, another photo is processing'); return; }
+      rbBusy = true;
+      batchResults.length = 0;
+      const list = kEl('batch-list'), st = kEl('batch-status'), zipBtn = kEl('batch-zip-btn');
+      list.innerHTML = '';
+      zipBtn.style.display = 'none';
+      const bg = kEl('batch-bg').value;
+      const solid = bg !== 'transparent';
+      let failed = 0;
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          st.textContent = 'Processing ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
+          const tile = document.createElement('div');
+          tile.className = 'aspect-square rounded-xl border border-hairline overflow-hidden flex items-center justify-center text-[10px] text-muted bg-stoneBg';
+          try {
+            const bmp = await createImageBitmap(f);
+            const cut = await aiCutout(bmp);
+            const c = document.createElement('canvas');
+            c.width = cut.width; c.height = cut.height;
+            const x = c.getContext('2d');
+            if (solid) { x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); }
+            x.drawImage(cut, 0, 0);
+            const blob = await new Promise(r => c.toBlob(r, solid ? 'image/jpeg' : 'image/png', 0.92));
+            const base = (f.name.replace(/\.[^.]+$/, '') || 'photo');
+            batchResults.push({ name: base + '-cutout.' + (solid ? 'jpg' : 'png'), blob });
+            const im = document.createElement('img');
+            im.src = URL.createObjectURL(blob);
+            im.className = 'w-full h-full object-contain';
+            tile.appendChild(im);
+          } catch (err) {
+            failed++;
+            tile.textContent = '⚠️ failed';
+          }
+          list.appendChild(tile);
+        }
+      } finally {
+        rbBusy = false;
+      }
+      if (batchResults.length) {
+        zipBtn.style.display = '';
+        st.textContent = 'Done: ' + batchResults.length + ' ready' + (failed ? ', ' + failed + ' failed' : '') + '.';
+      } else {
+        st.textContent = 'Could not remove backgrounds. The AI model needs internet the first time. Please try again.';
+      }
+    }
+
+    function crc32(buf) {
+      if (!crc32.t) {
+        crc32.t = [];
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          crc32.t[n] = c >>> 0;
+        }
+      }
+      let crc = -1;
+      for (let i = 0; i < buf.length; i++) crc = crc32.t[(crc ^ buf[i]) & 255] ^ (crc >>> 8);
+      return (crc ^ -1) >>> 0;
+    }
+
+    function makeZip(files) {
+      const enc = new TextEncoder();
+      const parts = [], central = [];
+      let offset = 0, cdSize = 0;
+      for (const f of files) {
+        const nameB = enc.encode(f.name);
+        const crc = crc32(f.data), size = f.data.length;
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+        lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true);
+        lh.setUint32(22, size, true); lh.setUint16(26, nameB.length, true);
+        parts.push(lh.buffer, nameB, f.data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+        ch.setUint16(8, 0x0800, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true);
+        ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, nameB.length, true);
+        ch.setUint32(42, offset, true);
+        central.push(ch.buffer, nameB);
+        cdSize += 46 + nameB.length;
+        offset += 30 + nameB.length + size;
+      }
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+      end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+    }
+
+    async function downloadBatchZip() {
+      if (!batchResults.length) return;
+      const used = {};
+      const files = [];
+      for (const r of batchResults) {
+        let name = r.name;
+        if (used[name]) { const i = name.lastIndexOf('.'); name = name.slice(0, i) + '-' + (++used[r.name]) + name.slice(i); }
+        else used[name] = 1;
+        files.push({ name, data: new Uint8Array(await r.blob.arrayBuffer()) });
+      }
+      triggerDownload(URL.createObjectURL(makeZip(files)), 'kutout-batch.zip');
+      showToast('ZIP downloaded (' + files.length + ' photos)');
+    }
+
+    // --- Brand logo / watermark ---
+    function handleLogoSetup(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, 512 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          try { localStorage.setItem('kutout_logo_v1', c.toDataURL('image/png')); }
+          catch (_) { showToast('Could not save logo'); return; }
+          showToast('Logo saved');
+          placeBrandLogo('br');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    }
+
+    function placeBrandLogo(pos) {
+      let src = null;
+      try { src = localStorage.getItem('kutout_logo_v1'); } catch (_) {}
+      if (!src) { showToast('Choose your logo first'); kEl('upload-logo-input').click(); return; }
+      const img = new Image();
+      img.onload = () => {
+        state.layers = state.layers.filter(l => l.id !== 'brand-logo');
+        const P = { tl: [-0.34, -0.38], tr: [0.34, -0.38], bl: [-0.34, 0.38], br: [0.34, 0.38], wm: [0, 0] }[pos] || [0.34, 0.38];
+        const wm = pos === 'wm';
+        state.layers.push({
+          id: 'brand-logo', type: 'sticker', label: 'Logo', img, x: P[0], y: P[1],
+          size: wm ? 170 : 64, rotation: wm ? -20 : 0, opacity: wm ? 0.28 : 0.95, behindSubject: false
+        });
+        selectLayer('brand-logo');
+        renderCanvas();
+        saveSnapshot();
+      };
+      img.src = src;
+    }
+
+    // --- Share to WhatsApp / Messenger ---
+    async function shareTo(app) {
+      const name = app === 'whatsapp' ? 'WhatsApp' : 'Messenger';
+      const exp = renderCleanExportCanvas();
+      const blob = await new Promise(r => exp.toBlob(r, 'image/png'));
+      const file = new File([blob], 'kutout-creation.png', { type: 'image/png' });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          showToast('Choose ' + name + ' in the share menu');
+          await navigator.share({ files: [file], title: 'Kutout' });
+          return;
+        }
+      } catch (err) { if (err && err.name === 'AbortError') return; }
+      triggerDownload(URL.createObjectURL(blob), 'kutout-creation.png');
+      const link = 'https://kartproduction.github.io/kutout/';
+      const url = app === 'whatsapp'
+        ? 'https://wa.me/?text=' + encodeURIComponent('Made with Kutout ' + link)
+        : 'fb-messenger://share/?link=' + encodeURIComponent(link);
+      showToast('Image saved. Attach it in ' + name + '.', 4000);
+      setTimeout(() => { window.open(url, '_blank'); }, 900);
+    }
+
+    // --- Saved projects (Recent) ---
+    function kDB() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open('kutout-db', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('projects', { keyPath: 'id' });
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
       });
     }
+    async function kDBop(mode, fn) {
+      const db = await kDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction('projects', mode);
+        const req = fn(tx.objectStore('projects'));
+        tx.oncomplete = () => res(req && req.result);
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+    const kAll = () => kDBop('readonly', s => s.getAll());
+    const kPut = rec => kDBop('readwrite', s => s.put(rec));
+    const kDel = id => kDBop('readwrite', s => s.delete(id));
+
+    async function saveProjectLocal(silent) {
+      try {
+        if (!state.projectId) state.projectId = 'p' + Date.now();
+        const exp = renderCleanExportCanvas();
+        const k = 160 / Math.max(exp.width, exp.height);
+        const t = document.createElement('canvas');
+        t.width = Math.round(exp.width * k); t.height = Math.round(exp.height * k);
+        const tc = t.getContext('2d');
+        tc.fillStyle = '#FFFFFF'; tc.fillRect(0, 0, t.width, t.height);
+        tc.drawImage(exp, 0, 0, t.width, t.height);
+        const rec = {
+          id: state.projectId, updated: Date.now(),
+          thumb: t.toDataURL('image/jpeg', 0.7),
+          orig: originalCanvas.toDataURL('image/png'),
+          mask: maskCanvas.toDataURL('image/png'),
+          data: {
+            backdrop: state.backdrop, bgSrc: state.bgImage && state.bgImage.src ? state.bgImage.src : null,
+            bgBlur: state.bgBlur, aspectRatio: state.aspectRatio,
+            subjectX: state.subjectX, subjectY: state.subjectY, subjectScale: state.subjectScale,
+            subjectRotation: state.subjectRotation, subjectShadow: state.subjectShadow, subjectOutline: state.subjectOutline,
+            filter: state.filter, brightness: state.brightness, contrast: state.contrast,
+            smoothEdges: state.smoothEdges, passportLayout: state.passportLayout,
+            exportSize: kEl('export-size-select').value,
+            layers: state.layers.map(l => ({ ...l, img: undefined, src: l.img && l.img.src ? l.img.src : undefined }))
+          }
+        };
+        await kPut(rec);
+        const all = (await kAll()).sort((a, b) => b.updated - a.updated);
+        for (const old of all.slice(8)) await kDel(old.id);
+        renderRecent();
+        if (!silent) showToast(state.lang === 'np' ? 'प्रोजेक्ट सेभ गरियो' : 'Project saved. Find it on Home.');
+      } catch (_) {
+        if (!silent) showToast('Could not save project');
+      }
+    }
+
+    async function renderRecent() {
+      const box = kEl('recent-projects'), list = kEl('recent-list');
+      if (!box) return;
+      let all = [];
+      try { all = (await kAll()).sort((a, b) => b.updated - a.updated); } catch (_) {}
+      box.style.display = all.length ? '' : 'none';
+      list.innerHTML = all.map(r => `
+        <div class="relative shrink-0 w-[112px]">
+          <button onclick="openRecent('${r.id}')" class="tool-card !p-1.5 w-full">
+            <img src="${r.thumb}" alt="" class="w-full h-[96px] object-contain rounded-lg bg-stoneBg" />
+            <div class="text-[10.5px] text-muted pt-1 text-center">${new Date(r.updated).toLocaleDateString()}</div>
+          </button>
+          <button onclick="deleteRecent('${r.id}')" aria-label="Delete" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-white/90 border border-hairline text-[10px] leading-none">✕</button>
+        </div>`).join('');
+    }
+
+    async function deleteRecent(id) {
+      try { await kDel(id); } catch (_) {}
+      if (state.projectId === id) state.projectId = null;
+      renderRecent();
+    }
+
+    function kLoadImg(src) {
+      return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+    }
+
+    async function openRecent(id) {
+      const rec = (await kAll()).find(r => r.id === id);
+      if (!rec) return;
+      const [o, m] = await Promise.all([kLoadImg(rec.orig), kLoadImg(rec.mask)]);
+      origCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+      maskCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
+      if (o) origCtx.drawImage(o, 0, 0);
+      if (m) maskCtx.drawImage(m, 0, 0);
+      const d = rec.data;
+      const layers = [];
+      for (const l of d.layers) {
+        const nl = { ...l };
+        if (l.src) { nl.img = await kLoadImg(l.src); }
+        delete nl.src;
+        layers.push(nl);
+      }
+      const bg = await kLoadImg(d.bgSrc);
+      Object.assign(state, {
+        backdrop: d.backdrop, bgImage: bg || state.bgImage, bgBlur: d.bgBlur, aspectRatio: d.aspectRatio,
+        subjectX: d.subjectX, subjectY: d.subjectY, subjectScale: d.subjectScale, subjectRotation: d.subjectRotation,
+        subjectShadow: d.subjectShadow, subjectOutline: d.subjectOutline, filter: d.filter,
+        brightness: d.brightness, contrast: d.contrast, smoothEdges: d.smoothEdges,
+        passportLayout: d.passportLayout, layers, selectedLayerId: 'subject', projectId: rec.id, uploaded: true
+      });
+      if (state.backdrop === 'photo' && !state.bgImage) state.backdrop = '#FFFFFF';
+      const sel = kEl('export-size-select');
+      if (d.exportSize && ![...sel.options].some(o2 => o2.value === d.exportSize)) sel.add(new Option(d.exportSize.replace('x', '×'), d.exportSize));
+      if (d.exportSize) { sel.value = d.exportSize; kEl('canvas-dim-badge').textContent = d.exportSize.replace('x', '×'); }
+      kEl('chk-subj-shadow').checked = !!state.subjectShadow;
+      kEl('chk-subj-outline').checked = !!state.subjectOutline;
+      kEl('passport-sheet-select').value = state.passportLayout;
+      undoStack.length = 0;
+      filterToolGroup('touchup');
+      saveSnapshot();
+      showToast('Project opened');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && state.uploaded) saveProjectLocal(true);
+    });
+    // ================= END NEW FEATURES =================
 
     function renderEmojiTray() {
       const tray = document.getElementById('emoji-tray');
@@ -1369,6 +1975,8 @@
       const input = e.target;
       const file = input.files[0];
       if (!file || rbBusy) return;
+      if (document.body.dataset.view !== 'studio' || document.body.dataset.tool === 'batch') filterToolGroup('touchup');
+      state.uploaded = true;
       rbBusy = true;
       const np = state.lang === 'np';
       try {
@@ -1584,6 +2192,25 @@
         state.layers.push({
           id: 'np-em2', type: 'emoji', label: 'Sparkles', emoji: '✨', size: 52, opacity: 1, behindSubject: false, x: -0.3, y: -0.22, rotation: 0
         });
+      } else if (tpl === 'np_holi') {
+        state.backdrop = 'grad-coral';
+        state.layers.push({ id: 'np-h1', type: 'text', label: 'होली', text: 'होलीको हार्दिक शुभकामना', font: 'Tiro Devanagari Nepali', color: '#FFFFFF', size: 36, bold: true, shadow: true, outline: false, behindSubject: false, x: 0, y: -0.34, rotation: 0 });
+        state.layers.push({ id: 'np-h2', type: 'emoji', label: 'Color', emoji: '🎨', size: 50, opacity: 1, behindSubject: false, x: -0.32, y: -0.2, rotation: -8 });
+        state.layers.push({ id: 'np-h3', type: 'emoji', label: 'Splash', emoji: '💦', size: 46, opacity: 1, behindSubject: false, x: 0.32, y: -0.2, rotation: 8 });
+      } else if (tpl === 'np_teej') {
+        state.backdrop = '#BE123C';
+        state.layers.push({ id: 'np-t1', type: 'text', label: 'तीज', text: 'तीजको हार्दिक शुभकामना', font: 'Mukta', color: '#FEF08A', size: 38, bold: true, shadow: true, outline: false, behindSubject: false, x: 0, y: -0.34, rotation: 0 });
+        state.layers.push({ id: 'np-t2', type: 'emoji', label: 'Flower', emoji: '🌺', size: 52, opacity: 1, behindSubject: false, x: 0.3, y: -0.2, rotation: 0 });
+        state.layers.push({ id: 'np-t3', type: 'emoji', label: 'Bangles', emoji: '💃', size: 46, opacity: 1, behindSubject: false, x: -0.3, y: -0.2, rotation: 0 });
+      } else if (tpl === 'np_chhath') {
+        state.backdrop = 'grad-gold';
+        state.layers.push({ id: 'np-c1', type: 'text', label: 'छठ', text: 'छठ पर्वको हार्दिक शुभकामना', font: 'Noto Sans Devanagari', color: '#7F1D1D', size: 34, bold: true, shadow: false, outline: true, behindSubject: false, x: 0, y: -0.34, rotation: 0 });
+        state.layers.push({ id: 'np-c2', type: 'emoji', label: 'Sun', emoji: '🌅', size: 56, opacity: 1, behindSubject: false, x: 0, y: -0.2, rotation: 0 });
+      } else if (tpl === 'np_bs') {
+        state.backdrop = 'grad-teal';
+        state.layers.push({ id: 'np-b1', type: 'text', label: 'विक्रम सम्वत्', text: 'विक्रम सम्वत्को शुभकामना', font: 'Tiro Devanagari Nepali', color: '#FFFFFF', size: 36, bold: true, shadow: true, outline: false, behindSubject: false, x: 0, y: -0.36, rotation: 0 });
+        state.layers.push({ id: 'np-b2', type: 'text', label: 'सुख शान्ति', text: 'सुख, शान्ति र समृद्धिको कामना', font: 'Mukta', color: '#FEF08A', size: 24, bold: true, shadow: true, outline: false, behindSubject: false, x: 0, y: -0.27, rotation: 0 });
+        state.layers.push({ id: 'np-b3', type: 'emoji', label: 'Celebrate', emoji: '🎉', size: 48, opacity: 1, behindSubject: false, x: 0.32, y: -0.18, rotation: 8 });
       } else if (tpl === 'np_birthday') {
         state.backdrop = 'grad-lavender';
         state.layers.push({
@@ -2248,14 +2875,23 @@
     }
 
     function applyPassportSize(preset) {
-      if (preset === '35x45') { state.aspectRatio = 35 / 45; document.getElementById('canvas-dim-badge').textContent = '35×45 mm'; }
-      else if (preset === '2x2') { state.aspectRatio = 1; document.getElementById('canvas-dim-badge').textContent = '2×2 in'; }
-      else if (preset === '33x48') { state.aspectRatio = 33 / 48; document.getElementById('canvas-dim-badge').textContent = '33×48 mm'; }
+      let w, h, label, px;
+      if (preset === '2x2') { w = 1; h = 1; label = '2×2 in'; px = '600x600'; }
+      else {
+        [w, h] = preset.split('x').map(Number);
+        label = w + '×' + h + ' mm';
+        px = Math.round(w / 25.4 * 300) + 'x' + Math.round(h / 25.4 * 300);
+      }
+      state.aspectRatio = w / h;
+      document.getElementById('canvas-dim-badge').textContent = label;
       if (state.backdrop === 'transparent') state.backdrop = '#FFFFFF';
+      const sel = document.getElementById('export-size-select');
+      if (![...sel.options].some(o => o.value === px)) sel.add(new Option('ID ' + label + ' (' + px + ')', px));
+      sel.value = px;
       resizeStudioCanvas();
       renderCanvas();
       saveSnapshot();
-      showToast(`Passport ${preset} applied`);
+      showToast('Passport ' + label + ' applied');
     }
 
     function setPassportSheetLayout(layout) {
@@ -2503,24 +3139,6 @@
         }
       } catch (_) {}
       executeDownload();
-    }
-
-    function saveProjectLocal() {
-      try {
-        localStorage.setItem('kutout_project_v38', JSON.stringify({
-          lang: state.lang,
-          backdrop: state.backdrop,
-          aspectRatio: state.aspectRatio,
-          subjectX: state.subjectX,
-          subjectY: state.subjectY,
-          subjectScale: state.subjectScale,
-          subjectRotation: state.subjectRotation,
-          layers: state.layers.map(l => ({ ...l, img: undefined }))
-        }));
-        showToast(state.lang === 'np' ? 'प्रोजेक्ट सेभ गरियो' : 'Project saved locally');
-      } catch (_) {
-        showToast('Could not save project');
-      }
     }
 
     function updateDimBadge() {

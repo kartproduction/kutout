@@ -14,6 +14,14 @@
 
 ## Features
 
+- **Simple Home screen**: pick a tool card (Touch-up, Background, Text, Shapes, Passport, Export) and work on one tool at a time, with no clutter.
+- **Batch mode**: remove backgrounds from many photos at once and download them as one ZIP.
+- **Social sizes**: one-tap Instagram, TikTok, WhatsApp Status and Facebook sizes.
+- **More Nepali templates**: Holi, Teej, Chhath and a Bikram Sambat greeting, plus a **Nepali date stamp** (today's date or any date you pick, in Bikram Sambat or the English date in Nepali script). Bikram Sambat dates work from 1943 to 13 April 2032.
+- **More ID sizes**: citizenship, license and visa sizes, with quick file-size limits (50, 100, 200, 500 KB) for online forms.
+- **Brand logo and watermark**: save your logo once, then place it in a corner or as a faint watermark in one tap.
+- **Share**: send your image to WhatsApp or Messenger from the share menu.
+- **Recent projects**: save your work and continue from the Home screen.
 - **AI background removal**: pick a photo and the background is removed automatically. It runs fully on your device, and falls back to simple color-based removal if the AI model can't load.
 - **Touch-up studio**: Erase and Restore brush with Undo/Redo, Before ↔ After slider, smooth edges, shadow and sticker outline.
 - **New backgrounds**: transparent, solid colors, gradients, patterns, your own photo, or a blurred copy of the original.
