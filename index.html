@@ -180,7 +180,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="font-display font-extrabold text-[18px] tracking-tight text-ink leading-none">Kutout</span>
-              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[9.5px] font-semibold">
+              <span id="ondevice-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[9.5px] font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span data-i18n="onDeviceBadge">On-Device</span>
               </span>
@@ -1070,7 +1070,7 @@
         updBtn: 'Check for updates'
       },
       np: {
-        onDeviceBadge: 'अफलाइन',
+        onDeviceBadge: 'डिभाइसमै',
         navTagline: 'निःशुल्क • साइन-अप बिना • १००% निजी',
         useOnlineBtn: '✨ एआई ब्याकग्राउन्ड रिमुभर',
         downloadApkBtn: 'एन्ड्रोइड एप डाउनलोड',
@@ -3257,5 +3257,12 @@
       }, { rootMargin: '300px' }).observe(demo);
     })();
   </script>
+<script>
+  // The "On-Device" badge is for website visitors. Hide it inside the Android and Windows apps.
+  (function () {
+    var app = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || /Electron/i.test(navigator.userAgent);
+    if (app) { var b = document.getElementById('ondevice-badge'); if (b) b.style.display = 'none'; }
+  })();
+</script>
 </body>
 </html>
