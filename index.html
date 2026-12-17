@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Hind:wght@400;600;700&family=Impact&family=JetBrains+Mono:wght@400;600;700&family=Lobster&family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Oswald:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Tiro+Devanagari+Nepali:ital@0;1&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
 
   <script>
     tailwind.config = {
@@ -1234,6 +1234,7 @@
     let undoStack = [];
     let redoStack = [];
     let isDragging = false;
+    let fxScale = 1; // shadows and blur ignore canvas scaling, so export scales them itself
     let dragMode = null;
     let startX = 0, startY = 0;
     let initLayerX = 0, initLayerY = 0;
@@ -1248,7 +1249,7 @@
       resizeStudioCanvas();
       loadPresetSubject('portrait', false);
       saveSnapshot();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     });
 
     window.addEventListener('resize', () => {
@@ -1809,7 +1810,7 @@
       maskCtx.drawImage(temp, 0, 0);
 
       renderCanvas();
-      if (pushHistory) saveSnapshot();
+      if (pushHistory) { state.projectId = null; state.uploaded = false; undoStack.length = 0; saveSnapshot(); }
     }
 
     function drawPortraitSubject(c) {
@@ -1976,13 +1977,14 @@
       const file = input.files[0];
       if (!file || rbBusy) return;
       if (document.body.dataset.view !== 'studio' || document.body.dataset.tool === 'batch') filterToolGroup('touchup');
-      state.uploaded = true;
       rbBusy = true;
       const np = state.lang === 'np';
       try {
         let bmp;
         try { bmp = await createImageBitmap(file); }
         catch (_) { showToast(np ? 'यो फोटो खोल्न सकिएन' : 'Could not read this image'); return; }
+        state.uploaded = true;
+        state.projectId = null;
 
         origCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
         maskCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
@@ -2013,6 +2015,7 @@
         }
 
         renderCanvas();
+        undoStack.length = 0;
         saveSnapshot();
         showToast(message, window.lastAIError ? 15000 : 2200);
       } finally {
@@ -2071,6 +2074,7 @@
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+      e.target.value = '';
     }
 
     function handleStickerUpload(e) {
@@ -2101,6 +2105,7 @@
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+      e.target.value = '';
     }
 
     function applyPosterTemplate(tpl) {
@@ -2234,6 +2239,7 @@
       }
 
       updateDimBadge();
+      document.getElementById('export-size-select').value = state.aspectRatio > 1 ? '1280x720' : '1080x1350';
       resizeStudioCanvas();
       renderCanvas();
       saveSnapshot();
@@ -2333,13 +2339,13 @@
         }
       } else if (bg === 'blurred') {
         c.save();
-        c.filter = `blur(${state.bgBlur}px) brightness(0.95)`;
+        c.filter = `blur(${state.bgBlur * fxScale}px) brightness(0.95)`;
         const s = Math.max(W / ORIG_SIZE, H / ORIG_SIZE) * 1.15;
         c.drawImage(originalCanvas, (W - ORIG_SIZE * s) / 2, (H - ORIG_SIZE * s) / 2, ORIG_SIZE * s, ORIG_SIZE * s);
         c.restore();
       } else if (bg === 'photo' && state.bgImage) {
         c.save();
-        c.filter = state.bgBlur > 0 ? `blur(${state.bgBlur * 0.4}px)` : 'none';
+        c.filter = state.bgBlur > 0 ? `blur(${state.bgBlur * 0.4 * fxScale}px)` : 'none';
         const s = Math.max(W / state.bgImage.width, H / state.bgImage.height);
         c.drawImage(state.bgImage, (W - state.bgImage.width * s) / 2, (H - state.bgImage.height * s) / 2, state.bgImage.width * s, state.bgImage.height * s);
         c.restore();
@@ -2384,8 +2390,8 @@
       c.rotate((state.subjectRotation * Math.PI) / 180);
       if (state.subjectShadow) {
         c.shadowColor = 'rgba(24, 24, 27, 0.28)';
-        c.shadowBlur = 16;
-        c.shadowOffsetY = 9;
+        c.shadowBlur = 16 * fxScale;
+        c.shadowOffsetY = 9 * fxScale;
       }
       c.drawImage(compSubjectCanvas, -size / 2, -size / 2, size, size);
       c.restore();
@@ -2435,8 +2441,8 @@
 
         if (layer.shadow) {
           c.shadowColor = 'rgba(0,0,0,0.35)';
-          c.shadowBlur = 10;
-          c.shadowOffsetY = 4;
+          c.shadowBlur = 10 * fxScale;
+          c.shadowOffsetY = 4 * fxScale;
         }
         const lines = String(layer.text).split('\n');
         const lineHeight = layer.size * 1.18;
@@ -2581,8 +2587,8 @@
       }
 
       if (dragMode === 'layer') {
-        let nx = initLayerX + (px - startX) / W;
-        let ny = initLayerY + (py - startY) / H;
+        let nx = initLayerX + (px - startX) / W / state.zoom;
+        let ny = initLayerY + (py - startY) / H / state.zoom;
         if (state.snapToGrid) {
           if (Math.abs(nx) < 0.025) nx = 0;
           if (Math.abs(ny) < 0.025) ny = 0;
@@ -2604,11 +2610,15 @@
       saveSnapshot();
     });
 
+    canvas.addEventListener('pointercancel', () => { isDragging = false; });
+
     canvas.addEventListener('pointerleave', () => {
       document.getElementById('brush-cursor').classList.add('hidden');
     });
 
     function hitTestLayers(px, py, W, H) {
+      px = (px - W / 2) / state.zoom + W / 2;
+      py = (py - H / 2) / state.zoom + H / 2;
       for (let i = state.layers.length - 1; i >= 0; i--) {
         const l = state.layers[i];
         const cx = W / 2 + l.x * W;
@@ -2622,9 +2632,11 @@
       const baseSize = Math.min(W, H) * 0.85 * state.subjectScale;
       const cx = W / 2 + state.subjectX * W;
       const cy = H / 2 + state.subjectY * H;
-      const mx = ((px - (cx - baseSize / 2)) / baseSize) * ORIG_SIZE;
-      const my = ((py - (cy - baseSize / 2)) / baseSize) * ORIG_SIZE;
-      const mr = (state.brushSize / baseSize) * ORIG_SIZE * 0.5;
+      const dx = (px - W / 2) / state.zoom + W / 2 - cx, dy = (py - H / 2) / state.zoom + H / 2 - cy;
+      const a = -state.subjectRotation * Math.PI / 180;
+      const mx = ((dx * Math.cos(a) - dy * Math.sin(a)) / baseSize + 0.5) * ORIG_SIZE;
+      const my = ((dx * Math.sin(a) + dy * Math.cos(a)) / baseSize + 0.5) * ORIG_SIZE;
+      const mr = (state.brushSize / baseSize) * ORIG_SIZE * 0.5 / state.zoom;
 
       maskCtx.save();
       if (state.toolMode === 'erase') {
@@ -2899,6 +2911,10 @@
       if (layout === '4x6') { state.aspectRatio = 6 / 4; document.getElementById('canvas-dim-badge').textContent = 'Sheet 4×6 in'; }
       else if (layout === 'a4') { state.aspectRatio = 297 / 210; document.getElementById('canvas-dim-badge').textContent = 'Sheet A4'; }
       else { state.aspectRatio = 35 / 45; document.getElementById('canvas-dim-badge').textContent = 'Single ID'; }
+      const px = layout === '4x6' ? '1800x1200' : layout === 'a4' ? '3508x2480' : '413x531';
+      const sel = document.getElementById('export-size-select');
+      if (![...sel.options].some(o => o.value === px)) sel.add(new Option('Passport ' + px.replace('x', '×'), px));
+      sel.value = px;
       resizeStudioCanvas();
       renderCanvas();
       saveSnapshot();
@@ -2944,7 +2960,7 @@
         subjectX: state.subjectX,
         subjectY: state.subjectY,
         subjectScale: state.subjectScale,
-        layers: JSON.parse(JSON.stringify(state.layers.map(l => ({ ...l, img: undefined }))))
+        layers: state.layers.map(l => ({ ...l }))
       });
       if (undoStack.length > 15) undoStack.shift();
       redoStack = [];
@@ -2959,7 +2975,7 @@
       state.subjectX = prev.subjectX;
       state.subjectY = prev.subjectY;
       state.subjectScale = prev.subjectScale;
-      state.layers = JSON.parse(JSON.stringify(prev.layers));
+      state.layers = prev.layers.map(l => ({ ...l }));
       renderCanvas();
     }
 
@@ -2972,7 +2988,7 @@
       state.subjectX = next.subjectX;
       state.subjectY = next.subjectY;
       state.subjectScale = next.subjectScale;
-      state.layers = JSON.parse(JSON.stringify(next.layers));
+      state.layers = next.layers.map(l => ({ ...l }));
       renderCanvas();
     }
 
@@ -2982,8 +2998,8 @@
       if (sizeOpt !== 'orig') {
         [outW, outH] = sizeOpt.split('x').map(Number);
       } else {
-        outW = Math.round(canvas.clientWidth * 2);
-        outH = Math.round(canvas.clientHeight * 2);
+        outW = Math.round((canvas.clientWidth || 540) * 2);
+        outH = Math.round((canvas.clientHeight || 540 / state.aspectRatio) * 2);
       }
 
       const exp = document.createElement('canvas');
@@ -2991,11 +3007,19 @@
       exp.height = outH;
       const ectx = exp.getContext('2d');
 
-      drawBackdrop(ectx, outW, outH);
-      state.layers.filter(l => l.behindSubject).forEach(l => drawLayer(ectx, l, outW, outH));
-      if (state.passportLayout !== 'single') drawPassportSheet(ectx, outW, outH, state.passportLayout);
-      else drawMainSubject(ectx, outW, outH);
-      state.layers.filter(l => !l.behindSubject).forEach(l => drawLayer(ectx, l, outW, outH));
+      // Draw in preview units and scale up, so text, stickers and shapes keep the size you see.
+      const pw = canvas.clientWidth || 340, ph = canvas.clientHeight || Math.round(340 / state.aspectRatio);
+      const k = Math.min(outW / pw, outH / ph);
+      const W = outW / k, H = outH / k;
+      ectx.scale(k, k);
+      fxScale = k;
+      drawBackdrop(ectx, W, H);
+      buildCompositeSubject();
+      state.layers.filter(l => l.behindSubject).forEach(l => drawLayer(ectx, l, W, H));
+      if (state.passportLayout !== 'single') drawPassportSheet(ectx, W, H, state.passportLayout);
+      else drawMainSubject(ectx, W, H);
+      state.layers.filter(l => !l.behindSubject).forEach(l => drawLayer(ectx, l, W, H));
+      fxScale = 1;
 
       return exp;
     }
@@ -3020,7 +3044,9 @@
         a.href = dataUrl;
         a.download = `kutout-${stamp}.${fmt}`;
         a.click();
-        showToast(`${fmt.toUpperCase()} downloaded`);
+        const kb = Math.round(dataUrl.split(',')[1].length * 3 / 4 / 1024);
+        if (limitKB > 0 && kb > limitKB) showToast(`Saved at ${kb} KB, still over ${limitKB} KB. ${fmt === 'png' ? 'Use JPG.' : 'Choose a smaller size.'}`, 6000);
+        else showToast(`${fmt.toUpperCase()} downloaded`);
         return;
       }
 
@@ -3202,6 +3228,7 @@
 
     function triggerPlatformDownload() {
       const stamp = Date.now();
+      closeApkModal();
       if (selectedPlatform === 'web') {
         const clone = document.documentElement.cloneNode(true);
         clone.querySelectorAll('#app-demo iframe').forEach(f => { f.removeAttribute('src'); f.removeAttribute('style'); });

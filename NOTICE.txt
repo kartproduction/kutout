@@ -12,7 +12,7 @@ identity.
 You may share a link to the website.
 
 The official website is at:
-https://kartproduction.github.io/Kutout/
+https://kartproduction.github.io/kutout/
 
 Any copy found elsewhere is not authorized and is not connected to Kart
 Production.
