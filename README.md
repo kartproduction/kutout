@@ -28,7 +28,7 @@
 - **Poster tools**: templates, text (including text behind the subject), shapes, stickers, emojis, filters and a brand kit.
 - **Nepali support**: instant नेपाली / English switch, Devanagari templates (*दशैं, तिहार, जन्मदिन, नयाँ वर्ष*), quick phrase chips and Nepali fonts (*Noto Sans Devanagari, Mukta, Hind, Tiro Devanagari Nepali*).
 - **Passport photos**: `35×45 mm`, `2×2 in`, `33×48 mm`, with single photo, `4×6 in` and `A4` print sheets.
-- **Export**: `PNG`, `JPG`, `WebP`, `PDF`, `Word (.docx)`, `SVG` and `Text (.txt)`, with size presets and file-size limits.
+- **Export**: `PNG`, `JPG`, `WebP`, `PDF`, `Word (.doc)`, `SVG` and `Text (.txt)`, with size presets and file-size limits.
 - Works in any modern browser, as an installable web app, on Android and on Windows.
 
 ## Install

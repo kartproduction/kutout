@@ -372,7 +372,10 @@
           <option value="#FFFFFF">White (JPG)</option>
           <option value="#E5E7EB">Light grey (JPG)</option>
           <option value="#2563EB">Blue (JPG)</option>
-        </select>
+        <option value="custom">Custom colour</option></select>
+<input id="batch-color" type="color" value="#F4F4F5" aria-label="Batch colour" oninput="kEl('batch-bg').value='custom'" />
+<select id="batch-size" class="h-9 px-2.5 rounded-xl bg-white border border-hairline text-[12px] font-semibold text-ink"><option value="">Original size</option><option value="1080x1080">Square 1080×1080</option><option value="1080x1350">Portrait 1080×1350</option><option value="413x531">ID 35×45 mm</option></select>
+<label class="text-[12px]"><input id="batch-logo" type="checkbox" /> <span data-i18n="batchLogo">Add my saved logo</span></label>
         <button onclick="document.getElementById('upload-batch-input').click()" class="px-4 py-2 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[12.5px] font-bold active:scale-95 transition">Choose photos</button>
       </div>
       <p id="batch-status" class="text-[11.5px] text-muted font-medium"></p>
@@ -445,10 +448,11 @@
         <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
           <div class="flex items-center gap-2 flex-1 min-w-[150px]">
             <span class="text-[11.5px] font-semibold text-muted" data-i18n="brushLabel">Brush</span>
-            <input type="range" min="6" max="72" value="24" oninput="updateBrushSize(this.value)" class="w-full" />
+            <input type="range" min="2" max="72" value="24" oninput="updateBrushSize(this.value)" class="w-full" />
             <span id="val-brush" class="font-mono text-[10px] text-muted w-7">24</span>
           </div>
-          <button id="btn-undo" onclick="undo()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink disabled:opacity-40" data-i18n="btnUndo">Undo</button>
+          <button onclick="removeHalo()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white text-[11.5px] font-semibold text-ink" data-i18n="removeHalo">Clean hair edges</button>
+<button id="btn-undo" onclick="undo()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink disabled:opacity-40" data-i18n="btnUndo">Undo</button>
           <button id="btn-redo" onclick="redo()" class="px-2.5 py-1 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[11.5px] font-semibold text-ink disabled:opacity-40" data-i18n="btnRedo">Redo</button>
           <label class="flex items-center gap-1.5 text-[11.5px] font-medium text-muted cursor-pointer">
             <input type="checkbox" checked onchange="state.softBrush = this.checked" class="w-3.5 h-3.5 accent-indigoAccent rounded" />
@@ -729,6 +733,7 @@
           <option value="4x6">Print sheet 4×6 in</option>
           <option value="a4">Print sheet A4</option>
         </select>
+<button onclick="autoFrame()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white text-[11.5px] font-semibold text-ink" data-i18n="autoFrame">Auto frame face</button>
       </div>
     </section>
 
@@ -788,7 +793,7 @@
           <option value="jpg">JPG</option>
           <option value="webp">WebP</option>
           <option value="pdf">PDF</option>
-          <option value="docx">Word (.docx)</option>
+          <option value="docx">Word (.doc)</option>
           <option value="svg">SVG</option>
           <option value="txt">Text (.txt)</option>
         </select>
@@ -829,7 +834,8 @@
         <button onclick="executeDownload()" class="px-5 py-2.5 rounded-xl bg-indigoAccent hover:bg-indigo-700 text-white text-[13px] font-bold shadow-sm active:scale-95 transition" data-i18n="downloadBtn">
           Download
         </button>
-        <button onclick="executeShare()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition" data-i18n="shareBtn">
+        <button onclick="copyImage()" class="px-3 py-1.5 rounded-xl border border-hairline bg-white text-[11.5px] font-semibold text-ink" data-i18n="copyImage">Copy image</button>
+<button onclick="executeShare()" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition" data-i18n="shareBtn">
           Share
         </button>
         <button onclick="shareTo('whatsapp')" class="px-4 py-2.5 rounded-xl border border-hairline bg-white hover:bg-stoneBg text-[13px] font-semibold text-ink active:scale-95 transition">💬 WhatsApp</button>
@@ -932,6 +938,7 @@
     </footer>
   </main>
 
+  <canvas id="loupe" width="150" height="150" style="display:none;position:fixed;top:8px;right:8px;z-index:60;border:2px solid #4F46E5;border-radius:50%;background:#fff;pointer-events:none"></canvas>
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-[12px] font-semibold shadow-xl items-center gap-2 whitespace-nowrap toast-anim">
     <span class="w-2 h-2 rounded-full bg-indigoAccent"></span>
@@ -1456,6 +1463,8 @@
       const bg = kEl('batch-bg').value;
       const solid = bg !== 'transparent';
       let failed = 0;
+      const logoP = kEl('batch-logo').checked ? kLoadImg(localStorage.getItem('kutout_logo_v1')) : null;
+      if (kEl('batch-logo').checked && !localStorage.getItem('kutout_logo_v1')) showToast('No saved logo yet. Add one under Brand & Export.', 4000);
       try {
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
@@ -1465,11 +1474,7 @@
           try {
             const bmp = await createImageBitmap(f);
             const cut = await aiCutout(bmp);
-            const c = document.createElement('canvas');
-            c.width = cut.width; c.height = cut.height;
-            const x = c.getContext('2d');
-            if (solid) { x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); }
-            x.drawImage(cut, 0, 0);
+            const c = composeBatch(cut, bg === 'custom' ? kEl('batch-color').value : bg, await logoP);
             const blob = await new Promise(r => c.toBlob(r, solid ? 'image/jpeg' : 'image/png', 0.92));
             const base = (f.name.replace(/\.[^.]+$/, '') || 'photo');
             batchResults.push({ name: base + '-cutout.' + (solid ? 'jpg' : 'png'), blob });
@@ -1975,7 +1980,8 @@
     async function handleSubjectUpload(e) {
       const input = e.target;
       const file = input.files[0];
-      if (!file || rbBusy) return;
+      if (!file) return;
+      if (rbBusy) { input.value = ''; showToast('Please wait, another photo is processing'); return; }
       if (document.body.dataset.view !== 'studio' || document.body.dataset.tool === 'batch') filterToolGroup('touchup');
       rbBusy = true;
       const np = state.lang === 'np';
@@ -1985,6 +1991,8 @@
         catch (_) { showToast(np ? 'यो फोटो खोल्न सकिएन' : 'Could not read this image'); return; }
         state.uploaded = true;
         state.projectId = null;
+        state.subjectX = state.subjectY = state.subjectRotation = 0;
+        state.subjectScale = 1;
 
         origCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
         maskCtx.clearRect(0, 0, ORIG_SIZE, ORIG_SIZE);
@@ -2398,29 +2406,23 @@
     }
 
     function drawPassportSheet(c, W, H, layout) {
-      c.fillStyle = '#F4F4F5';
+      c.fillStyle = '#FFFFFF';
       c.fillRect(0, 0, W, H);
-      const cols = layout === 'a4' ? 4 : 3;
-      const rows = layout === 'a4' ? 3 : 2;
-      const pad = 10;
-      const cellW = (W - pad * (cols + 1)) / cols;
-      const cellH = (H - pad * (rows + 1)) / rows;
-
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          const x = pad + col * (cellW + pad);
-          const y = pad + r * (cellH + pad);
-          c.save();
-          c.beginPath(); c.rect(x, y, cellW, cellH); c.clip();
-          c.fillStyle = state.backdrop.startsWith('#') ? state.backdrop : '#FFFFFF';
-          c.fillRect(x, y, cellW, cellH);
-          const s = Math.min(cellW, cellH) * 0.92;
-          c.drawImage(compSubjectCanvas, x + (cellW - s) / 2, y + (cellH - s) / 2 + 4, s, s);
-          c.restore();
-          c.strokeStyle = '#D4D4D8';
-          c.lineWidth = 1;
-          c.strokeRect(x, y, cellW, cellH);
-        }
+      const sheetW = layout === 'a4' ? 297 : 152.4, sheetH = layout === 'a4' ? 210 : 101.6, gap = 3;
+      const [pw, ph] = (state.idSize ? state.idSize.px : '413x531').split('x').map(n => n / 300 * 25.4);
+      const cols = Math.floor((sheetW - gap) / (pw + gap)), rows = Math.floor((sheetH - gap) / (ph + gap));
+      const k = Math.min(W / sheetW, H / sheetH), w = pw * k, h = ph * k;
+      const left = (W - cols * w - (cols - 1) * gap * k) / 2, top = (H - rows * h - (rows - 1) * gap * k) / 2;
+      for (let r = 0; r < rows; r++) for (let col = 0; col < cols; col++) {
+        const x = left + col * (w + gap * k), y = top + r * (h + gap * k);
+        c.save();
+        c.beginPath(); c.rect(x, y, w, h); c.clip();
+        c.translate(x, y);
+        c.fillStyle = state.backdrop.startsWith('#') ? state.backdrop : '#FFFFFF';
+        c.fillRect(0, 0, w, h);
+        drawMainSubject(c, w, h);
+        c.restore();
+        c.strokeStyle = '#D4D4D8'; c.lineWidth = 1; c.strokeRect(x, y, w, h);
       }
     }
 
@@ -2693,7 +2695,7 @@
     }
 
     function applyCropMode() {
-      if (!state.cropActive) startCropMode();
+      if (!state.cropActive) { startCropMode(); return; }
       state.subjectScale = Math.min(1.65, state.subjectScale + 0.22);
       state.cropActive = false;
       document.getElementById('crop-frame-overlay').classList.add('hidden');
@@ -2895,6 +2897,7 @@
         px = Math.round(w / 25.4 * 300) + 'x' + Math.round(h / 25.4 * 300);
       }
       state.aspectRatio = w / h;
+      state.idSize = { ratio: w / h, px };
       document.getElementById('canvas-dim-badge').textContent = label;
       if (state.backdrop === 'transparent') state.backdrop = '#FFFFFF';
       const sel = document.getElementById('export-size-select');
@@ -2910,8 +2913,8 @@
       state.passportLayout = layout;
       if (layout === '4x6') { state.aspectRatio = 6 / 4; document.getElementById('canvas-dim-badge').textContent = 'Sheet 4×6 in'; }
       else if (layout === 'a4') { state.aspectRatio = 297 / 210; document.getElementById('canvas-dim-badge').textContent = 'Sheet A4'; }
-      else { state.aspectRatio = 35 / 45; document.getElementById('canvas-dim-badge').textContent = 'Single ID'; }
-      const px = layout === '4x6' ? '1800x1200' : layout === 'a4' ? '3508x2480' : '413x531';
+      else { state.aspectRatio = state.idSize ? state.idSize.ratio : 35 / 45; document.getElementById('canvas-dim-badge').textContent = 'Single ID'; }
+      const px = layout === '4x6' ? '1800x1200' : layout === 'a4' ? '3508x2480' : state.idSize ? state.idSize.px : '413x531';
       const sel = document.getElementById('export-size-select');
       if (![...sel.options].some(o => o.value === px)) sel.add(new Option('Passport ' + px.replace('x', '×'), px));
       sel.value = px;
@@ -2953,46 +2956,53 @@
       showToast('Brand kit applied!');
     }
 
+    const UNDO_KEYS = ['backdrop', 'bgImage', 'bgBlur', 'aspectRatio', 'passportLayout', 'subjectX', 'subjectY', 'subjectScale',
+      'subjectRotation', 'subjectShadow', 'subjectOutline', 'filter', 'brightness', 'contrast', 'smoothEdges'];
+
     function saveSnapshot() {
-      undoStack.push({
-        mask: maskCtx.getImageData(0, 0, ORIG_SIZE, ORIG_SIZE),
-        backdrop: state.backdrop,
-        subjectX: state.subjectX,
-        subjectY: state.subjectY,
-        subjectScale: state.subjectScale,
-        layers: state.layers.map(l => ({ ...l }))
-      });
+      const snap = { mask: maskCtx.getImageData(0, 0, ORIG_SIZE, ORIG_SIZE), layers: state.layers.map(l => ({ ...l })) };
+      UNDO_KEYS.forEach(k => snap[k] = state[k]);
+      const last = undoStack[undoStack.length - 1];
+      if (last && UNDO_KEYS.every(k => last[k] === snap[k]) && JSON.stringify(last.layers) === JSON.stringify(snap.layers)
+          && last.mask.data.every((v, i) => v === snap.mask.data[i])) return; // nothing changed
+      undoStack.push(snap);
       if (undoStack.length > 15) undoStack.shift();
       redoStack = [];
+    }
+
+    function restoreSnapshot(snap) {
+      maskCtx.putImageData(snap.mask, 0, 0);
+      UNDO_KEYS.forEach(k => state[k] = snap[k]);
+      state.layers = snap.layers.map(l => ({ ...l }));
+      if (!state.layers.some(l => l.id === state.selectedLayerId)) selectLayer('subject');
+      document.getElementById('filter-select').value = state.filter;
+      document.getElementById('passport-sheet-select').value = state.passportLayout;
+      document.getElementById('chk-subj-shadow').checked = state.subjectShadow;
+      document.getElementById('chk-subj-outline').checked = state.subjectOutline;
+      resizeStudioCanvas();
+      renderCanvas();
     }
 
     function undo() {
       if (undoStack.length <= 1) return;
       redoStack.push(undoStack.pop());
-      const prev = undoStack[undoStack.length - 1];
-      maskCtx.putImageData(prev.mask, 0, 0);
-      state.backdrop = prev.backdrop;
-      state.subjectX = prev.subjectX;
-      state.subjectY = prev.subjectY;
-      state.subjectScale = prev.subjectScale;
-      state.layers = prev.layers.map(l => ({ ...l }));
-      renderCanvas();
+      restoreSnapshot(undoStack[undoStack.length - 1]);
     }
 
     function redo() {
       if (!redoStack.length) return;
       const next = redoStack.pop();
       undoStack.push(next);
-      maskCtx.putImageData(next.mask, 0, 0);
-      state.backdrop = next.backdrop;
-      state.subjectX = next.subjectX;
-      state.subjectY = next.subjectY;
-      state.subjectScale = next.subjectScale;
-      state.layers = next.layers.map(l => ({ ...l }));
-      renderCanvas();
+      restoreSnapshot(next);
     }
 
-    function renderCleanExportCanvas() {
+    // sliders, checkboxes and menus also count as undo steps
+    document.addEventListener('change', e => {
+      if (e.target.closest('.tool-section') && e.target.matches('input[type=range], input[type=checkbox], input[type=color], #filter-select')) saveSnapshot();
+    });
+
+    
+    function renderCleanExportCanvas(noBg) {
       const sizeOpt = document.getElementById('export-size-select').value;
       let outW = 1080, outH = 1080;
       if (sizeOpt !== 'orig') {
@@ -3013,7 +3023,7 @@
       const W = outW / k, H = outH / k;
       ectx.scale(k, k);
       fxScale = k;
-      drawBackdrop(ectx, W, H);
+      if (!noBg && state.backdrop !== 'transparent') drawBackdrop(ectx, W, H);
       buildCompositeSubject();
       state.layers.filter(l => l.behindSubject).forEach(l => drawLayer(ectx, l, W, H));
       if (state.passportLayout !== 'single') drawPassportSheet(ectx, W, H, state.passportLayout);
@@ -3024,10 +3034,31 @@
       return exp;
     }
 
+    function finalExportCanvas() {
+      const full = renderCleanExportCanvas();
+      if (!document.getElementById('chk-crop-subject').checked || state.passportLayout !== 'single') return full;
+      const fg = renderCleanExportCanvas(true), W = fg.width, H = fg.height;
+      const d = fg.getContext('2d').getImageData(0, 0, W, H).data;
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 40) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      if (x1 < 0) return full;
+      const out = document.createElement('canvas');
+      out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+      out.getContext('2d').drawImage(full, -x0, -y0);
+      return out;
+    }
+
     function executeDownload() {
       const fmt = document.getElementById('export-format-select').value;
       const limitKB = Number(document.getElementById('export-limit-select').value);
-      const expCanvas = renderCleanExportCanvas();
+      let expCanvas = finalExportCanvas();
+      if (fmt === 'jpg' || fmt === 'pdf') {
+        const x = expCanvas.getContext('2d');
+        x.globalCompositeOperation = 'destination-over';
+        x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, expCanvas.width, expCanvas.height);
+      }
       const stamp = Date.now();
 
       if (fmt === 'png' || fmt === 'jpg' || fmt === 'webp') {
@@ -3039,6 +3070,14 @@
             quality -= 0.08;
             dataUrl = expCanvas.toDataURL(mime, quality);
           }
+        }
+        // still too big: shrink the picture until it fits the form's limit
+        while (limitKB > 0 && fmt !== 'png' && dataUrl.split(',')[1].length * 3 / 4 / 1024 > limitKB && expCanvas.width > 100) {
+          const c = document.createElement('canvas');
+          c.width = Math.round(expCanvas.width * 0.85); c.height = Math.round(expCanvas.height * 0.85);
+          c.getContext('2d').drawImage(expCanvas, 0, 0, c.width, c.height);
+          expCanvas = c;
+          dataUrl = c.toDataURL(mime, 0.7);
         }
         const a = document.createElement('a');
         a.href = dataUrl;
@@ -3098,8 +3137,9 @@
       const imgBytes = new Uint8Array(binStr.length);
       for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
 
-      const ptW = Math.max(72, Math.round((pxW * 72) / 96));
-      const ptH = Math.max(72, Math.round((pxH * 72) / 96));
+      const dpi = state.passportLayout === 'single' ? 96 : 300; // sheets print at real size
+      const ptW = Math.max(72, Math.round((pxW * 72) / dpi));
+      const ptH = Math.max(72, Math.round((pxH * 72) / dpi));
       const encoder = new TextEncoder();
       const chunks = [];
       const offsets = [0];
@@ -3152,7 +3192,7 @@
     }
 
     async function executeShare() {
-      const expCanvas = renderCleanExportCanvas();
+      const expCanvas = finalExportCanvas();
       try {
         if (navigator.share && navigator.canShare) {
           const blob = await new Promise(resolve => expCanvas.toBlob(resolve, 'image/png'));
@@ -3297,5 +3337,139 @@
       el.textContent = start == now ? now : start + '–' + now;
     });
   </script>
+<script>
+Object.assign(I18N.en, { autoFrame: 'Auto frame face', copyImage: 'Copy image', removeHalo: 'Clean hair edges', batchLogo: 'Add my saved logo' });
+Object.assign(I18N.np, { autoFrame: 'अनुहार आफैं मिलाउनुहोस्', copyImage: 'फोटो कपी', removeHalo: 'कपालको किनारा सफा', batchLogo: 'मेरो लोगो थप्नुहोस्' });
+
+// ---- auto passport framing ----
+let faceDetector;
+async function findFace() {
+  if (!faceDetector) {
+    const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    const v = await import(base + '/vision_bundle.mjs');
+    faceDetector = await v.FaceDetector.createFromOptions(await v.FilesetResolver.forVisionTasks(base + '/wasm'), {
+      baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite' }
+    });
+  }
+  const d = faceDetector.detect(originalCanvas).detections;
+  return d.length ? d[0].boundingBox : null;
+}
+async function autoFrame() {
+  if (state.passportLayout !== 'single') { kEl('passport-sheet-select').value = 'single'; setPassportSheetLayout('single'); }
+  if (!state.idSize) applyPassportSize('35x45');
+  showToast('Finding the face…');
+  let face = null;
+  try { face = await findFace(); } catch (e) { console.warn(e); }
+  const d = maskCtx.getImageData(0, 0, 640, 640).data;
+  const row = (y, a, b) => { const xs = []; for (let x = a; x < b; x++) if (d[(y * 640 + x) * 4 + 3] > 128) xs.push(x); return xs; };
+  const a = face ? Math.max(0, Math.round(face.originX)) : 0, b = face ? Math.min(640, Math.round(face.originX + face.width)) : 640;
+  let crown = 0; while (crown < 639 && row(crown, a, b).length < 4) crown++;
+  let chin, mid;
+  if (face) { chin = face.originY + face.height; mid = face.originX + face.width / 2; }
+  else { // estimate from the outline: head width near the top gives head height
+    let low = 639; while (low > crown && !row(low, 0, 640).length) low--;
+    const xs = row(Math.min(639, crown + Math.round((low - crown) * 0.18)), 0, 640);
+    if (!xs.length) { showToast('No person found'); return; }
+    mid = (xs[0] + xs[xs.length - 1]) / 2;
+    chin = crown + (xs[xs.length - 1] - xs[0]) * 1.3;
+  }
+  const W = canvas.clientWidth, H = canvas.clientHeight, square = Math.abs(W / H - 1) < 0.05;
+  const size = (square ? 0.6 : 0.72) * H * 640 / Math.max(40, chin - crown);
+  state.subjectRotation = 0;
+  state.subjectScale = size / (Math.min(W, H) * 0.85);
+  state.subjectOutline = state.subjectShadow = false; // ID photos need a plain picture
+  kEl('chk-subj-outline').checked = kEl('chk-subj-shadow').checked = false;
+  state.subjectX = -(mid / 640 - 0.5) * size / W;
+  state.subjectY = ((square ? 0.12 : 0.09) * H - (crown / 640 - 0.5) * size - H / 2) / H;
+  selectLayer('subject'); renderCanvas(); saveSnapshot();
+  showToast(face ? 'Framed. Check the official photo rules.' : 'Face model unavailable: estimated from outline. Please check.', 5000);
+}
+
+// ---- batch layout ----
+function composeBatch(cut, bg, logo) {
+  let sx = 0, sy = 0, sw = cut.width, sh = cut.height, W = sw, H = sh;
+  const size = kEl('batch-size').value;
+  if (size) {
+    [W, H] = size.split('x').map(Number);
+    const t = document.createElement('canvas'); t.width = sw; t.height = sh;
+    const tc = t.getContext('2d'); tc.drawImage(cut, 0, 0);
+    const d = tc.getImageData(0, 0, sw, sh).data;
+    let x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (d[(y * sw + x) * 4 + 3] > 40) {
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    if (x1 >= 0) { sx = x0; sy = y0; sw = x1 - x0 + 1; sh = y1 - y0 + 1; }
+  }
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  if (bg !== 'transparent') { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
+  const k = size ? Math.min(W * 0.88 / sw, H * 0.88 / sh) : 1;
+  x.drawImage(cut, sx, sy, sw, sh, (W - sw * k) / 2, (H - sh * k) / 2, sw * k, sh * k);
+  if (logo) { const l = Math.min(W, H) * 0.16, r = l / Math.max(logo.width, logo.height); x.drawImage(logo, W - logo.width * r - l * 0.2, H - logo.height * r - l * 0.2, logo.width * r, logo.height * r); }
+  return c;
+}
+
+// ---- paste, drag and drop, copy ----
+function openFile(list) {
+  const f = [...(list || [])].find(f => f.type.startsWith('image/'));
+  if (f) handleSubjectUpload({ target: { files: [f], value: '' } });
+}
+document.addEventListener('paste', e => openFile(e.clipboardData.files));
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); openFile(e.dataTransfer.files); });
+async function copyImage() {
+  try {
+    const blob = new Promise(r => finalExportCanvas().toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    showToast('Image copied');
+  } catch (_) { showToast('Copying is not supported here. Use Download.', 4000); }
+}
+
+// ---- hair edges ----
+function removeHalo() {
+  const im = maskCtx.getImageData(0, 0, 640, 640), d = im.data;
+  for (let i = 3; i < d.length; i += 4) d[i] = (d[i] - 40) * 255 / 190; // clamped by the array
+  maskCtx.putImageData(im, 0, 0); renderCanvas(); saveSnapshot();
+  showToast('Edges cleaned. Undo if too much hair was lost.', 4000);
+}
+
+// ---- pinch to zoom and rotate, plus magnifier ----
+(() => {
+  const pts = new Map(), loupe = kEl('loupe');
+  let start = null;
+  canvas.style.touchAction = 'none';
+  const two = () => { const [p, q] = [...pts.values()]; return { d: Math.hypot(q.x - p.x, q.y - p.y) || 1, a: Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI }; };
+  const target = () => state.layers.find(l => l.id === state.selectedLayerId);
+  canvas.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size < 2) return;
+    e.stopImmediatePropagation();
+    if (dragMode === 'brush' && undoStack.length) maskCtx.putImageData(undoStack[undoStack.length - 1].mask, 0, 0);
+    isDragging = false; dragMode = null; loupe.style.display = 'none';
+    const l = target();
+    start = { ...two(), l, size: l ? l.size : state.subjectScale, rot: l ? l.rotation || 0 : state.subjectRotation };
+  }, true);
+  canvas.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!start || pts.size < 2) return;
+    e.stopImmediatePropagation();
+    const n = two(), k = n.d / start.d, rot = Math.round(start.rot + n.a - start.a);
+    if (start.l) { start.l.size = Math.min(600, Math.max(10, start.size * k)); start.l.rotation = rot; }
+    else { state.subjectScale = Math.min(4, Math.max(0.2, start.size * k)); state.subjectRotation = rot; }
+    renderCanvas();
+  }, true);
+  const end = e => { pts.delete(e.pointerId); loupe.style.display = 'none'; if (start && pts.size < 2) { start = null; saveSnapshot(); } };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('pointermove', e => {
+    if (!isDragging || dragMode !== 'brush') return;
+    const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, x = loupe.getContext('2d');
+    loupe.style.display = 'block';
+    x.clearRect(0, 0, 150, 150);
+    x.drawImage(canvas, (e.clientX - r.left - 25) * dpr, (e.clientY - r.top - 25) * dpr, 50 * dpr, 50 * dpr, 0, 0, 150, 150);
+    x.strokeStyle = '#4F46E5'; x.beginPath(); x.arc(75, 75, state.brushSize * 1.5, 0, Math.PI * 2); x.stroke();
+  });
+})();
+</script>
 </body>
 </html>
